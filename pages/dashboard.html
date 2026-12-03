@@ -7,14 +7,16 @@
 </head>
 <body>
 
-  <!-- Navigasi  -->
-  <nav>
-    <a href="#">Dashboard</a> |
-    <a href="#">Players</a> |
-    <a href="#">Attendance</a> |
-    <a href="#">Fitness</a> |
-    <a href="#">MSSD Export</a>
-  </nav>
+  <!-- Main Navigation -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="fitness.html" aria-current="page">Fitness</a></li>
+                <li><a href="mssd-export.html">MSSD Export</a></li>
+            </ul>
+        </nav>
 
     <!-- Gambar -->
     <img src="dashboardcoach.jpg" alt="Padang dan Bola Sepak" width="350">
@@ -22,7 +24,6 @@
 
 
   <!-- Registered Players, Next Practice, Squad Attendance Rate -->
-  <section>
     <div>
       <h2>REGISTERED PLAYER</h2>
       <p><strong>30</strong> Players</p>
@@ -40,12 +41,9 @@
       <p><strong>88.5%</strong></p>
       <p>+3% vs last month</p>
     </div>
-  </section>
-
-  <hr>
+  
 
   <!-- Today's Focus Drill & Squad Readiness -->
-  <section>
     <div>
       <h2>TODAY FOCUS DRILL</h2>
       <p>WEDNESDAY &mdash; ALL SQUAD</p>
@@ -64,21 +62,16 @@
         <li>Attendance Risk (&lt;65%): 2 players</li>
       </ul>
     </div>
-  </section>
 
-  <hr>
+
 
   <!-- Buttons -->
-  <section>
+  
     <button type="button" onclick="alert('Membuka borang kehadiran hari ini...')">Mark Today's Attendance</button>
     <button type="button" onclick="alert('Membuka borang pendaftaran pemain baharu...')">Register New Player</button>
     <button type="button" onclick="alert('Memaparkan senarai skuad MSSD...')">View MSSD Squad Roster</button>
-  </section>
-
-  <hr>
 
   <!-- Jadual Upcoming Practice Sessions -->
-  <section>
     <h2>Upcoming Practice Sessions</h2>
     <p>Schedule sessions for the next 14 days</p>
 
@@ -102,7 +95,6 @@
       <button type="button" id="prevBtn" disabled>&lt; Previous</button>
       <button type="button" id="nextBtn">Next &gt;</button>
     </div>
-  </section>
 
   <script>
     const sessionsData = [
