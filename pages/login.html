@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grassroots Footy - SK Teruntum Football Portal</title>
+</head>
+<body>
+
+  <!-- Tajuk & Gambar -->
+  <div>
+    <h1>Grassroots Footy</h1>
+    <p>SK Teruntum Football Portal</p>
+    <img src="football.jpg" alt="Pemain Bola Sepak di Padang" width="250">
+  </div>
+
+  <!-- Log Masuk -->
+  <div>
+    <div>
+      <button type="button" class="role-btn" data-role="coach">Coach</button>
+      <button type="button" class="role-btn" data-role="parent">Parent/Guardian</button>
+    </div>
+
+    <h2>Log in to your account</h2>
+
+    <form id="loginForm">
+      <div>
+        <label for="email">Email or Username</label><br>
+        <input type="text" id="email" placeholder="coach.razi@teruntum.edu.my or parent@email.com" required>
+      </div>
+
+      <br>
+
+      <div>
+        <label for="password">Password</label><br>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+
+      <br>
+
+      <div>
+        <label>
+          <input type="checkbox" checked>
+          Remember me
+        </label>
+        |
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <br>
+
+      <button type="submit">Log in</button>
+
+      <p>Need access? Contact Sport Unit Admin.</p>
+    </form>
+  </div>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit</p>
+  </footer>
+
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const emailInput = document.getElementById('email');
+    let selectedRole = 'coach'; // Lalai kepada coach
+
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRole = btn.dataset.role;
+
+        if (selectedRole === 'coach') {
+          emailInput.placeholder = 'coach.razi@teruntum.edu.my';
+        } else {
+          emailInput.placeholder = 'parent@email.com';
+        }
+      });
+    });
+
+    // Bila tekan login, auto ke dashboard ikut role
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (selectedRole === 'coach') {
+        window.location.href = 'dashboard.html';
+      } else {
+        window.location.href = 'parent-dashboard.html';
+      }
+    });
+  </script>
+
+</body>
+</html>
