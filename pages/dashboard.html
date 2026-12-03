@@ -1,1 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coach Dashboard - SK Teruntum Football Portal</title>
+</head>
+<body>
 
+  <!-- Navigasi  -->
+  <nav>
+    <a href="#">Dashboard</a> |
+    <a href="#">Players</a> |
+    <a href="#">Attendance</a> |
+    <a href="#">Fitness</a> |
+    <a href="#">MSSD Export</a>
+  </nav>
+
+    <!-- Gambar -->
+    <img src="dashboardcoach.jpg" alt="Padang dan Bola Sepak" width="350">
+
+
+
+  <!-- Registered Players, Next Practice, Squad Attendance Rate -->
+  <section>
+    <div>
+      <h2>REGISTERED PLAYER</h2>
+      <p><strong>30</strong> Players</p>
+      <p>16 Squad U10 &bull; 14 Squad U12</p>
+    </div>
+
+    <div>
+      <h2>NEXT PRACTICE</h2>
+      <p><strong>Today, 5:00PM</strong></p>
+      <p>Padang Utama SK Teruntum</p>
+    </div>
+
+    <div>
+      <h2>SQUAD ATTENDANCE RATE</h2>
+      <p><strong>88.5%</strong></p>
+      <p>+3% vs last month</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Today's Focus Drill & Squad Readiness -->
+  <section>
+    <div>
+      <h2>TODAY FOCUS DRILL</h2>
+      <p>WEDNESDAY &mdash; ALL SQUAD</p>
+      <p>30m Sprint &amp; Agility Cone Drills</p>
+
+      <h3>FRIDAY</h3>
+      <p>Stamina Laps &amp; Ball Control Drills</p>
+    </div>
+
+    <div>
+      <h2>Squad Readiness</h2>
+      <p><strong>73% READY</strong></p>
+      <ul>
+        <li>Approved MSSD Squad: 26 players</li>
+        <li>Requires 1 More Session: 2 players</li>
+        <li>Attendance Risk (&lt;65%): 2 players</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Buttons -->
+  <section>
+    <button type="button" onclick="alert('Membuka borang kehadiran hari ini...')">Mark Today's Attendance</button>
+    <button type="button" onclick="alert('Membuka borang pendaftaran pemain baharu...')">Register New Player</button>
+    <button type="button" onclick="alert('Memaparkan senarai skuad MSSD...')">View MSSD Squad Roster</button>
+  </section>
+
+  <hr>
+
+  <!-- Jadual Upcoming Practice Sessions -->
+  <section>
+    <h2>Upcoming Practice Sessions</h2>
+    <p>Schedule sessions for the next 14 days</p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>DATE</th>
+          <th>STATUS</th>
+          <th>QUICK ACTION</th>
+        </tr>
+      </thead>
+      <tbody id="sessionsBody">
+        <!-- Dijana oleh JavaScript -->
+      </tbody>
+    </table>
+
+    <br>
+
+    <div>
+      <span id="pageInfo">Showing 5 of 12 upcoming sessions</span>
+      <button type="button" id="prevBtn" disabled>&lt; Previous</button>
+      <button type="button" id="nextBtn">Next &gt;</button>
+    </div>
+  </section>
+
+  <script>
+    const sessionsData = [
+      { date: "Wed, Oct 28", status: "Completed", action: "View Report" },
+      { date: "Fri, Oct 30", status: "Completed", action: "View Report" },
+      { date: "Wed, Nov 4",  status: "Completed", action: "View Report" },
+      { date: "Fri, Nov 6",  status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Wed, Nov 11", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Fri, Nov 13", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Wed, Nov 18", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Fri, Nov 20", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Wed, Nov 25", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Fri, Nov 27", status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Wed, Dec 2",  status: "Pending Attendance", action: "Mark Attendance" },
+      { date: "Fri, Dec 4",  status: "Pending Attendance", action: "Mark Attendance" }
+    ];
+
+    let currentPage = 0;
+    const rowsPerPage = 5;
+
+    const tbody = document.getElementById("sessionsBody");
+    const pageInfo = document.getElementById("pageInfo");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderTable() {
+      tbody.innerHTML = "";
+      const start = currentPage * rowsPerPage;
+      const slice = sessionsData.slice(start, start + rowsPerPage);
+
+      slice.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.date}</td>
+          <td>${item.status}</td>
+          <td><a href="#" onclick="alert('${item.action} untuk ${item.date}'); return false;">${item.action}</a></td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      pageInfo.textContent = `Showing ${slice.length} of ${sessionsData.length} upcoming sessions`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = start + rowsPerPage >= sessionsData.length;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage--;
+        renderTable();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if ((currentPage + 1) * rowsPerPage < sessionsData.length) {
+        currentPage++;
+        renderTable();
+      }
+    });
+
+    renderTable();
+  </script>
+
+</body>
+</html>
