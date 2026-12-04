@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Registry &amp; Individual Rates - SK Teruntum Football Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">Players</a>
+      <a href="#">Attendance</a>
+      <a href="#">Fitness</a>
+      <a href="#">MSSD Export</a>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner">
+      <div class="hero-text-center">
+        <span class="light-title">Make it</span>
+        <span class="bold-title">Happen</span>
+      </div>
+      <div class="hero-badge-bottom">SK Teruntum Football Portal</div>
+    </header>
+
+    <!-- Section Heading -->
+    <section class="page-header">
+      <div class="title-row">
+        <h1>Player Registry &amp; Individual Rates</h1>
+        <div class="title-line"></div>
+      </div>
+      <div class="subtitle-row">
+        <p>Manage squad data and monitor individual attendance qualification.</p>
+      </div>
+    </section>
+
+    <!-- Summary Metric Cards -->
+    <section class="stats-grid">
+      <!-- Card 1 -->
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span>TOTAL PLAYERS</span>
+          <span>&#128101;</span>
+        </div>
+        <div class="stat-main-num">30</div>
+        <div class="stat-footer">
+          <div>
+            <span class="squad-mini-box">U10: 16</span>
+            <span class="squad-mini-box">U12: 14</span>
+          </div>
+          <span>100% Registered</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span>MSSD ELIGIBLE</span>
+          <span>&#128338;</span>
+        </div>
+        <div class="sub-tag">(&ge;75%)</div>
+        <div class="stat-main-num">26 <span>/ 30</span></div>
+        <div class="stat-footer">
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+            <span>86.6%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stat-card">
+        <div class="stat-card-top">
+          <span>MEDICAL/REHAB</span>
+          <span>&#128188;</span>
+        </div>
+        <div class="stat-main-num">2 <span>Active cases</span></div>
+        <div class="stat-footer">
+          <span>&bull; 1 Sprained Ankle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export Button -->
+    <div class="export-row">
+      <button type="button" class="btn-export">&#128229; Export Roster PDF</button>
+    </div>
+
+    <!-- Search & Filter Box -->
+    <section class="filter-panel">
+      <div class="filter-group">
+        <label for="searchPlayer">SEARCH PLAYER NAME OR MYKID</label>
+        <input type="text" id="searchPlayer" name="searchPlayer" placeholder="e.g. Ahmad Daniel...">
+      </div>
+      <div class="filter-group">
+        <label for="squadCategory">SQUAD CATEGORY</label>
+        <select id="squadCategory" name="squadCategory">
+          <option value="all">All Squads</option>
+          <option value="u10">Under-10 (U10)</option>
+          <option value="u12">Under-12 (U12)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="athleteStatus">ATHLETE STATUS</label>
+        <select id="athleteStatus" name="athleteStatus">
+          <option value="any">Any Status</option>
+          <option value="active">Active</option>
+          <option value="injured">Injured</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Register Button & Status Legend -->
+    <div class="action-legend-row">
+      <button type="button" class="btn-register">&#128100;+ Register New Player</button>
+      <div class="legend-items">
+        <span><i class="legend-dot dot-green"></i>Qualified for District (MSSD)</span>
+        <span><i class="legend-dot dot-amber"></i>Needs Attention (&lt;75%)</span>
+      </div>
+    </div>
+
+    <!-- Player Registry Table -->
+    <div class="table-wrapper">
+      <table border="1">
+        <thead>
+          <tr>
+            <th>NO.</th>
+            <th>NAME</th>
+            <th>MYKID NO.</th>
+            <th>POSITION</th>
+            <th>SQUAD</th>
+            <th>EMERGENCY CONTACT</th>
+            <th>STATUS</th>
+            <th>ATT.%</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Alfarizqi Rafif bin Ahmad Refendi</td>
+            <td>142301-06-0123</td>
+            <td>DEFENSIVE MIDFIELDER</td>
+            <td>U12</td>
+            <td>019-8372954<br>(Father)</td>
+            <td><span class="status-pill status-active">ACTIVE</span></td>
+            <td>94%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Muhammad Aqil Fayyadh bin Mohd Nassri</td>
+            <td>140808-06-5481</td>
+            <td>RIGHT WING</td>
+            <td>U12</td>
+            <td>019-3503053<br>(Father)</td>
+            <td><span class="status-pill status-active">ACTIVE</span></td>
+            <td>88%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Muhammad Rayyan Rizqi bin Abdul Rahim</td>
+            <td>140109-06-9011</td>
+            <td>FORWARDS</td>
+            <td>U12</td>
+            <td>014-3829148<br>(Mother)</td>
+            <td><span class="status-pill status-injured">INJURED</span></td>
+            <td>72%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Riyadh Hafizh bin Fikri</td>
+            <td>142211-06-5739</td>
+            <td>RIGHT BACK</td>
+            <td>U12</td>
+            <td>012-3218395<br>(Mother)</td>
+            <td><span class="status-pill status-active">ACTIVE</span></td>
+            <td>100%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Muhammad Aryan Harraz bin Mohd Hafiz</td>
+            <td>142110-06-1423</td>
+            <td>CENTRE BACK</td>
+            <td>U12</td>
+            <td>017-3535294<br>(Mother)</td>
+            <td><span class="status-pill status-active">ACTIVE</span></td>
+            <td>85%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Aliyy Aisy Anaqi bin Mohd Azmil</td>
+            <td>151906-06-0495</td>
+            <td>RIGHT WING</td>
+            <td>U12</td>
+            <td>011-2955492<br>(Father)</td>
+            <td><span class="status-pill status-active">ACTIVE</span></td>
+            <td>91%</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn-mini">&#9776; view</button>
+                <button type="button" class="btn-mini">&#9998; edit</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Footer -->
+    <footer class="pagination-bar">
+      <div>Showing 1 to 6 of 30 players &bull; Page 1 of 5</div>
+      <div class="page-controls">
+        <button type="button" class="btn-page">&lt; Previous</button>
+        <button type="button" class="btn-page active-next">Next &gt;</button>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
