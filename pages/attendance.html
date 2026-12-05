@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Attendance | Grassroots Footy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+  
+<body>
+  <header>
+    <h1>Grassroots Footy</h1>
+    <p>SK Teruntum Football Portal</p>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="attendance.html" aria-current="page">Attendance</a></li>
+        <li><a href="fitness.html">Fitness</a></li>
+        <li><a href="mssd-export.html">MSSD Export</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero-banner">
+      <h2>Training Attendance</h2>
+      <p>
+        SK Teruntum Football Portal
+      </p>
+    </section>
+    <section class="page-heading">
+      <h2>Manage Training Attendance</h2>
+      <p>
+        Record and monitor player's attendance for each football training session.
+      </p>
+    </section>
+    <section class="attendance-summary">
+      <h2>Attendance Overview</h2>
+
+      <div class="summary-card">
+        <h3>Present</h3>
+        <p id="presentCount">0</p>
+        <span>Registerd Players in selected squad</span>
+      </div>
+      <div class="summary-card">
+        <h3>Absent</h3>
+        <p id="lateCount">0</p>
+        <span>Players arriving late</span>
+      </div>
+    </section>
+    <section class="attendance-selection">
+      <h2>Training Session Details</h2>
+      <div class="form-group">
+        <label for="sessionDate">Training Date</label>
+        <input type="data" id="sessionDate" required></div>
+      <div class="form-group">
+        <label for="squadCategory">Squad Category</label>
+        <select id="squadCategory" name="squadCategory">
+          <option value="U10">Under-10(U10)</option>
+          <option value="U12">Under-12(U12)</option>
+        </select>
+      </div>
+    </section>
+    <section class="attendance-records">
+      <h2>Player Attendance Records</h2>
+      <p>
+        Select an attendance status for each player before saving the training session.
+      </p>
+      <div class="form-group">
+        <label for="searchPlayer">Search Player Name or Mykid></label>
+        <input type="search" id="searchPlayer" name="searchPlayer" placeholder="Enter player name or MyKid number..">
+      </div>
+      <div class="
+  </main>
+</body>
