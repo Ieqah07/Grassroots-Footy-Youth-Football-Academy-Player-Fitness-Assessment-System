@@ -71,6 +71,62 @@
         <label for="searchPlayer">Search Player Name or Mykid></label>
         <input type="search" id="searchPlayer" name="searchPlayer" placeholder="Enter player name or MyKid number..">
       </div>
-      <div class="
+      <div class="attendance-actions">
+        <button type="button" id="markAllPresent">Mark All Present</button>
+        <button type="button" id="SaveAttendance">Save Attendance</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <caption>Training Attendance List</caption>
+          <thead>
+           <tr>
+            <th scope="col">No.</th>
+            <th scope="col">Player Name</th>
+            <th scope="col">MyKid Number</th>
+            <th scope="col">Squad</th>
+            <th scope="col">Attendance Status</th>
+            <th scope="col">Attendance Rate</th>
+           </tr>
+        </thead>
+        <tbody id="attendanceTableBody"></tbody>
+        </table>
+      </div>
+      <p id="attendanceMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="attendance-information">
+      <h2>Attendance Qualification</h2>
+      <p>Player with an attendance rate of 75% or above meet the attendance requirement for MSSD selection.</p>
+      <div class="qualification-card">
+        <h3>MSSD Attendance Requirement</h3>
+        <p>Minimum Attendance Rate:<strong>75%</strong></p>
+        <p id="qualifiedCount">Qualified Players: 0</p>
+        <p id="attentionCount">Player Needing Attention: 0</p>
+      </div>
+      <p>Attendance rate is calculated using the number of Present or Late records divided by the total number of saved training sessions.</p>
+    </section>
+    <section class="attendance-history">
+      <h2>Saved Attendance Sessions</h2>
+      <p>View the previously saved training attendance records.</p>
+      <div class="table-wrapper">
+        <table>
+          <caption>Attendance Session History</caption>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Training Date</th>
+              <th scope="col">Squad</th>
+              <th scope="col">Present</th>
+              <th scope="col">Absent</th>
+              <th scope="col">Late</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <p>$copy; 2026 SK Teruntum Sports Co-curriculaar Unit. Grassroots Footy.</p>
+  </footer>
 </body>
