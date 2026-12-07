@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Training Attendance | Grassroots Footy</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="attendance.js" defer></script>
 </head>
   
 <body>
@@ -22,111 +23,194 @@
       </ul>
     </nav>
   </header>
+  
   <main>
     <section class="hero-banner">
       <h2>Training Attendance</h2>
-      <p>
-        SK Teruntum Football Portal
-      </p>
+      <p>Manage and monitor football training attendance</p>
     </section>
+    
     <section class="page-heading">
       <h2>Manage Training Attendance</h2>
-      <p>
-        Record and monitor player's attendance for each football training session.
-      </p>
+      <p>Record player attendance and monitor their attendance performance for MSSD selection.</p>
     </section>
+    
     <section class="attendance-summary">
       <h2>Attendance Overview</h2>
 
-      <div class="summary-card">
+      <div class="summary-card present-card">
         <h3>Present</h3>
         <p id="presentCount">0</p>
-        <span>Registerd Players in selected squad</span>
+        <span>Players present</span>
       </div>
-      <div class="summary-card">
-        <h3>Absent</h3>
+      
+      <div class="summary-card late-card">
+        <h3>Late</h3>
         <p id="lateCount">0</p>
         <span>Players arriving late</span>
       </div>
+
+      <div class="summary-card absent-card">
+        <h3>Absent</h3>
+        <p id="absentCount">0</p>
+        <span>Players absent</span>
+      </div>
     </section>
+    
     <section class="attendance-selection">
       <h2>Training Session Details</h2>
-      <div class="form-group">
+      <p class="small-note top-note">Select the training date and squad before recording attendance.</p>
+      <div class="form-row">
+       <div class="form-group">
         <label for="sessionDate">Training Date</label>
-        <input type="data" id="sessionDate" required></div>
+        <input type="date" id="sessionDate" required>
+      </div>
+      
       <div class="form-group">
         <label for="squadCategory">Squad Category</label>
-        <select id="squadCategory" name="squadCategory">
-          <option value="U10">Under-10(U10)</option>
-          <option value="U12">Under-12(U12)</option>
+        <select id="squadCategory">
+          <option value="U10">U10</option>
+          <option value="U11">U11</option>
+          <option value="U12">U12</option>
         </select>
       </div>
+      </div>
     </section>
+    
     <section class="attendance-records">
-      <h2>Player Attendance Records</h2>
-      <p>
-        Select an attendance status for each player before saving the training session.
-      </p>
-      <div class="form-group">
-        <label for="searchPlayer">Search Player Name or Mykid></label>
+      <div class="section-heading">
+        <div>
+           <h2>Player Attendance Records</h2>
+          <p>Enter a player's MyKid to set their status, then click Save Attendance to record the session.</p>
+        </div>
+
+        <span id="recordStatus" class="record-status">Not Saved</span>
+      </div>
+
+      <div class="quick-mykid-box">
+        <h3>Record by Player MyKid</h3>
+        <p class="small-note">Enter a player's MyKid number and choose Present, Late or Absent. Squad mismatch will be blocked with a warning.</p>
+
+        <div class="quick-mykid-grid">
+          <div class="form-group">
+            <label for ="myKidInput">Player MyKid Number</label>
+            <input type="text" id="myKidInput" placeholder="Enter MyKid number (e.g. 000000000001)">
+          </div>
+
+          <div class="form-group">
+            <label for="myKidStatus">Attendance Status</label>
+            <select id="myKidStatus">
+              <option value="Present">Present</option>
+              <option value="Late">Late</option>
+              <option value="Absent">Absent</option>
+            </select>
+          </div>
+
+          <div class="form-group quick-btn-group">
+            <button type="button" id="applyMyKidBtn" class="btn-secondary">Set Status</button>
+          </div>
+        </div>
+      </div>
+              
+      <div class="form-group search-group">
+        <label for="searchPlayer">Search Player</label>
         <input type="search" id="searchPlayer" name="searchPlayer" placeholder="Enter player name or MyKid number..">
       </div>
+      
       <div class="attendance-actions">
-        <button type="button" id="markAllPresent">Mark All Present</button>
-        <button type="button" id="SaveAttendance">Save Attendance</button>
+        <button type="button" id="saveAttendance" class="btn-primary">Save Attendance</button>
+         <button type="button" id="clearAttendance" class="btn-primary">Clear Selection</button>
       </div>
+
+      <p id="attendanceMessage" role="status" aria-live="polite"></p>
+      
       <div class="table-wrapper">
         <table>
           <caption>Training Attendance List</caption>
           <thead>
            <tr>
-            <th scope="col">No.</th>
-            <th scope="col">Player Name</th>
-            <th scope="col">MyKid Number</th>
-            <th scope="col">Squad</th>
-            <th scope="col">Attendance Status</th>
-            <th scope="col">Attendance Rate</th>
+            <th>No.</th>
+            <th>Player Name</th>
+            <th>MyKid Number</th>
+            <th>Squad</th>
+            <th>Attendance Status</th>
+            <th>Attendance Rate</th>
            </tr>
         </thead>
+          
         <tbody id="attendanceTableBody"></tbody>
+       </table>
+      </div>
+    </section>
+    
+    <section class="attendance-information">
+      <h2> MSSD Attendance Qualification</h2>
+      
+      <p>Players with an attendance rate of 75% or above meet the attendance requirement for MSSD selection.</p>
+      
+      <div class="qualification-summary">
+        <div class="qualification-card qualified-card">
+        <h3>Qualified Players (&ge; 75%)</h3>
+        <p id="qualifiedCount"> 0</p>
+        </div>
+
+        <div class="qualification-card attention-card">
+          <h3>Below Requirement (&alt; 75%)</h3>
+          <p id="attentionCount"> 0</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Player MSSD Qualification Status</caption>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Player Name</th>
+              <th>MyKid Number</th>
+              <th>Squad</th>
+              <th>Session</th>
+              <th>Attendance Rate</th>
+              <th>Qualification Status</th>
+            </tr>
+          </thead>
+          <tbody id="qualificationTableBody"></tbody>
         </table>
       </div>
-      <p id="attendanceMessage" role="status" aria-live="polite"></p>
     </section>
-    <section class="attendance-information">
-      <h2>Attendance Qualification</h2>
-      <p>Player with an attendance rate of 75% or above meet the attendance requirement for MSSD selection.</p>
-      <div class="qualification-card">
-        <h3>MSSD Attendance Requirement</h3>
-        <p>Minimum Attendance Rate:<strong>75%</strong></p>
-        <p id="qualifiedCount">Qualified Players: 0</p>
-        <p id="attentionCount">Player Needing Attention: 0</p>
-      </div>
-      <p>Attendance rate is calculated using the number of Present or Late records divided by the total number of saved training sessions.</p>
-    </section>
+    
     <section class="attendance-history">
       <h2>Saved Attendance Sessions</h2>
+      
       <p>View the previously saved training attendance records.</p>
+      
       <div class="table-wrapper">
         <table>
           <caption>Attendance Session History</caption>
+          
           <thead>
             <tr>
-              <th scope="col">No.</th>
-              <th scope="col">Training Date</th>
-              <th scope="col">Squad</th>
-              <th scope="col">Present</th>
-              <th scope="col">Absent</th>
-              <th scope="col">Late</th>
+              <th>No.</th>
+              <th>Training Date</th>
+              <th>Squad</th>
+              <th>Present</th>
+              <th>Late</th>
+              <th>Absent</th>
+              <th>Total Players</th>
             </tr>
           </thead>
           <tbody id="historyTableBody"></tbody>
         </table>
       </div>
+
+      <div class="history-actions">
+        <button type="button" id="deleteSession" class="btn-danger">Delete Saved Session</button>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>$copy; 2026 SK Teruntum Sports Co-curriculaar Unit. Grassroots Footy.</p>
+    <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.</p>
   </footer>
 </body>
+</html>
