@@ -1,28 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Player Fitness Benchmarks | Grassroots Footy</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- External JavaScript -->
-    <script src="js/fitness.js" defer></script>
+    <!--general/main css for all pages-->
+    <link rel="stylesheet" href="../css/style.css">
+    <!--css for fitness page-->
+    <link rel="stylesheet" href="../css/fitness.css">
+    <!--javascript for fitness page-->
+    <script src="../js/fitness.js" defer></script>
 </head>
-
 <body>
-
-    <!-- Website Header -->
+    <!--website header-->
     <header>
-
         <h1>Grassroots Footy</h1>
         <p>SK Teruntum Football Portal</p>
 
-        <!-- Main Navigation -->
+        <!--main navigation-->
         <nav aria-label="Main navigation">
             <ul>
                 <li><a href="dashboard.html">Dashboard</a></li>
@@ -32,274 +27,141 @@
                 <li><a href="mssd-export.html">MSSD Export</a></li>
             </ul>
         </nav>
-
     </header>
 
-
-    <!-- Main Content -->
+    <!--main content-->
     <main>
-
-        <!-- Fitness Banner -->
-        <section class="hero-banner" aria-label="Player fitness banner">
-            <h2>Player Fitness Benchmarks</h2>
-            <p>Track player fitness performance and monitor physical progress.</p>
+        <!--fitness hero banner-->
+        <section class="hero-banner">
+            <img src="../images/fitness-banner.jpg" alt="Football training field with cones">
+            <div class="hero-text">
+                <p>SK Teruntum Football Portal</p>
+            </div>
         </section>
-
-
-        <!-- Page Introduction -->
+        <!--page heading-->
         <section class="page-heading">
-
             <h2>Player Fitness Benchmarks</h2>
-
-            <p>
-                Record and monitor players' 30-metre sprint times,
-                stamina laps and agility scores.
-            </p>
-
+            <p>Record student sprint times, stamina running laps and motor agility scores.</p>
         </section>
 
-
-        <!-- Fitness Summary -->
-        <section class="fitness-summary" aria-label="Fitness summary">
-
-            <h2>Fitness Overview</h2>
-
-            <article class="summary-card">
-                <h3>Recorded Entries</h3>
-                <p>30</p>
-                <p>Fitness records</p>
-            </article>
-
-            <article class="summary-card">
-                <h3>Average 30m Sprint</h3>
-                <p>5.02 seconds</p>
-                <p>Team average</p>
-            </article>
-
-            <article class="summary-card">
-                <h3>Average Stamina Laps</h3>
-                <p>5.4 laps</p>
-                <p>Team average</p>
-            </article>
-
-            <article class="summary-card">
-                <h3>Target MVPA Met</h3>
-                <p>85%</p>
-                <p>Activity target</p>
-            </article>
-
+        <!--fitness summary-->
+        <section class="fitness-summary">
+            <h2>Fitness Summary</h2>
+            <div class="summary-container">
+                <article class="summary-card">
+                    <h3>Recorded Entries</h3>
+                    <p id="recordedEntries">0</p>
+                    <p>Recorded fitness assessments</p>
+                </article>
+                <article class="summary-card">
+                    <h3>Average 30m Sprint</h3>
+                    <p id="averageSprint">0.00s</p>
+                    <p>Average sprint time</p>
+                </article>
+                <article class="summary-card">
+                    <h3>Average Stamina Laps</h3>
+                    <p id="averageStamina">0.0</p>
+                    <p>Average number of laps</p>
+                </article>
+                <article class="summary-card">
+                    <h3>Target MVPA Met</h3>
+                    <p id="targetMVPA">0%</p>
+                    <p>Fitness target progress</p>
+                </article>
+            </div>
         </section>
 
+        <!--fitness assessment entry-->
+        <section class="fitness-entry">
+            <details>
+                <summary>Record Fitness Assessment</summary>
+                <form id="fitnessForm">
+                    <div class="form-row">
+                        <label for="fitnessPlayer">Select Player</label>
+                        <select id="fitnessPlayer" name="fitnessPlayer" required>
+                            <option value="">Select a player</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="sprintTime">30m Sprint Time (seconds)</label>
+                        <input type="number" id="sprintTime" name="sprintTime" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="staminaLaps">Stamina Laps</label>
+                        <input type="number" id="staminaLaps" name="staminaLaps" min="0" step="1" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="agilityRating">Agility Rating (1-10)</label>
+                        <input type="number" id="agilityRating" name="agilityRating" min="1" max="10" step="1" required>
+                    </div>
+                    <button type="submit">Submit Fitness Assessment</button>
+                </form>
+            </details>
+        </section>
 
-        <!-- Export Fitness Report -->
+        <!--fitness report-->
         <section class="report-section">
-
             <h2>Fitness Reports</h2>
-
-            <p>
-                Generate a report containing the recorded
-                player fitness information.
-            </p>
-
-            <button type="button" id="exportFitnessReport">
-                Export Fitness Report
-            </button>
-
+            <button type="button" id="exportFitnessReport">Export Roster PDF</button>
         </section>
 
-
-        <!-- Search and Filter -->
+        <!--search and filter-->
         <section class="filter-section">
-
-            <h2>Search and Filter Players</h2>
-
             <form id="fitnessFilterForm">
-
-                <div class="form-group">
-
-                    <label for="searchPlayer">
-                        Search Player Name or MyKid
-                    </label>
-
-                    <input
-                        type="search"
-                        id="searchPlayer"
-                        name="searchPlayer"
-                        placeholder="e.g. Sample Player 01"
-                    >
-
+                <div class="form-row">
+                    <label for="searchPlayer">Search Player Name or MyKid</label>
+                    <input type="search" id="searchPlayer" name="searchPlayer" placeholder="e.g. Muhammad Ali...">
                 </div>
-
-
-                <div class="form-group">
-
-                    <label for="squadCategory">
-                        Squad Category
-                    </label>
-
+                <div class="form-row">
+                    <label for="squadCategory">Squad Category</label>
                     <select id="squadCategory" name="squadCategory">
-
                         <option value="all">All Squads</option>
-                        <option value="U10">U10</option>
                         <option value="U12">U12</option>
-
+                        <option value="U10">U10</option>
                     </select>
-
                 </div>
-
-
-                <div class="form-group">
-
-                    <label for="fitnessStatus">
-                        Athlete Status
-                    </label>
-
+                <div class="form-row">
+                    <label for="fitnessStatus">Player Status</label>
                     <select id="fitnessStatus" name="fitnessStatus">
-
                         <option value="all">Any Status</option>
                         <option value="high">High Fitness</option>
                         <option value="good">Good</option>
                         <option value="developing">Developing</option>
-
                     </select>
-
                 </div>
-
             </form>
-
         </section>
 
-
-        <!-- Player Fitness Records -->
+        <!--fitness records-->
         <section class="fitness-records">
-
-            <h2>Player Fitness Records</h2>
-
-            <p>
-                The following table displays the recorded
-                fitness results for each player.
-            </p>
-
-            <table>
-
-                <caption>Player Fitness Assessment Records</caption>
-
-                <thead>
-
-                    <tr>
-                        <th scope="col">No.</th>
-                        <th scope="col">Player Details</th>
-                        <th scope="col">Squad</th>
-                        <th scope="col">30m Sprint (sec)</th>
-                        <th scope="col">Stamina (laps)</th>
-                        <th scope="col">Agility Rating</th>
-                        <th scope="col">Fitness Status</th>
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td>Sample Player 01</td>
-                        <td>U12</td>
-                        <td>4.82</td>
-                        <td>6</td>
-                        <td>8 / 10</td>
-                        <td>High Fitness</td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>Sample Player 02</td>
-                        <td>U12</td>
-                        <td>5.10</td>
-                        <td>5</td>
-                        <td>7 / 10</td>
-                        <td>Good</td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>Sample Player 03</td>
-                        <td>U12</td>
-                        <td>5.45</td>
-                        <td>4</td>
-                        <td>6 / 10</td>
-                        <td>Developing</td>
-                    </tr>
-
-                    <tr>
-                        <td>4</td>
-                        <td>Sample Player 04</td>
-                        <td>U12</td>
-                        <td>5.20</td>
-                        <td>5</td>
-                        <td>7 / 10</td>
-                        <td>Good</td>
-                    </tr>
-
-                    <tr>
-                        <td>5</td>
-                        <td>Sample Player 05</td>
-                        <td>U12</td>
-                        <td>4.68</td>
-                        <td>7</td>
-                        <td>8 / 10</td>
-                        <td>High Fitness</td>
-                    </tr>
-
-                    <tr>
-                        <td>6</td>
-                        <td>Sample Player 06</td>
-                        <td>U10</td>
-                        <td>5.60</td>
-                        <td>4</td>
-                        <td>6 / 10</td>
-                        <td>Developing</td>
-                    </tr>
-
-                    <tr>
-                        <td>7</td>
-                        <td>Sample Player 07</td>
-                        <td>U10</td>
-                        <td>5.15</td>
-                        <td>5</td>
-                        <td>8 / 10</td>
-                        <td>Good</td>
-                    </tr>
-
-                    <tr>
-                        <td>8</td>
-                        <td>Sample Player 08</td>
-                        <td>U10</td>
-                        <td>5.35</td>
-                        <td>5</td>
-                        <td>7 / 10</td>
-                        <td>Good</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
+            <h2>Fitness Records</h2>
+            <div class="table-container">
+                <table class="tblCenter" border="1">
+                    <caption>Player Fitness Assessment Records</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">No.</th>
+                            <th scope="col">Player Details</th>
+                            <th scope="col">Squad</th>
+                            <th scope="col">30m Sprint (sec)</th>
+                            <th scope="col">Stamina (laps)</th>
+                            <th scope="col">Agility Rating</th>
+                            <th scope="col">Fitness Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fitnessRecords">
+                        <tr>
+                            <td colspan="7">No fitness records available yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
-
     </main>
 
-
-    <!-- Website Footer -->
+    <!--website footer-->
     <footer>
-
-        <p>
-            &copy; 2026 SK Teruntum Sports Co-curricular Unit.
-            Grassroots Footy.
-        </p>
-
+        <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.</p>
     </footer>
-
 </body>
-
 </html>
