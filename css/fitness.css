@@ -1,0 +1,296 @@
+body {
+    background-color: #e8e4d8;
+    color: #292d25;
+}
+
+/* hero banner */
+.hero-banner {
+    margin-bottom: 18px;
+}
+
+.hero-banner img {
+    height: 230px;
+}
+
+.hero-text h2 {
+    position: absolute;
+    top: 25px;
+    left: 8%;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.hero-text p {
+    position: absolute;
+    top: 5px;
+    right: 5%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* page heading */
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 15px 18px 20px;
+    color: #292d25;
+}
+
+.page-heading h2 {
+    margin: 0;
+    padding-right: 12px;
+    font-size: 21px;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #292d25;
+}
+
+.page-heading p {
+    width: 100%;
+    margin: 3px 0 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* fitness summary */
+.fitness-summary {
+    margin: 20px 0;
+}
+
+/* hide extra section heading */
+.fitness-summary > h2 {
+    display: none;
+}
+
+/* four summary cards */
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 105px;
+    padding: 10px;
+    background-color: #60752b;
+    color: #e8e4d8;
+    border: 2px solid #4e6126;
+    border-radius: 7px;
+}
+
+.summary-card h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.summary-card p {
+    margin: 4px 0 0;
+}
+
+/* large summary numbers */
+.summary-card p[id] {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* small description under numbers */
+.summary-card p:not([id]) {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* fitness assessment entry */
+.fitness-entry {
+    margin: 12px 0;
+    padding: 8px 12px;
+    background-color: #e1ddcf;
+    border-radius: 5px;
+}
+
+.fitness-entry summary {
+    color: #35432b;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fitness-entry form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fitness-entry .form-row {
+    flex: 1;
+    min-width: 150px;
+}
+
+.fomr-row label {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.fitness-entry button {
+    align-self: end;
+}
+
+/* fitness report */
+.report-section {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 0;
+}
+
+/* hide extra report heading */
+.report-section h2 {
+    display: none;
+}
+
+/* smaller export button */
+.report-section button {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* search and filter section */
+.filter-section {
+    margin: 12px 25px;
+    padding: 12px;
+    border: 1px solid #526044;
+    background-color: #e8e4d8;
+}
+
+#fitnessFilterForm {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+#fitnessFilterForm .form-row {
+    flex: 1;
+    min-width: 0;
+}
+
+#fitnessFilterForm input,
+#fitnessFilterForm select {
+    width: 100%;
+    background-color: #f2f0e8;
+}
+
+/* fitness records table */
+.fitness-records {
+    margin: 12px 10px 30px;
+}
+
+/* hide extra table heading */
+.fitness-records h2 {
+    display: none;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fitness-records table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #e8e4d8;
+    color: #292d25;
+    font-size: 12px;
+    text-align: center;
+}
+
+.fitness-records table caption {
+    display: none;
+}
+
+.fitness-records table th,
+.fitness-records table td {
+    padding: 12px 6px;
+    border: 1px solid #55564e;
+}
+
+.fitness-records table th {
+    height: 5px;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.fitness-records table td {
+    height: 65px;
+}
+
+.fitness-records table tbody tr:hover {
+    background-color: #dedacb;
+}
+
+/* tablet */
+@media screen and (max-width: 900px) {
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #fitnessFilterForm {
+        flex-wrap: wrap;
+    }
+
+    #fitnessFilterForm .form-row {
+        min-width: 180px;
+    }
+}
+
+/* mobile */
+@media screen and (max-width: 600px) {
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-card {
+        min-height: 95px;
+    }
+
+    .page-heading {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+
+    .page-heading h2 {
+        font-size: 17px;
+    }
+
+    .page-heading p {
+        font-size: 10px;
+    }
+
+    #fitnessFilterForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #fitnessFilterForm .form-row {
+        width: 100%;
+    }
+
+    .fitness-records table {
+        min-width: 650px;
+    }
+}
