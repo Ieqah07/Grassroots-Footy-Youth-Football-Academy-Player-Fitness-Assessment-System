@@ -1,0 +1,376 @@
+/* page background */
+body {
+    background-color: #111710;
+    color: #f0f0e8;
+}
+
+/* website navigation */
+body > header {
+    background-color: #111710;
+    color: white;
+}
+
+body > header nav a {
+    color: white;
+}
+
+body > header nav a:hover,
+body > header nav a[aria-current="page"] {
+    background-color: #617735;
+    color: white;
+}
+
+/* main content */
+main {
+    width: 96%;
+    max-width: 1200px;
+    margin: 12px auto 30px;
+}
+
+/* hero banner */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.hero-banner img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    color: white;
+}
+
+.hero-text h2 {
+    position: absolute;
+    right: 12%;
+    bottom: 25px;
+    margin: 0;
+    font-size: 27px;
+}
+
+.hero-text p {
+    position: absolute;
+    top: 8px;
+    right: 5%;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* page heading */
+.page-heading {
+    margin: 18px 12px;
+    text-align: left;
+    color: #f0f0e8;
+}
+
+.page-heading h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.page-heading p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #c9cbbd;
+}
+
+/* tournament category */
+.tournament-category {
+    margin: 25px 0;
+}
+
+/* U12/U10 heading */
+.category-heading {
+    margin: 15px 10px;
+}
+
+.category-heading h2 {
+    margin-bottom: 5px;
+    color: #d6dfb4;
+    font-size: 19px;
+}
+
+.category-heading p {
+    margin-top: 0;
+    color: #c2c7b5;
+    font-size: 12px;
+}
+
+/* team selection bar */
+.team-selection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 12px 18px;
+    background-color: #617735;
+    color:white;
+    border-radius: 8px;
+}
+
+/* player selection progress */
+.selection-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    color: #edf0df;
+}
+
+/* U12/U10 label */
+.category-label {
+    padding: 4px 9px;
+    background-color: #d3dcae;
+    color: #354526;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+/* export button */
+.team-selection button {
+    padding: 7px 12px;
+    background-color: #34452b;
+    color: white;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.team-selection button:hover {
+    background-color: #26351f;
+}
+
+/* registration document */
+.registration-preview {
+    width: 100%;
+    max-width: 1100px;
+    margin: 15px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #d4d4d4;
+}
+
+/* official document heading */
+.registration-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    text-align: center;
+    color: #222222;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* school crest */
+.registration-header .school-crest {
+    display: block;
+    width: 65px;
+    height: auto;
+    margin: 0 auto 10px;
+}
+
+/* document heading text */
+.registration-header p {
+    margin: 4px 0;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.registration-header h2 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.registration-header h3 {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.registration-header h4 {
+    margin: 5px 0;
+    font-size: 12px;
+}
+
+/* team information */
+.team-information {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #eeeeee;
+    color: #222222;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* registration table */
+.registration-preview .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.registration-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    color: #222222;
+    font-size: 10px;
+}
+
+.registration-preview table caption {
+    padding: 8px;
+    font-weight: bold;
+}
+
+.registration-preview table th {
+    padding: 9px 5px;
+    background-color: #e9e9e9;
+    border: 1px solid #d0d0d0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.registration-preview table td {
+    padding: 8px 5px;
+    border-bottom: 1px solid #dddddd;
+    text-align: center;
+}
+
+/* approval and signature section */
+.approval-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+    color: #222222;
+}
+
+.approval-box {
+    min-height: 110px;
+    padding: 12px;
+    background-color: #eeeeee;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.approval-box h3 {
+    margin-top: 0;
+    font-size: 11px;
+}
+
+.approval-box p {
+    font-size: 10px;
+}
+
+/* export information */
+.export-information {
+    margin: 25px 0;
+    padding: 18px;
+    background-color: #263326;
+    color: #eeeeea;
+    border-radius: 8px;
+}
+
+.export-information h2 {
+    color: #d6dfb4;
+}
+
+/* footer */
+body > footer {
+    background-color: #0b100b;
+    color: #ccccbf;
+}
+
+/* tablet */
+@media screen and (max-width: 900px) {
+    .registration-preview {
+        padding: 20px;
+    }
+
+    .registration-preview table {
+        font-size: 9px;
+    }
+
+    .registration-preview table th,
+    .registration-preview table td {
+        padding: 7px 4px;
+    }
+}
+
+/* mobile */
+@media screen and (max-width: 600px) {
+    .hero-banner img {
+        height: 180px;
+    }
+
+    .hero-text h2 {
+        right: 10%;
+        bottom: 20px;
+        font-size: 21px;
+    }
+
+    .page-heading {
+        margin: 15px 5px;
+    }
+
+    .page-heading h2 {
+        font-size: 18px;
+    }
+
+    .team-selection {
+        padding: 10px;
+    }
+
+    .registration-preview {
+        padding: 12px;
+    }
+
+    .registration-header .school-crest {
+        width: 50px;
+    }
+
+    .registration-header p {
+        font-size: 8px;
+    }
+
+    .registration-header h2 {
+        font-size: 13px;
+    }
+
+    .registration-header h3 {
+        font-size: 11px;
+    }
+
+    .registration-header h4 {
+        font-size: 10px;
+    }
+
+    .registration-preview table {
+        min-width: 550px;
+        font-size: 9px;
+    }
+
+    .approval-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .approval-box {
+        min-height: 100px;
+        padding: 8px;
+        font-size: 8px;
+    }
+}
