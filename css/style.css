@@ -1,0 +1,135 @@
+/* pages settings */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* website header */
+body > header {
+    background-color: #e8e4d8;
+    color: #292d25;
+    padding: 8px 20px;
+}
+
+body > header > h1,
+body > header > p {
+    display: none;
+}
+
+/* website navigation */
+body > header nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body > header nav a {
+    display: block;
+    padding: 5px 12px;
+    color: #292d25;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+body > header nav a:hover,
+body > header nav a[aria-current="page"] {
+    background-color: #d0d5bd;
+}
+
+/* main content */
+main {
+    width: 96%;
+    max-width: 1400px;
+    margin: 12px auto;
+}
+
+/* hero banner */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.hero-banner img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* hero text */
+.hero-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    color: white;
+}
+
+/* buttons */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #405b32;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #293e24;
+}
+
+/* form controls */
+input, select {
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* footer */
+body > footer {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #202b25;
+    color: white;
+    text-align: center;
+}
+
+/* mobile navigation */
+@media screen and (max-width: 600px) {
+    body > header nav ul {
+        gap: 5px;
+    }
+
+    body > header nav a {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .hero-banner img {
+        height: 180px;
+    }
+}
