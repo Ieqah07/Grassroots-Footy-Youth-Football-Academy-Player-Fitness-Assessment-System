@@ -5,6 +5,477 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Player Registry &amp; Individual Rates - SK Teruntum Football Portal</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Basic reset so there's no weird default spacing from the browser */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Warm cream background matching our Figma theme */
+    body {
+      background-color: #ebe9df;
+      color: #1c241b;
+      padding: 20px;
+    }
+
+    /* Keeps the main page content centered and neat on desktop screens */
+    body > nav,
+    body > header,
+    body > section,
+    body > div,
+    body > footer {
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Top navigation bar wrapper */
+    nav[aria-label="Main navigation"] {
+      padding: 12px 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Horizontal flex list for the nav links without bullet dots */
+    nav[aria-label="Main navigation"] ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    /* Styling for each navigation link */
+    nav[aria-label="Main navigation"] a {
+      text-decoration: none;
+      color: #2c352a;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 8px 22px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    /* Highlights the active Players tab with a soft green pill */
+    nav[aria-label="Main navigation"] a[href="players.html"] {
+      background-color: #d6dec8;
+      color: #1f331d;
+      font-weight: 700;
+    }
+
+    /* Hero banner with green gradient overlay so white text stands out */
+    .hero-banner {
+      position: relative;
+      height: 270px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(rgba(15, 45, 20, 0.45), rgba(10, 35, 15, 0.65)),
+                  url('banner-players.jpg') center/cover no-repeat;
+      background-color: #1b4322;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Positions the "Make it Happen" slogan near the center-right */
+    .hero-text-center {
+      position: absolute;
+      top: 42%;
+      left: 52%;
+      transform: translate(-30%, -50%);
+      color: #ffffff;
+    }
+
+    /* Lighter font weight for "Make it" */
+    .hero-text-center .light-title {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      display: block;
+    }
+
+    /* Bold font weight and offset for "Happen" */
+    .hero-text-center .bold-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-left: 48px;
+      display: block;
+    }
+
+    /* Portal label pinned at the bottom-left of the banner */
+    .hero-badge-bottom {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 2px solid #ffffff;
+      padding-bottom: 4px;
+    }
+
+    /* Page title section spacing */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    /* Flex row holding the main heading and horizontal line beside it */
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Main H1 heading style */
+    .title-row h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #182017;
+    }
+
+    /* Dark horizontal line stretching to the right of the heading */
+    .title-line {
+      flex: 1;
+      height: 2px;
+      background-color: #2c352a;
+    }
+
+    /* Subtitle with a vertical accent bar on the left */
+    .subtitle-row {
+      margin-top: 6px;
+      padding-left: 44px;
+      border-left: 3px solid #182017;
+      margin-left: 42px;
+      color: #4b5449;
+      font-size: 15px;
+    }
+
+    /* Three equal columns for the green summary cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 820px;
+      margin-bottom: 26px;
+    }
+
+    /* Olive green summary metric card */
+    .stat-card {
+      background-color: #5b7b2f;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    /* Top row inside card holding uppercase title and emoji icon */
+    .stat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1c2814;
+      letter-spacing: 0.4px;
+    }
+
+    /* Small (>=75%) label under MSSD ELIGIBLE */
+    .stat-card .sub-tag {
+      font-size: 12px;
+      color: #dce8c8;
+      margin-top: 2px;
+    }
+
+    /* Big main number like 30, 26, or 2 */
+    .stat-main-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e9f2d8;
+      margin: 8px 0;
+    }
+
+    /* Smaller muted text next to the main number like "/ 30" */
+    .stat-main-num span {
+      font-size: 14px;
+      font-weight: 400;
+      color: #cfe0b4;
+    }
+
+    /* Bottom details inside each summary card */
+    .stat-footer {
+      font-size: 11px;
+      color: #e4eed2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Dark green mini badges for U10: 16 and U12: 14 */
+    .squad-mini-box {
+      background-color: #3d561c;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 10px;
+    }
+
+    /* Wrapper for the 86.6% eligibility progress bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* Dark background track of the progress bar */
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background-color: #364d19;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* Light green filled bar showing 86.6% progress */
+    .progress-fill {
+      width: 86.6%;
+      height: 100%;
+      background-color: #c5d99e;
+    }
+
+    /* Pushes the Export Roster PDF button to the right */
+    .export-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    /* Dark forest green export button */
+    .btn-export {
+      background-color: #2f5425;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Outlined box holding search input and dropdown filters */
+    .filter-panel {
+      background-color: #ebe9df;
+      border: 1.5px solid #2c352a;
+      border-radius: 6px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    /* Uppercase labels above each filter input */
+    .filter-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3c463a;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Pill-shaped search bar and select dropdowns */
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 20px;
+      border: 1px solid #c4c7bc;
+      background-color: #e4e5dc;
+      font-size: 13px;
+      color: #333;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Row holding the Register button on the left and status legend on the right */
+    .action-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Sage green Register New Player button */
+    .btn-register {
+      background-color: #9cb084;
+      color: #162214;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Container for the green and yellow status dots */
+    .legend-items {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+      color: #5b6358;
+    }
+
+    /* Small circular dot for legend labels */
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Green dot for qualified players */
+    .dot-green { background-color: #6b8e36; }
+
+    /* Amber dot for players below 75% attendance */
+    .dot-amber { background-color: #d4a738; }
+
+    /* Allows horizontal scrolling on smaller screens so the table never breaks */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background-color: #e6e5dc;
+      border: 1px solid #4c544a;
+    }
+
+    /* Clean full-width player registry table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 850px;
+      text-align: center;
+    }
+
+    /* Table header and data cell borders and spacing */
+    th, td {
+      border: 1px solid #596157;
+      padding: 10px 8px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    /* Table header background and bold uppercase text */
+    th {
+      background-color: #e2e1d7;
+      font-weight: 600;
+      color: #1f261e;
+      text-transform: uppercase;
+    }
+
+    /* Rounded pill badge for ACTIVE / INJURED status */
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Green badge for active players */
+    .status-active {
+      background-color: #799c3c;
+      color: #18260b;
+    }
+
+    /* Yellow-orange badge for injured players */
+    .status-injured {
+      background-color: #d6a84f;
+      color: #2b1d04;
+    }
+
+    /* Stacks the view and edit buttons vertically inside the Action column */
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    /* Small gray pill buttons for view and edit */
+    .btn-mini {
+      background-color: #c9cbc1;
+      border: none;
+      border-radius: 10px;
+      padding: 2px 12px;
+      font-size: 11px;
+      color: #2d332c;
+      cursor: pointer;
+      width: 58px;
+    }
+
+    /* Bottom bar showing page count on the left and Previous/Next on the right */
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6c7369;
+    }
+
+    /* Groups Previous and Next buttons side-by-side */
+    .page-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Disabled-looking Previous button style */
+    .btn-page {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      border: 1px solid #b8bcb0;
+      background-color: #e4e5dc;
+      color: #8b9188;
+      cursor: pointer;
+    }
+
+    /* Highlighted border for active Next button */
+    .btn-page.active-next {
+      border: 1.5px solid #2c352a;
+      color: #1c241b;
+      font-weight: 600;
+    }
+
+    /* Tablet & mobile view: stack the 3 metric cards and filter inputs into 1 column */
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-panel {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      nav[aria-label="Main navigation"] ul {
+        gap: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -19,7 +490,7 @@
             </ul>
         </nav>
 
-    <!-- Hero Banner -->
+    <!-- Hero Banner with slogan and school portal label -->
     <header class="hero-banner">
       <div class="hero-text-center">
         <span class="light-title">Make it</span>
@@ -28,7 +499,7 @@
       <div class="hero-badge-bottom">SK Teruntum Football Portal</div>
     </header>
 
-    <!-- Section Heading -->
+    <!-- Section Heading and short subtitle -->
     <section class="page-header">
       <div class="title-row">
         <h1>Player Registry &amp; Individual Rates</h1>
@@ -39,9 +510,9 @@
       </div>
     </section>
 
-    <!-- Summary Metric Cards -->
+    <!-- Summary Metric Cards (3 olive green cards) -->
     <section class="stats-grid">
-      <!-- Card 1 -->
+      <!-- Card 1: Total registered players split by U10 and U12 -->
       <div class="stat-card">
         <div class="stat-card-top">
           <span>TOTAL PLAYERS</span>
@@ -57,7 +528,7 @@
         </div>
       </div>
 
-      <!-- Card 2 -->
+      <!-- Card 2: Players who hit 75% attendance for MSSD eligibility -->
       <div class="stat-card">
         <div class="stat-card-top">
           <span>MSSD ELIGIBLE</span>
@@ -75,7 +546,7 @@
         </div>
       </div>
 
-      <!-- Card 3 -->
+      <!-- Card 3: Injured players currently in rehab -->
       <div class="stat-card">
         <div class="stat-card-top">
           <span>MEDICAL/REHAB</span>
@@ -88,17 +559,19 @@
       </div>
     </section>
 
-    <!-- Export Button -->
+    <!-- Top-right button to export the full player roster as PDF -->
     <div class="export-row">
       <button type="button" class="btn-export">&#128229; Export Roster PDF</button>
     </div>
 
-    <!-- Search & Filter Box -->
+    <!-- Search & Filter Box for quick player lookup -->
     <section class="filter-panel">
+      <!-- Text input to search by name or MyKid -->
       <div class="filter-group">
         <label for="searchPlayer">SEARCH PLAYER NAME OR MYKID</label>
         <input type="text" id="searchPlayer" name="searchPlayer" placeholder="e.g. Ahmad Daniel...">
       </div>
+      <!-- Dropdown filter for U10 or U12 squad -->
       <div class="filter-group">
         <label for="squadCategory">SQUAD CATEGORY</label>
         <select id="squadCategory" name="squadCategory">
@@ -107,6 +580,7 @@
           <option value="u12">Under-12 (U12)</option>
         </select>
       </div>
+      <!-- Dropdown filter for Active or Injured athletes -->
       <div class="filter-group">
         <label for="athleteStatus">ATHLETE STATUS</label>
         <select id="athleteStatus" name="athleteStatus">
@@ -117,7 +591,7 @@
       </div>
     </section>
 
-    <!-- Register Button & Status Legend -->
+    <!-- Register New Player button and color legend dots -->
     <div class="action-legend-row">
       <button type="button" class="btn-register">&#128100;+ Register New Player</button>
       <div class="legend-items">
@@ -126,7 +600,7 @@
       </div>
     </div>
 
-    <!-- Player Registry Table -->
+    <!-- Player Registry Table showing U12 squad records -->
     <div class="table-wrapper">
       <table border="1">
         <thead>
@@ -143,6 +617,7 @@
           </tr>
         </thead>
         <tbody>
+          <!-- Row 1 -->
           <tr>
             <td>1</td>
             <td>Alfarizqi Rafif bin Ahmad Refendi</td>
@@ -159,6 +634,7 @@
               </div>
             </td>
           </tr>
+          <!-- Row 2 -->
           <tr>
             <td>2</td>
             <td>Muhammad Aqil Fayyadh bin Mohd Nassri</td>
@@ -175,6 +651,7 @@
               </div>
             </td>
           </tr>
+          <!-- Row 3 (Injured player below 75% attendance) -->
           <tr>
             <td>3</td>
             <td>Muhammad Rayyan Rizqi bin Abdul Rahim</td>
@@ -191,6 +668,7 @@
               </div>
             </td>
           </tr>
+          <!-- Row 4 -->
           <tr>
             <td>4</td>
             <td>Riyadh Hafizh bin Fikri</td>
@@ -207,6 +685,7 @@
               </div>
             </td>
           </tr>
+          <!-- Row 5 -->
           <tr>
             <td>5</td>
             <td>Muhammad Aryan Harraz bin Mohd Hafiz</td>
@@ -223,6 +702,7 @@
               </div>
             </td>
           </tr>
+          <!-- Row 6 -->
           <tr>
             <td>6</td>
             <td>Aliyy Aisy Anaqi bin Mohd Azmil</td>
@@ -243,7 +723,7 @@
       </table>
     </div>
 
-    <!-- Pagination Footer -->
+    <!-- Pagination Footer with Previous and Next buttons -->
     <footer class="pagination-bar">
       <div>Showing 1 to 6 of 30 players &bull; Page 1 of 5</div>
       <div class="page-controls">
