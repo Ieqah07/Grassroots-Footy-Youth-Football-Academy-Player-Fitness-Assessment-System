@@ -3,6 +3,11 @@ body {
     color: #292d25;
 }
 
+/* make it same with other pages */
+main {
+    max-width: 1120px;
+}
+
 /* hero banner */
 .hero-banner {
     margin-bottom: 18px;
@@ -11,9 +16,9 @@ body {
 }
 
 .hero-banner img {
-    height: 390px;
+    height: 410px;
     object-fit: cover;
-    object-position: center 45%;
+    object-position: center 50%;
 }
 
 .hero-text h2 {
