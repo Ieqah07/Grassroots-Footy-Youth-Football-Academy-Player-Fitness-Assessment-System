@@ -11,10 +11,9 @@ body {
 }
 
 .hero-banner img {
-    height: 380px;
+    height: 390px;
     object-fit: cover;
     object-position: center 45%;
-    filter: brightness(0.75);
 }
 
 .hero-text h2 {
