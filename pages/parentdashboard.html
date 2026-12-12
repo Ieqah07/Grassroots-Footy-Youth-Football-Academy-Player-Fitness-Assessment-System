@@ -424,6 +424,31 @@
         justify-content: space-between;
       }
     }
+
+    /* Stack all 3 progression charts neatly inside the right yellow panel */
+    .charts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Slightly tighter padding so 3 charts fit nicely without making the card too tall */
+    .chart-mini-box {
+      background-color: #154942;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .chart-mini-box .chart-header {
+      margin-bottom: 4px;
+    }
+
+    .chart-mini-box .chart-svg {
+      height: 58px;
+    }
+
+
   </style>
 </head>
 <body>
@@ -538,23 +563,85 @@
           </div>
         </div>
 
-        <!-- 4-week endurance line chart drawn with simple SVG -->
-        <div class="teal-box">
-          <div class="chart-header">
-            <span>Endurance Progression (Past 4 Weeks)</span>
-            <span class="chart-gain">+16.4% Efficiency</span>
+<!-- 3 Individual 4-Week Progression Charts (Sprint, Stamina, Agility) -->
+        <div class="charts-stack">
+          
+          <!-- Chart 1: 30M Sprint (Lower time = faster) -->
+          <div class="chart-mini-box">
+            <div class="chart-header">
+              <span>30m Sprint Progression (Past 4 Weeks)</span>
+              <span class="chart-gain">-0.28s Faster</span>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 320 62">
+              <line x1="15" y1="46" x2="305" y2="46" stroke="#5b8c85" stroke-width="1.2"/>
+              <!-- Line goes down slightly because lower seconds means faster sprint -->
+              <polyline fill="none" stroke="#ffffff" stroke-width="2" points="35,16 120,24 205,31 285,38"/>
+              <circle cx="35" cy="16" r="3" fill="#ffffff"/>
+              <text x="35" y="10" fill="#cfe3df" font-size="8" text-anchor="middle">5.10s</text>
+              <circle cx="120" cy="24" r="3" fill="#ffffff"/>
+              <text x="120" y="18" fill="#cfe3df" font-size="8" text-anchor="middle">4.98s</text>
+              <circle cx="205" cy="31" r="3" fill="#ffffff"/>
+              <text x="205" y="25" fill="#cfe3df" font-size="8" text-anchor="middle">4.90s</text>
+              <circle cx="285" cy="38" r="3" fill="#ffe285"/>
+              <text x="285" y="32" fill="#ffe285" font-size="8" font-weight="bold" text-anchor="middle">4.82s</text>
+              <!-- Week labels -->
+              <text x="35" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W1</text>
+              <text x="120" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W2</text>
+              <text x="205" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W3</text>
+              <text x="285" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W4</text>
+            </svg>
           </div>
-          <svg class="chart-svg" viewBox="0 0 320 55">
-            <!-- Horizontal base line -->
-            <line x1="10" y1="48" x2="310" y2="48" stroke="#5b8c85" stroke-width="1.5"/>
-            <!-- Upward trend line connecting the 4 weeks -->
-            <polyline fill="none" stroke="#ffffff" stroke-width="2.2" points="25,42 115,31 205,21 295,10"/>
-            <!-- Dots for each week's score -->
-            <circle cx="25" cy="42" r="3.5" fill="#ffffff"/>
-            <circle cx="115" cy="31" r="3.5" fill="#ffffff"/>
-            <circle cx="205" cy="21" r="3.5" fill="#ffffff"/>
-            <circle cx="295" cy="10" r="3.5" fill="#ffffff"/>
-          </svg>
+
+          <!-- Chart 2: Field Stamina (Higher laps = better endurance) -->
+          <div class="chart-mini-box">
+            <div class="chart-header">
+              <span>Field Stamina Progression (Past 4 Weeks)</span>
+              <span class="chart-gain">+2 Laps Gain</span>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 320 62">
+              <line x1="15" y1="46" x2="305" y2="46" stroke="#5b8c85" stroke-width="1.2"/>
+              <polyline fill="none" stroke="#ffffff" stroke-width="2" points="35,38 120,28 205,28 285,16"/>
+              <circle cx="35" cy="38" r="3" fill="#ffffff"/>
+              <text x="35" y="32" fill="#cfe3df" font-size="8" text-anchor="middle">4 Laps</text>
+              <circle cx="120" cy="28" r="3" fill="#ffffff"/>
+              <text x="120" y="22" fill="#cfe3df" font-size="8" text-anchor="middle">5 Laps</text>
+              <circle cx="205" cy="28" r="3" fill="#ffffff"/>
+              <text x="205" y="22" fill="#cfe3df" font-size="8" text-anchor="middle">5 Laps</text>
+              <circle cx="285" cy="16" r="3" fill="#ffe285"/>
+              <text x="285" y="10" fill="#ffe285" font-size="8" font-weight="bold" text-anchor="middle">6 Laps</text>
+              <!-- Week labels -->
+              <text x="35" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W1</text>
+              <text x="120" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W2</text>
+              <text x="205" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W3</text>
+              <text x="285" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W4</text>
+            </svg>
+          </div>
+
+          <!-- Chart 3: Agility Score (Higher score out of 10 = better agility) -->
+          <div class="chart-mini-box">
+            <div class="chart-header">
+              <span>Agility Score Progression (Past 4 Weeks)</span>
+              <span class="chart-gain">+2.0 Pts</span>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 320 62">
+              <line x1="15" y1="46" x2="305" y2="46" stroke="#5b8c85" stroke-width="1.2"/>
+              <polyline fill="none" stroke="#ffffff" stroke-width="2" points="35,38 120,28 205,22 285,16"/>
+              <circle cx="35" cy="38" r="3" fill="#ffffff"/>
+              <text x="35" y="32" fill="#cfe3df" font-size="8" text-anchor="middle">6/10</text>
+              <circle cx="120" cy="28" r="3" fill="#ffffff"/>
+              <text x="120" y="22" fill="#cfe3df" font-size="8" text-anchor="middle">7/10</text>
+              <circle cx="205" cy="22" r="3" fill="#ffffff"/>
+              <text x="205" y="16" fill="#cfe3df" font-size="8" text-anchor="middle">7.5/10</text>
+              <circle cx="285" cy="16" r="3" fill="#ffe285"/>
+              <text x="285" y="10" fill="#ffe285" font-size="8" font-weight="bold" text-anchor="middle">8/10</text>
+              <!-- Week labels -->
+              <text x="35" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W1</text>
+              <text x="120" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W2</text>
+              <text x="205" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W3</text>
+              <text x="285" y="57" fill="#82b5ad" font-size="8" text-anchor="middle">W4</text>
+            </svg>
+          </div>
+
         </div>
 
         <!-- Feedback box from the head coach -->
