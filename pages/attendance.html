@@ -1,216 +1,784 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Training Attendance | Grassroots Footy</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="attendance.js" defer></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Training Attendance | Grassroots Footy</title>
+
+    <script src="attendance.js" defer></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f7f5;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #14532d;
+            color: #ffffff;
+            text-align: center;
+            padding: 22px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            color: #ffffff;
+        }
+
+        header p {
+            margin: 5px 0 15px;
+            color: #dcfce7;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav ul li a {
+            display: block;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #166534;
+            padding: 10px 17px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a[aria-current="page"] {
+            background-color: #bbf7d0;
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #14532d, #15803d);
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero-banner h2 {
+            margin: 0;
+            font-size: 30px;
+            color: #ffffff;
+        }
+
+        .hero-banner p {
+            margin: 8px 0 0;
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            color: #14532d;
+            margin-bottom: 5px;
+        }
+
+        .attendance-summary,
+        .attendance-selection,
+        .attendance-records,
+        .attendance-information,
+        .attendance-history {
+            background-color: #ffffff;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        section h2 {
+            color: #14532d;
+            margin-top: 0;
+        }
+
+        .attendance-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .attendance-summary h2 {
+            grid-column: 1 / -1;
+            margin-bottom: 0;
+        }
+
+        .summary-card {
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .summary-card p {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .summary-card span {
+            font-size: 13px;
+        }
+
+        .present-card {
+            background-color: #dcfce7;
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .late-card {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .absent-card {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
+        .attendance-selection .top-note,
+        p.top-note {
+            background-color: #15803d;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            border-left: 5px solid #bbf7d0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #14532d;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #14532d;
+            box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.14);
+        }
+
+        .small-note {
+            color: #4b5563;
+            font-size: 13px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            margin-top: 0;
+        }
+
+        .record-status {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .record-status.saved {
+            background-color: #14532d;
+            color: #ffffff;
+        }
+
+        .quick-mykid-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid #14532d;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .quick-mykid-box h3 {
+            margin-top: 0;
+            margin-bottom: 4px;
+            font-size: 16px;
+            color: #14532d;
+        }
+
+        .quick-mykid-box .small-note {
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+
+        .quick-mykid-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .quick-mykid-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        .attendance-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .history-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #14532d;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #166534;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-danger {
+            background-color: #b91c1c;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background-color: #991b1b;
+        }
+
+        #attendanceMessage {
+            font-weight: bold;
+            margin: 10px 0 18px;
+        }
+
+        .success-message {
+            color: #14532d;
+        }
+
+        .error-message {
+            color: #b91c1c;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 18px;
+            border-radius: 10px;
+            border: 1px solid #bbf7d0;
+            box-shadow: 0 2px 8px rgba(20, 83, 45, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            background-color: #ffffff;
+        }
+
+        caption {
+            caption-side: top;
+            text-align: left;
+            font-weight: bold;
+            color: #14532d;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #14532d;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 14px 16px;
+            text-align: left;
+            letter-spacing: 0.2px;
+        }
+
+        td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        td select.attendance-status {
+            padding: 8px 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #9ca3af;
+            background-color: #ffffff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fdf9;
+        }
+
+        tbody tr:hover {
+            background-color: #dcfce7;
+        }
+
+        .history-row {
+            cursor: pointer;
+        }
+
+        .history-row.active-session {
+            background-color: #bbf7d0;
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        .status-qualified {
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        .status-attention {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .score-information {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .score-information h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #14532d;
+            font-size: 16px;
+        }
+
+        .score-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .qualification-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 15px;
+        }
+
+        .qualification-card {
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .qualification-card h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .qualification-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 6px 0 0;
+        }
+
+        .qualified-card {
+            background-color: #dcfce7;
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .attention-card {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 15px;
+            background-color: #14532d;
+            color: #ffffff;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-summary,
+            .form-row,
+            .quick-mykid-grid,
+            .qualification-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .history-actions {
+                justify-content: stretch;
+            }
+
+            .history-actions button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
-  
+
 <body>
-  <header>
-    <h1>Grassroots Footy</h1>
-    <p>SK Teruntum Football Portal</p>
 
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="players.html">Players</a></li>
-        <li><a href="attendance.html" aria-current="page">Attendance</a></li>
-        <li><a href="fitness.html">Fitness</a></li>
-        <li><a href="mssd-export.html">MSSD Export</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header>
+        <h1>Grassroots Footy</h1>
+        <p>SK Teruntum Football Portal</p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="players.html">Players</a></li>
+                <li><a href="attendance.html" aria-current="page">Attendance</a></li>
+                <li><a href="fitness.html">Fitness</a></li>
+                <li><a href="mssd-export.html">MSSD Export</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero-banner">
+            <h2>Training Attendance</h2>
+            <p>Manage and monitor football training attendance</p>
+        </section>
+
+        <section class="page-heading">
+            <h2>Manage Training Attendance</h2>
+            <p>
+                Record player attendance and monitor their attendance performance for MSSD selection.
+            </p>
+        </section>
+
+        <section class="attendance-summary">
+
+            <h2>Attendance Overview</h2>
+
+            <div class="summary-card present-card">
+                <h3>Present</h3>
+                <p id="presentCount">0</p>
+                <span>Players present (100%)</span>
+            </div>
+
+            <div class="summary-card late-card">
+                <h3>Late</h3>
+                <p id="lateCount">0</p>
+                <span>Players arriving late (50%)</span>
+            </div>
+
+            <div class="summary-card absent-card">
+                <h3>Absent</h3>
+                <p id="absentCount">0</p>
+                <span>Players absent (0%)</span>
+            </div>
+
+        </section>
+
+        <section class="attendance-selection">
+            <h2>Training Session Details</h2>
+
+            <p class="small-note top-note">
+                Select the training date and squad before recording attendance.
+            </p>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="sessionDate">Training Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="squadCategory">Squad Category</label>
+
+                    <select id="squadCategory">
+                        <option value="U-10"> Under U-10</option>
+                        <option value="U-12">Under U-12</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
   
-  <main>
-    <section class="hero-banner">
-      <h2>Training Attendance</h2>
-      <p>Manage and monitor football training attendance</p>
-    </section>
-    
-    <section class="page-heading">
-      <h2>Manage Training Attendance</h2>
-      <p>Record player attendance and monitor their attendance performance for MSSD selection.</p>
-    </section>
-    
-    <section class="attendance-summary">
-      <h2>Attendance Overview</h2>
+        <section class="attendance-records">
+            <div class="section-heading">
+                <div>
+                    <h2>Player Attendance Records</h2>
+                    <p>
+                        Enter a player's MyKid to set their status, then click Save Attendance to record the session.
+                    </p>
+                </div>
 
-      <div class="summary-card present-card">
-        <h3>Present</h3>
-        <p id="presentCount">0</p>
-        <span>Players present</span>
-      </div>
-      
-      <div class="summary-card late-card">
-        <h3>Late</h3>
-        <p id="lateCount">0</p>
-        <span>Players arriving late</span>
-      </div>
+                <span id="recordStatus" class="record-status"> Not Saved </span>
+            </div>
 
-      <div class="summary-card absent-card">
-        <h3>Absent</h3>
-        <p id="absentCount">0</p>
-        <span>Players absent</span>
-      </div>
-    </section>
-    
-    <section class="attendance-selection">
-      <h2>Training Session Details</h2>
-      <p class="small-note top-note">Select the training date and squad before recording attendance.</p>
-      <div class="form-row">
-       <div class="form-group">
-        <label for="sessionDate">Training Date</label>
-        <input type="date" id="sessionDate" required>
-      </div>
-      
-      <div class="form-group">
-        <label for="squadCategory">Squad Category</label>
-        <select id="squadCategory">
-          <option value="U10">U10</option>
-          <option value="U11">U11</option>
-          <option value="U12">U12</option>
-        </select>
-      </div>
-      </div>
-    </section>
-    
-    <section class="attendance-records">
-      <div class="section-heading">
-        <div>
-           <h2>Player Attendance Records</h2>
-          <p>Enter a player's MyKid to set their status, then click Save Attendance to record the session.</p>
-        </div>
+            <div class="quick-mykid-box">
+                <h3>Record by Player MyKid</h3>
+                <p class="small-note">
+                    Enter a player's MyKid number and choose Present, Late, or Absent. Squad mismatch will be blocked with a warning.
+                </p>
 
-        <span id="recordStatus" class="record-status">Not Saved</span>
-      </div>
+                <div class="quick-mykid-grid">
+                    <div class="form-group">
+                        <label for="myKidInput">Player MyKid Number</label>
+                        <input
+                            type="text"
+                            id="myKidInput"
+                            placeholder="Enter MyKid number (e.g. 000000000001)"
+                        >
+                    </div>
 
-      <div class="quick-mykid-box">
-        <h3>Record by Player MyKid</h3>
-        <p class="small-note">Enter a player's MyKid number and choose Present, Late or Absent. Squad mismatch will be blocked with a warning.</p>
+                    <div class="form-group">
+                        <label for="myKidStatus">Attendance Status</label>
+                        <select id="myKidStatus">
+                            <option value="Present">Present (100%)</option>
+                            <option value="Late">Late (50%)</option>
+                            <option value="Absent">Absent (0%)</option>
+                        </select>
+                    </div>
 
-        <div class="quick-mykid-grid">
-          <div class="form-group">
-            <label for ="myKidInput">Player MyKid Number</label>
-            <input type="text" id="myKidInput" placeholder="Enter MyKid number (e.g. 000000000001)">
-          </div>
+                    <div class="form-group quick-btn-group">
+                        <button type="button" id="applyMyKidBtn" class="btn-secondary">
+                            Set Status
+                        </button>
+                    </div>
 
-          <div class="form-group">
-            <label for="myKidStatus">Attendance Status</label>
-            <select id="myKidStatus">
-              <option value="Present">Present</option>
-              <option value="Late">Late</option>
-              <option value="Absent">Absent</option>
-            </select>
-          </div>
+                </div>
+            </div>
 
-          <div class="form-group quick-btn-group">
-            <button type="button" id="applyMyKidBtn" class="btn-secondary">Set Status</button>
-          </div>
-        </div>
-      </div>
-              
-      <div class="form-group search-group">
-        <label for="searchPlayer">Search Player</label>
-        <input type="search" id="searchPlayer" name="searchPlayer" placeholder="Enter player name or MyKid number..">
-      </div>
-      
-      <div class="attendance-actions">
-        <button type="button" id="saveAttendance" class="btn-primary">Save Attendance</button>
-         <button type="button" id="clearAttendance" class="btn-primary">Clear Selection</button>
-      </div>
+            <div class="form-group search-group">
+                <label for="searchPlayer">Search Player</label>
+                <input
+                    type="search"
+                    id="searchPlayer"
+                    placeholder="Search by player name or MyKid number..." > </div>
+            
+            <div class="attendance-actions">
+                <button type="button" id="saveAttendance" class="btn-primary">Save Attendance </button>
 
-      <p id="attendanceMessage" role="status" aria-live="polite"></p>
-      
-      <div class="table-wrapper">
-        <table>
-          <caption>Training Attendance List</caption>
-          <thead>
-           <tr>
-            <th>No.</th>
-            <th>Player Name</th>
-            <th>MyKid Number</th>
-            <th>Squad</th>
-            <th>Attendance Status</th>
-            <th>Attendance Rate</th>
-           </tr>
-        </thead>
+                <button type="button" id="clearAttendance" class="btn-secondary"> Clear Selection </button>
+            </div>
           
-        <tbody id="attendanceTableBody"></tbody>
-       </table>
-      </div>
-    </section>
-    
-    <section class="attendance-information">
-      <h2> MSSD Attendance Qualification</h2>
-      
-      <p>Players with an attendance rate of 75% or above meet the attendance requirement for MSSD selection.</p>
-      
-      <div class="qualification-summary">
-        <div class="qualification-card qualified-card">
-        <h3>Qualified Players (&ge; 75%)</h3>
-        <p id="qualifiedCount"> 0</p>
-        </div>
+            <p id="attendanceMessage" role="status" aria-live="polite"></p>
 
-        <div class="qualification-card attention-card">
-          <h3>Below Requirement (&alt; 75%)</h3>
-          <p id="attentionCount"> 0</p>
-        </div>
-      </div>
+            <div class="table-wrapper">
+                <table>
+                    <caption>Training Attendance List</caption>
 
-      <div class="table-wrapper">
-        <table>
-          <caption>Player MSSD Qualification Status</caption>
-          <thead>
-            <tr>
-              <th>No.</th>
-              <th>Player Name</th>
-              <th>MyKid Number</th>
-              <th>Squad</th>
-              <th>Session</th>
-              <th>Attendance Rate</th>
-              <th>Qualification Status</th>
-            </tr>
-          </thead>
-          <tbody id="qualificationTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-    
-    <section class="attendance-history">
-      <h2>Saved Attendance Sessions</h2>
-      
-      <p>View the previously saved training attendance records.</p>
-      
-      <div class="table-wrapper">
-        <table>
-          <caption>Attendance Session History</caption>
-          
-          <thead>
-            <tr>
-              <th>No.</th>
-              <th>Training Date</th>
-              <th>Squad</th>
-              <th>Present</th>
-              <th>Late</th>
-              <th>Absent</th>
-              <th>Total Players</th>
-            </tr>
-          </thead>
-          <tbody id="historyTableBody"></tbody>
-        </table>
-      </div>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Player Name</th>
+                            <th>MyKid Number</th>
+                            <th>Squad</th>
+                            <th>Attendance Status</th>
+                            <th>Attendance Rate</th>
+                        </tr>
+                    </thead>
 
-      <div class="history-actions">
-        <button type="button" id="deleteSession" class="btn-danger">Delete Saved Session</button>
-      </div>
-    </section>
-  </main>
+                    <tbody id="attendanceTableBody"></tbody>
 
-  <footer>
-    <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.</p>
-  </footer>
+                </table>
+
+            </div>
+
+            <div class="score-information">
+                <h3>Attendance Scoring</h3>
+
+                <div class="score-list">
+                    <span>Present: <strong>100%</strong></span>
+                    <span>Late: <strong>50%</strong></span>
+                    <span>Absent: <strong>0%</strong></span>
+                </div>
+            </div>
+
+        </section>
+        <section class="attendance-information">
+
+            <h2>MSSD Attendance Qualification</h2>
+
+            <p>
+                Players must achieve an average attendance rate of at least
+                75% across saved sessions to meet the MSSD selection requirement.
+            </p>
+
+            <div class="qualification-summary">
+
+                <div class="qualification-card qualified-card">
+                    <h3>Qualified Players (&ge; 75%)</h3>
+                    <p id="qualifiedCount">0</p>
+                </div>
+
+                <div class="qualification-card attention-card">
+                    <h3>Below Requirement (&lt; 75%)</h3>
+                    <p id="attentionCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <caption>Player MSSD Qualification Status</caption>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Player Name</th>
+                            <th>MyKid Number</th>
+                            <th>Squad</th>
+                            <th>Sessions</th>
+                            <th>Attendance Rate</th>
+                            <th>Qualification Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="qualificationTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        <section class="attendance-history">
+
+            <h2>Saved Attendance Sessions</h2>
+
+            <p>
+                View all previously saved training attendance sessions across
+                different dates for the selected squad. Click any session row to load it.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <caption>Attendance Session History</caption>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Training Date</th>
+                            <th>Squad</th>
+                            <th>Present</th>
+                            <th>Late</th>
+                            <th>Absent</th>
+                            <th>Total Players</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="history-actions">
+                <button type="button" id="deleteSession" class="btn-danger"> Delete Saved Session  </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2026 SK Teruntum Sports Co-curricular Unit.
+            Grassroots Footy.
+        </p>
+    </footer>
+
 </body>
 </html>
