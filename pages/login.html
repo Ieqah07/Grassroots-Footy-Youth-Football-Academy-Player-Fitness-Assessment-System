@@ -4,73 +4,375 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grassroots Footy - SK Teruntum Football Portal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 22% 55%, #1f3b26 0%, #24432a 38%, transparent 65%),
+        linear-gradient(105deg, #1d3623 0%, #2b4e2b 45%, #7c9d3b 85%, #88ab42 100%);
+      color: #ffffff;
+      padding: 28px 36px 40px;
+      position: relative;
+    }
+
+    .page-layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Bahagian Kiri: Tajuk & Gambar Bulat */
+    .left-panel {
+      flex: 1;
+      min-width: 300px;
+      max-width: 520px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 64px;
+      line-height: 1.02;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 #1f6b28,
+         2px -2px 0 #1f6b28,
+        -2px  2px 0 #1f6b28,
+         2px  2px 0 #1f6b28,
+         0px  4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-subtitle {
+      margin: 14px 0 26px;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow:
+        -1.5px -1.5px 0 #1b3321,
+         1.5px -1.5px 0 #1b3321,
+        -1.5px  1.5px 0 #1b3321,
+         1.5px  1.5px 0 #1b3321,
+         0px    3px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .field-circle {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      border: 3px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .field-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Bahagian Kanan: Kad Log Masuk */
+    .login-card {
+      width: 100%;
+      max-width: 470px;
+      background-color: #f0ed9c;
+      color: #161c14;
+      border-radius: 90px;
+      padding: 46px 48px 42px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Peranan */
+    .role-switch-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .role-switch {
+      display: inline-flex;
+      background-color: #7c9d3b;
+      border: 2px solid #556f28;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .role-switch input[type="radio"] {
+      display: none;
+    }
+
+    .role-option {
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+      min-width: 82px;
+      user-select: none;
+    }
+
+    #role-coach:checked + label {
+      background-color: #efec9a;
+      color: #161c14;
+      margin: 2px;
+      border-radius: 9px;
+      padding: 6px 16px;
+    }
+
+    #role-parent:checked + label {
+      background-color: #efec9a;
+      color: #161c14;
+      margin: 2px;
+      border-radius: 9px;
+      padding: 6px 16px;
+    }
+
+    .login-heading {
+      margin: 0 0 24px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #141912;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #141912;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      background-color: #f7f7ec;
+      border-radius: 14px;
+      padding: 11px 14px;
+      gap: 10px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .input-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #4f574b;
+    }
+
+    .input-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      color: #141912;
+      outline: none;
+    }
+
+    .input-box input::placeholder {
+      color: #7c8279;
+    }
+
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 8px;
+      margin-bottom: 24px;
+      color: #141912;
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .remember-label input[type="checkbox"] {
+      accent-color: #1f6b28;
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #141912;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      display: block;
+      width: 100%;
+      background-color: #f8f8ed;
+      color: #141912;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .login-btn:hover {
+      background-color: #ffffff;
+    }
+
+    .admin-text {
+      margin: 14px 0 0;
+      text-align: center;
+      font-size: 11px;
+      color: #262e23;
+    }
+
+    .admin-text a {
+      color: #141912;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .admin-text a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      position: fixed;
+      right: 24px;
+      bottom: 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    @media (max-width: 860px) {
+      .page-layout {
+        justify-content: center;
+        min-height: auto;
+      }
+
+      .left-panel {
+        text-align: center;
+      }
+
+      .field-circle {
+        margin: 0 auto;
+      }
+
+      .login-card {
+        border-radius: 48px;
+        padding: 36px 26px;
+      }
+
+      .copyright {
+        position: static;
+        text-align: center;
+        margin-top: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Tajuk & Gambar -->
-  <div>
-    <h1>Grassroots Footy</h1>
-    <p>SK Teruntum Football Portal</p>
-    <img src="football.jpg" alt="Pemain Bola Sepak di Padang" width="250">
-  </div>
+  <div class="page-layout">
+    <!-- Kiri: Tajuk & Gambar Bulat -->
+    <div class="left-panel">
+      <h1 class="brand-title">Grassroots<br>Footy</h1>
+      <p class="brand-subtitle">SK Teruntum<br>Football Portal</p>
 
-  <!-- Log Masuk -->
-  <div>
-    <div>
-      <button type="button" class="role-btn" data-role="coach">Coach</button>
-      <button type="button" class="role-btn" data-role="parent">Parent/Guardian</button>
+      <div class="field-circle">
+        <img src="football.jpg" alt="SK Teruntum Football Players on Field">
+      </div>
     </div>
 
-    <h2>Log in to your account</h2>
+    <!-- Kanan: Kad Log Masuk -->
+    <div class="login-card">
+      <form id="loginForm">
+        <!-- Suis Coach / Parent/Guardian -->
+        <div class="role-switch-wrapper">
+          <div class="role-switch">
+            <input type="radio" name="role" id="role-coach" value="coach" checked>
+            <label for="role-coach" class="role-option">Coach</label>
 
-    <form id="loginForm">
-      <div>
-        <label for="email">Email or Username</label><br>
-        <input type="text" id="email" placeholder="coach.razi@teruntum.edu.my or parent@email.com" required>
-      </div>
+            <input type="radio" name="role" id="role-parent" value="parent">
+            <label for="role-parent" class="role-option">Parent/<br>Guardian</label>
+          </div>
+        </div>
 
-      <br>
+        <h2 class="login-heading">Log in to your account</h2>
 
-      <div>
-        <label for="password">Password</label><br>
-        <input type="password" id="password" placeholder="Enter your password" required>
-      </div>
+        <div class="field-group">
+          <label for="email" class="field-label">Email or Username</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+            <input type="text" id="email" name="email" placeholder="coach.razi@teruntum.edu.my or parent@email.com" required>
+          </div>
+        </div>
 
-      <br>
+        <div class="field-group">
+          <label for="password" class="field-label">Password</label>
+          <div class="input-box">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+        </div>
 
-      <div>
-        <label>
-          <input type="checkbox" checked>
-          Remember me
-        </label>
-        |
-        <a href="#">Forgot password?</a>
-      </div>
+        <div class="options-row">
+          <label class="remember-label">
+            <input type="checkbox" name="remember" checked>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
 
-      <br>
+        <button type="submit" class="login-btn">Log in</button>
 
-      <button type="submit">Log in</button>
-
-      <p>Need access? Contact Sport Unit Admin.</p>
-    </form>
+        <p class="admin-text">Need access? <a href="#">Contact Sport Unit Admin.</a></p>
+      </form>
+    </div>
   </div>
 
-  <hr>
-
-  <footer>
-    <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit</p>
-  </footer>
+  <div class="copyright">&copy; 2026 SK Teruntum Sports Co-curricular Unit</div>
 
   <script>
-    const roleButtons = document.querySelectorAll('.role-btn');
     const emailInput = document.getElementById('email');
-    let selectedRole = 'coach'; // Lalai kepada coach
+    const roleRadios = document.querySelectorAll('input[name="role"]');
 
-    roleButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedRole = btn.dataset.role;
-
-        if (selectedRole === 'coach') {
+    roleRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'coach') {
           emailInput.placeholder = 'coach.razi@teruntum.edu.my';
         } else {
           emailInput.placeholder = 'parent@email.com';
@@ -78,9 +380,9 @@
       });
     });
 
-    // Bila tekan login, auto ke dashboard ikut role
     document.getElementById('loginForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const selectedRole = document.querySelector('input[name="role"]:checked').value;
 
       if (selectedRole === 'coach') {
         window.location.href = 'dashboard.html';
