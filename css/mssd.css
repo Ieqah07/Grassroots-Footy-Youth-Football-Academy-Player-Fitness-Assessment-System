@@ -1,23 +1,8 @@
 /* page background */
 body {
-    background-color: #111710;
-    color: #f0f0e8;
-}
-
-/* website navigation */
-body > header {
-    background-color: #111710;
-    color: white;
-}
-
-body > header nav a {
-    color: white;
-}
-
-body > header nav a:hover,
-body > header nav a[aria-current="page"] {
-    background-color: #617735;
-    color: white;
+    background-color: #e8e4d8;
+    color: #292d25;
+    font-family: Arial, sans-serif;
 }
 
 /* main content */
@@ -73,18 +58,19 @@ main {
 .page-heading {
     margin: 18px 12px;
     text-align: left;
-    color: #f0f0e8;
+    color: #292d25;
 }
 
 .page-heading h2 {
     margin-bottom: 8px;
     font-size: 22px;
+    color: #292d25;
 }
 
 .page-heading p {
     margin: 5px 0;
     font-size: 13px;
-    color: #c9cbbd;
+    color: #55594c;
 }
 
 /* tournament category */
@@ -99,13 +85,13 @@ main {
 
 .category-heading h2 {
     margin-bottom: 5px;
-    color: #d6dfb4;
+    color: #40532e;
     font-size: 19px;
 }
 
 .category-heading p {
     margin-top: 0;
-    color: #c2c7b5;
+    color: #55594c;
     font-size: 12px;
 }
 
@@ -279,19 +265,19 @@ main {
 .export-information {
     margin: 25px 0;
     padding: 18px;
-    background-color: #263326;
-    color: #eeeeea;
+    background-color: #e8e5d9;
+    color: #292d25;
     border-radius: 8px;
 }
 
 .export-information h2 {
-    color: #d6dfb4;
+    color: #40532e;
 }
 
 /* footer */
 body > footer {
-    background-color: #0b100b;
-    color: #ccccbf;
+    background-color: #202b25;
+    color: white;
 }
 
 /* tablet */
