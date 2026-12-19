@@ -180,3 +180,26 @@ sortBy.addEventListener("change", renderTable);
 
 // Papar jadual kali pertama bila page dibuka
 renderTable();
+
+
+// Papar sesi akademik & tarikh sebenar hari ini secara automatik
+function updateLiveSessionDate() {
+  const dateElement = document.getElementById("liveSessionDate");
+  if (!dateElement) return;
+
+  const today = new Date();
+  const currentYear = today.getFullYear();
+
+  // Formatkan tarikh jadi contoh: "Saturday, 19 December 2026"
+  const formattedDate = today.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  dateElement.innerHTML = `Academic Session ${currentYear} &bull; ${formattedDate}`;
+}
+
+// Terus jalankan sebaik sahaja halaman dibuka
+updateLiveSessionDate();
