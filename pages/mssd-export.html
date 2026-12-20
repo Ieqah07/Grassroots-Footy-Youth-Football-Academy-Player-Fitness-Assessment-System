@@ -6,31 +6,30 @@
     <title>MSSD Tournament Team Export | Grassroots Footy</title>
     <!--general/main css-->
     <link rel="stylesheet" href="../css/style.css">
-    <!--css for mssd export page-->
-    <link rel="stylesheet" href="../css/mssd.css">
     <!--javascript for mssd export page-->
     <script src="../js/mssd-export.js" defer></script>
 </head>
 <body>
     <!--website header-->
-    <header>
+    <header class="main-header">
+        <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
         <h1>Grassroots Footy</h1>
-        <p>SK Teruntum Football Portal</p>
+        <p class="header-subtitle">SK Teruntum Football Portal &bull; Coach Portal</p>
 
         <!--main navigation-->
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="players.html">Players</a></li>
-                <li><a href="attendance.html">Attendance</a></li>
-                <li><a href="fitness.html">Fitness</a></li>
-                <li><a href="mssd-export.html" aria-current="page">MSSD Export</a></li>
-            </ul>
+        <nav class="nav-tabs" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-tab">Dashboard</a>
+            <a href="players.html" class="nav-tab">Players</a>
+            <a href="attendance.html" class="nav-tab">Attendance</a>
+            <a href="fitness.html" class="nav-tab">Fitness</a>
+            <a href="mssd-export.html" class="nav-tab active">MSSD Export</a>
         </nav>
+
+        <p class="session-info" id="liveSessionDate">Loading date...</p>
     </header>
 
     <!--main content-->
-    <main>
+    <main class="container">
         <!--mssd hero banner-->
         <section class="hero-banner">
             <img src="../images/mssd-banner.jpg" alt="football animation with green background">
@@ -82,7 +81,7 @@
 
                 <!--U12 player list-->
                 <div class="table-container">
-                    <table class="tblCenter" border="1">
+                    <table class="tblCenter">
                         <caption>U12 MSSD Tournament Player Registration</caption>
                         <thead>
                             <tr>
@@ -164,7 +163,7 @@
 
                 <!--U10 player list-->
                 <div class="table-container">
-                    <table class="tblCenter" border="1">
+                    <table class="tblCenter">
                         <caption>U10 MSSD Tournament Player Registration</caption>
                         <thead>
                             <tr>
@@ -218,7 +217,7 @@
     </main>
 
     <!--website footer-->
-    <footer>
+    <footer class="main-footer">
         <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit.
             Grassroots Footy.
         </p>
