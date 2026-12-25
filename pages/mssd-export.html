@@ -32,38 +32,43 @@
     <main class="container">
         <!--mssd hero banner-->
         <section class="hero-banner">
-            <img src="../images/mssd-banner.jpg" alt="football animation with green background">
+            <img src="../images/mssd.jpeg" alt="football animation with green background">
             <div class="hero-text">
                 <p>SK Teruntum Football Portal</p>
             </div>
         </section>
 
         <!--page heading-->
-        <section class="page-heading">
-            <h2>MSSD Tournament Team Export</h2>
+        <section class="page-introduction">
+            <h2 class="page-title">MSSD Tournament Team Export</h2>
             <p>Select registered players and prepare their information for MSSD tournament registration.</p>
         </section>
 
         <!--U12 tournament category-->
-        <section class="tournament-category">
-            <div class="category-heading">
-                <h2>Under 12 (U12)</h2>
-                <p>U12 tournament registration team.</p>
-            </div>
+        <section class="card mssd-category">
+            <h2 class="card-title">Under 12 (U12)</h2>
+            <p>U12 tournament registration team.</p>
+            
 
             <!--U12 selection and export-->
             <section class="team-selection">
                 <p class="selection-progress">
-                    <span id="u12SelectedCount">0</span> /
-                    <span id="u12TotalCount">0</span> Players<span class="category-label">U12</span>
+                    <strong>
+                        <span id="u12SelectedCount">0</span> /
+                        <span id="u12TotalCount">0</span>
+                    </strong>
+                    Players selected
+                    <span class="category-label">U12</span>
                 </p>
-                <button type="button" id="exportU12">Download Official MSSD PDF</button>
+                <div class="btn-group">
+                    <button type="button" id="exportU12" class="btn btn-primary">Download Official MSSD PDF</button>
+                </div>
             </section>
 
             <!--U12 registration document preview-->
             <article class="registration-preview" id="u12RegistrationDocument">
                 <header class="registration-header">
-                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="school-crest">
+                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="registration-crest">
                     <p>KEMENTERIAN PENDIDIKAN MALAYSIA</p>
                     <p>JABATAN PENDIDIKAN NEGERI PAHANG</p>
                     <p>PEJABAT PENDIDIKAN DAERAH KUANTAN</p>
@@ -80,8 +85,8 @@
                 </section>
 
                 <!--U12 player list-->
-                <div class="table-container">
-                    <table class="tblCenter">
+                <div class="table-responsive">
+                    <table class="data-table">
                         <caption>U12 MSSD Tournament Player Registration</caption>
                         <thead>
                             <tr>
@@ -127,25 +132,29 @@
         </section>
 
         <!--U10 tournament category-->
-        <section class="tournament-category">
-            <div class="category-heading">
-                <h2>Under 10 (U10)</h2>
+        <section class="card mssd-category">
+                <h2 class="card-title">Under 10 (U10)</h2>
                 <p>U10 tournament registration team.</p>
-            </div>
 
             <!--U10 selection and export-->
             <section class="team-selection">
                 <p class="selection-progress">
-                    <span id="u10SelectedCount">0</span> /
-                    <span id="u10TotalCount">0</span> Players<span class="category-label">U10</span>
+                    <strong>
+                        <span id="u10SelectedCount">0</span> /
+                        <span id="u10TotalCount">0</span>
+                    </strong>
+                    Players Selected
+                    <span class="category-label">U10</span>
                 </p>
-                <button type="button" id="exportU10">Download Official MSSD PDF</button>
+                <div class="btn-group">
+                    <button type="button" id="exportU10" class="btn btn-primary">Download Official MSSD PDF</button>
+                </div>
             </section>
 
             <!--U10 registration document preview-->
             <article class="registration-preview" id="u10RegistrationDocument">
                 <header class="registration-header">
-                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="school-crest">
+                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="registration-crest">
                     <p>KEMENTERIAN PENDIDIKAN MALAYSIA</p>
                     <p>JABATAN PENDIDIKAN NEGERI PAHANG</p>
                     <p>PEJABAT PENDIDIKAN DAERAH KUANTAN</p>
@@ -162,8 +171,8 @@
                 </section>
 
                 <!--U10 player list-->
-                <div class="table-container">
-                    <table class="tblCenter">
+                <div class="table-responsive">
+                    <table class="data-table">
                         <caption>U10 MSSD Tournament Player Registration</caption>
                         <thead>
                             <tr>
@@ -209,7 +218,7 @@
         </section>
 
         <!--export information-->
-        <section class="export-information">
+        <section class="info-banner">
             <h2>Export Information</h2>
             <p>Review the selected players' registration details before downloading the MSSD registration PDF.</p>
             <p>Please ensure that all player names and 12-digit MyKid numbers are correct.</p>
