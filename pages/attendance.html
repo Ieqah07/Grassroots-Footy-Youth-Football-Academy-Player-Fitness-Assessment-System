@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grassroots Footy - Training Attendance</title>
+  <!-- Tajuk halaman pada tab pelayar web -->
+  <title>Grassroots Footy - Training Attendance Management</title>
+  <!-- Panggil fail CSS utama yang dikongsi oleh semua halaman portal -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  
-  <!--HEADER & MAIN MENU-->
+
+  <!-- ================= HEADER & MENU UTAMA ================= -->
   <header class="main-header">
+    <!-- Butang log keluar di penjuru kanan atas -->
     <a href="login.html" class="logout-btn">&rarr; Log Out</a>
-    <!-- Lencana sekolah kat tengah atas tajuk -->
+    
+    <!-- Lencana sekolah SK Teruntum di tengah atas tajuk -->
     <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
     
+    <!-- Tajuk utama portal dan subjudul peranan -->
     <h1>Grassroots Footy</h1>
     <p class="header-subtitle">SK Teruntum Football Portal &bull; Coach Portal</p>
 
-    <!--menu tab: letak class="active" dekat page current-->
+    <!-- Bar navigasi menu: kelas 'active' diletakkan pada tab Attendance -->
     <nav class="nav-tabs">
       <a href="dashboard.html" class="nav-tab">Dashboard</a>
       <a href="players.html" class="nav-tab">Players</a>
@@ -26,279 +31,414 @@
       <a href="mssd-export.html" class="nav-tab">MSSD Export</a>
     </nav>
 
-    <p class="session-info" id="liveSessionDate">Loading date...</p>
+    <!-- Paparan sesi akademik dan tarikh semasa -->
+    <p class="session-info" id="liveSessionDate">Academic Session 2026 &bull; Loading date...</p>
   </header>
 
+  <!-- ================= KANDUNGAN UTAMA ================= -->
+  <main class="container">
+    <!-- Tajuk besar halaman dan pil penerangan hijau gelap -->
+    <h2 class="page-title">Training Attendance Management</h2>
+    <div class="page-banner-pill">
+      Record daily squad attendance, monitor session remarks, and track MSSD qualification rates.
+    </div>
 
-</head>
+    <!-- =========================================================
+         KAD 1: ATTENDANCE OVERVIEW (4 KOTAK STAT DENGAN TITIK TENGAH)
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Attendance Overview</h3>
 
-<body>
+      <!-- Susunan grid 2x2 dengan titik hiasan hijau di tengah (guna gaya summary-grid-dots) -->
+      <div class="summary-grid-dots">
+        <!-- Kotak 1 (Biru): Jumlah keseluruhan pemain dalam sesi -->
+        <div class="stat-box stat-blue">
+          <h4>Total Players</h4>
+          <div class="stat-number" id="totalSessionPlayers">30</div>
+          <small>U10: 16 Players &bull; U12: 14 Players</small>
+        </div>
 
-    <header>
-        <h1>Grassroots Footy</h1>
-        <p>SK Teruntum Football Portal</p>
+        <!-- Titik pemisah hiasan di tengah baris atas -->
+        <div class="center-dot"></div>
 
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="players.html">Players</a></li>
-                <li><a href="attendance.html" aria-current="page">Attendance</a></li>
-                <li><a href="fitness.html">Fitness</a></li>
-                <li><a href="mssd-export.html">MSSD Export</a></li>
-            </ul>
-        </nav>
-    </header>
+        <!-- Kotak 2 (Hijau): Bilangan pemain hadir penuh (100%) -->
+        <div class="stat-box stat-green">
+          <h4>Present (100%)</h4>
+          <div class="stat-number" id="presentCount">26</div>
+          <small id="presentPercentNote">86.7% Checked in on pitch</small>
+        </div>
 
-    <main>
+        <!-- Kotak 3 (Kuning): Bilangan pemain lewat (50%) -->
+        <div class="stat-box stat-yellow">
+          <h4>Late (50%)</h4>
+          <div class="stat-number" id="lateCount">2</div>
+          <small id="latePercentNote">6.7% Late arrival today</small>
+        </div>
 
-        <section class="hero-banner">
-            <h2>Training Attendance</h2>
-            <p>Manage and monitor football training attendance</p>
-        </section>
+        <!-- Titik pemisah hiasan di tengah baris bawah -->
+        <div class="center-dot"></div>
 
-        <section class="page-heading">
-            <h2>Manage Training Attendance</h2>
-            <p>
-                Record player attendance and monitor their attendance performance for MSSD selection.
-            </p>
-        </section>
+        <!-- Kotak 4 (Merah): Bilangan pemain tidak hadir (0%) -->
+        <div class="stat-box stat-red">
+          <h4>Absent (0%)</h4>
+          <div class="stat-number" id="absentCount">2</div>
+          <small id="absentPercentNote">6.7% Excused / MC updated</small>
+        </div>
+      </div>
+    </section>
 
-        <section class="attendance-summary">
+    <!-- =========================================================
+         KAD 2: TRAINING SESSION DETAILS & PLAYER ATTENDANCE LOG
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Training Session Details &amp; Player Attendance Log</h3>
 
-            <h2>Attendance Overview</h2>
+      <!-- Bar penapis 4 lajur: Tarikh Latihan, Tahun Kemasukan, Kategori Skuad & Carian -->
+      <div class="filter-bar">
+        <!-- Input tarikh sesi latihan -->
+        <div class="form-group">
+          <label for="sessionDate">Training Date:</label>
+          <input type="date" id="sessionDate" class="form-control">
+        </div>
 
-            <div class="summary-card present-card">
-                <h3>Present</h3>
-                <p id="presentCount">0</p>
-                <span>Players present (100%)</span>
-            </div>
+        <!-- Pilihan tahun kemasukan pemain -->
+        <div class="form-group">
+          <label for="filterIntake">Intake Year:</label>
+          <select id="filterIntake" class="form-control">
+            <option value="ALL">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
 
-            <div class="summary-card late-card">
-                <h3>Late</h3>
-                <p id="lateCount">0</p>
-                <span>Players arriving late (50%)</span>
-            </div>
+        <!-- Pilihan kategori skuad (U10 / U12) -->
+        <div class="form-group">
+          <label for="filterSquad">Squad Category:</label>
+          <select id="filterSquad" class="form-control">
+            <option value="ALL">All Squads</option>
+            <option value="U10">U10</option>
+            <option value="U12">U12</option>
+          </select>
+        </div>
 
-            <div class="summary-card absent-card">
-                <h3>Absent</h3>
-                <p id="absentCount">0</p>
-                <span>Players absent (0%)</span>
-            </div>
+        <!-- Kotak carian nama pemain atau nombor MyKid -->
+        <div class="form-group">
+          <label for="searchPlayer">Search Player:</label>
+          <input type="text" id="searchPlayer" class="form-control" placeholder="Search by name or MyKid...">
+        </div>
+      </div>
 
-        </section>
+      <!-- Baris butang tindakan pantas di sebelah kanan sebelum jadual -->
+      <div class="att-action-bar">
+        <button type="button" class="btn btn-secondary" id="markAllPresentBtn">Mark All Present</button>
+        <button type="button" class="btn btn-primary" id="saveSessionBtn">Save Attendance Session</button>
+      </div>
 
-        <section class="attendance-selection">
-            <h2>Training Session Details</h2>
-
-            <p class="small-note top-note">
-                Select the training date and squad before recording attendance.
-            </p>
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label for="sessionDate">Training Date</label>
-                    <input type="date" id="sessionDate" required>
+      <!-- Jadual utama rekod kehadiran pemain -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>PLAYER DETAILS</th>
+              <th>SQUAD</th>
+              <th>SEASON ATT. RATE</th>
+              <th>ATTENDANCE STATUS</th>
+              <th>REMARKS</th>
+            </tr>
+          </thead>
+          <!-- Baris pemain boleh dijana melalui JS atau dipaparkan terus seperti contoh di bawah -->
+          <tbody id="attendanceLogBody">
+            <!-- Contoh Baris 1: Hadir (Present) -->
+            <tr>
+              <td>1</td>
+              <td><strong>Alfarizqi Rafif bin Ahmad Refendi (DM)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text">94%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-green" style="width: 94%;"></div>
+                  </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="squadCategory">Squad Category</label>
-
-                    <select id="squadCategory">
-                        <option value="U-10"> Under U-10</option>
-                        <option value="U-12">Under U-12</option>
-                    </select>
+              </td>
+              <td>
+                <!-- Butang pilihan status 3 dalam 1 (Present aktif hijau) -->
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill active-present">Present</button>
+                  <button type="button" class="status-pill">Late</button>
+                  <button type="button" class="status-pill">Absent</button>
                 </div>
-            </div>
-        </section>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="On time, boots inspected">
+              </td>
+            </tr>
 
-  
-        <section class="attendance-records">
-            <div class="section-heading">
-                <div>
-                    <h2>Player Attendance Records</h2>
-                    <p>
-                        Enter a player's MyKid to set their status, then click Save Attendance to record the session.
-                    </p>
+            <!-- Contoh Baris 2: Hadir (Present) -->
+            <tr>
+              <td>2</td>
+              <td><strong>Aliyy Aisy Anaqi bin Mohd Azmir (RW)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text">91%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-green" style="width: 91%;"></div>
+                  </div>
                 </div>
-
-                <span id="recordStatus" class="record-status"> Not Saved </span>
-            </div>
-
-            <div class="quick-mykid-box">
-                <h3>Record by Player MyKid</h3>
-                <p class="small-note">
-                    Enter a player's MyKid number and choose Present, Late, or Absent. Squad mismatch will be blocked with a warning.
-                </p>
-
-                <div class="quick-mykid-grid">
-                    <div class="form-group">
-                        <label for="myKidInput">Player MyKid Number</label>
-                        <input
-                            type="text"
-                            id="myKidInput"
-                            placeholder="Enter MyKid number (e.g. 000000000001)"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="myKidStatus">Attendance Status</label>
-                        <select id="myKidStatus">
-                            <option value="Present">Present (100%)</option>
-                            <option value="Late">Late (50%)</option>
-                            <option value="Absent">Absent (0%)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group quick-btn-group">
-                        <button type="button" id="applyMyKidBtn" class="btn-secondary">
-                            Set Status
-                        </button>
-                    </div>
-
+              </td>
+              <td>
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill active-present">Present</button>
+                  <button type="button" class="status-pill">Late</button>
+                  <button type="button" class="status-pill">Absent</button>
                 </div>
-            </div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="On time">
+              </td>
+            </tr>
 
-            <div class="form-group search-group">
-                <label for="searchPlayer">Search Player</label>
-                <input
-                    type="search"
-                    id="searchPlayer"
-                    placeholder="Search by player name or MyKid number..." > </div>
-            
-            <div class="attendance-actions">
-                <button type="button" id="saveAttendance" class="btn-primary">Save Attendance </button>
-
-                <button type="button" id="clearAttendance" class="btn-secondary"> Clear Selection </button>
-            </div>
-          
-            <p id="attendanceMessage" role="status" aria-live="polite"></p>
-
-            <div class="table-wrapper">
-                <table>
-                    <caption>Training Attendance List</caption>
-
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Player Name</th>
-                            <th>MyKid Number</th>
-                            <th>Squad</th>
-                            <th>Attendance Status</th>
-                            <th>Attendance Rate</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="attendanceTableBody"></tbody>
-
-                </table>
-
-            </div>
-
-            <div class="score-information">
-                <h3>Attendance Scoring</h3>
-
-                <div class="score-list">
-                    <span>Present: <strong>100%</strong></span>
-                    <span>Late: <strong>50%</strong></span>
-                    <span>Absent: <strong>0%</strong></span>
+            <!-- Contoh Baris 3: Lewat (Late - pil oren) -->
+            <tr>
+              <td>3</td>
+              <td><strong>Muhammad Aqil Fayyadh bin Mohd Naseri (RW)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text">88%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-green" style="width: 88%;"></div>
+                  </div>
                 </div>
-            </div>
-
-        </section>
-        <section class="attendance-information">
-
-            <h2>MSSD Attendance Qualification</h2>
-
-            <p>
-                Players must achieve an average attendance rate of at least
-                75% across saved sessions to meet the MSSD selection requirement.
-            </p>
-
-            <div class="qualification-summary">
-
-                <div class="qualification-card qualified-card">
-                    <h3>Qualified Players (&ge; 75%)</h3>
-                    <p id="qualifiedCount">0</p>
+              </td>
+              <td>
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill">Present</button>
+                  <button type="button" class="status-pill active-late">Late</button>
+                  <button type="button" class="status-pill">Absent</button>
                 </div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="Arrived 5:15 PM (Tuition bus transit)">
+              </td>
+            </tr>
 
-                <div class="qualification-card attention-card">
-                    <h3>Below Requirement (&lt; 75%)</h3>
-                    <p id="attentionCount">0</p>
+            <!-- Contoh Baris 4: Hadir (Present) -->
+            <tr>
+              <td>4</td>
+              <td><strong>Muhammad Aryan Harraz bin Mohd Hafiz (CB)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text">85%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-green" style="width: 85%;"></div>
+                  </div>
                 </div>
+              </td>
+              <td>
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill active-present">Present</button>
+                  <button type="button" class="status-pill">Late</button>
+                  <button type="button" class="status-pill">Absent</button>
+                </div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="On time">
+              </td>
+            </tr>
 
-            </div>
+            <!-- Contoh Baris 5: Tidak Hadir (Absent - pil merah & bar bawah 75%) -->
+            <tr>
+              <td>5</td>
+              <td><strong>Muhammad Rayyan Rizqi bin Abdul Rahim (FW)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text text-red">72%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-red" style="width: 72%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill">Present</button>
+                  <button type="button" class="status-pill">Late</button>
+                  <button type="button" class="status-pill active-absent">Absent</button>
+                </div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="Medical excuse (Ankle recovery / MC)">
+              </td>
+            </tr>
 
-            <div class="table-wrapper">
+            <!-- Contoh Baris 6: Hadir Penuh (100%) -->
+            <tr>
+              <td>6</td>
+              <td><strong>Riyadh Hafizh bin Fikri (RB)</strong></td>
+              <td>U12</td>
+              <td>
+                <div class="att-rate-wrapper">
+                  <span class="att-rate-text">100%</span>
+                  <div class="att-progress-track">
+                    <div class="att-progress-fill fill-green" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="status-pill-group">
+                  <button type="button" class="status-pill active-present">Present</button>
+                  <button type="button" class="status-pill">Late</button>
+                  <button type="button" class="status-pill">Absent</button>
+                </div>
+              </td>
+              <td>
+                <input type="text" class="remarks-input" value="Full session attendance">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-                <table>
-                    <caption>Player MSSD Qualification Status</caption>
+      <!-- Butang navigasi halaman jadual (Previous / Next) di penjuru kanan bawah -->
+      <div class="table-footer" style="justify-content: flex-end;">
+        <div class="pagination">
+          <button type="button" class="btn btn-secondary" id="prevLogBtn">&lt; Previous</button>
+          <button type="button" class="btn btn-primary" id="nextLogBtn">Next &gt;</button>
+        </div>
+      </div>
+    </section>
 
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Player Name</th>
-                            <th>MyKid Number</th>
-                            <th>Squad</th>
-                            <th>Sessions</th>
-                            <th>Attendance Rate</th>
-                            <th>Qualification Status</th>
-                        </tr>
-                    </thead>
+    <!-- =========================================================
+         KAD 3: SAVED ATTENDANCE SESSION HISTORY
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Saved Attendance Session History</h3>
+      <p class="card-subtitle">Click any previous training date to view or update recorded attendance.</p>
 
-                    <tbody id="qualificationTableBody"></tbody>
+      <!-- Penapis sejarah sesi (Tahun Kemasukan & Kategori Skuad) -->
+      <div class="filter-bar" style="grid-template-columns: 220px 220px;">
+        <div class="form-group">
+          <label for="historyIntake">Intake Year:</label>
+          <select id="historyIntake" class="form-control">
+            <option value="ALL">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
 
-                </table>
+        <div class="form-group">
+          <label for="historySquad">Squad Category:</label>
+          <select id="historySquad" class="form-control">
+            <option value="ALL">All Squads</option>
+            <option value="U10">U10</option>
+            <option value="U12">U12</option>
+          </select>
+        </div>
+      </div>
 
-            </div>
+      <!-- Jadual rekod sesi latihan terdahulu -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>TRAINING DATE</th>
+              <th>INTAKE</th>
+              <th>SQUAD</th>
+              <th>PRESENT</th>
+              <th>LATE</th>
+              <th>ABSENT</th>
+              <th>TOTAL</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="sessionHistoryBody">
+            <tr>
+              <td>1</td>
+              <td>26 Oct 2026 (Sun)</td>
+              <td>2026</td>
+              <td>U12</td>
+              <td>12</td>
+              <td>1</td>
+              <td>1</td>
+              <td>14</td>
+              <td>
+                <a href="#" class="action-link edit-link">View / Edit</a> |
+                <a href="#" class="action-link delete-link">Delete</a>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>22 Sep 2026 (Wed)</td>
+              <td>2026</td>
+              <td>U10 &amp; U12</td>
+              <td>27</td>
+              <td>2</td>
+              <td>1</td>
+              <td>30</td>
+              <td>
+                <a href="#" class="action-link edit-link">View / Edit</a> |
+                <a href="#" class="action-link delete-link">Delete</a>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>18 Sep 2026 (Fri)</td>
+              <td>2026</td>
+              <td>U10 &amp; U12</td>
+              <td>26</td>
+              <td>2</td>
+              <td>2</td>
+              <td>30</td>
+              <td>
+                <a href="#" class="action-link edit-link">View / Edit</a> |
+                <a href="#" class="action-link delete-link">Delete</a>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>11 Sep 2026 (Wed)</td>
+              <td>2026</td>
+              <td>U10 &amp; U12</td>
+              <td>28</td>
+              <td>1</td>
+              <td>1</td>
+              <td>30</td>
+              <td>
+                <a href="#" class="action-link edit-link">View / Edit</a> |
+                <a href="#" class="action-link delete-link">Delete</a>
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>15 Oct 2025 (Wed)</td>
+              <td>2026</td>
+              <td>U10 &amp; U12</td>
+              <td>25</td>
+              <td>2</td>
+              <td>1</td>
+              <td>28</td>
+              <td>
+                <a href="#" class="action-link edit-link">View / Edit</a> |
+                <a href="#" class="action-link delete-link">Delete</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-        </section>
-        <section class="attendance-history">
+  <!-- ================= FOOTER PORTAL ================= -->
+  <footer class="main-footer">
+    &copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.
+  </footer>
 
-            <h2>Saved Attendance Sessions</h2>
-
-            <p>
-                View all previously saved training attendance sessions across
-                different dates for the selected squad. Click any session row to load it.
-            </p>
-
-            <div class="table-wrapper">
-
-                <table>
-                    <caption>Attendance Session History</caption>
-
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Training Date</th>
-                            <th>Squad</th>
-                            <th>Present</th>
-                            <th>Late</th>
-                            <th>Absent</th>
-                            <th>Total Players</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="historyTableBody"></tbody>
-
-                </table>
-
-            </div>
-
-            <div class="history-actions">
-                <button type="button" id="deleteSession" class="btn-danger"> Delete Saved Session  </button>
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>
-            &copy; 2026 SK Teruntum Sports Co-curricular Unit.
-            Grassroots Footy.
-        </p>
-    </footer>
-
+  <!-- Panggil fail JavaScript khas untuk halaman Attendance -->
+  <script src="../js/attendance.js"></script>
 </body>
 </html>
