@@ -653,3 +653,138 @@ body {
   padding: 5px 4px 5px 6px;   /* Tolak sikit dari kiri (6px) kalau logo asal rapat kiri */
   border-radius: 50%; /* Jadikan bulatan putih bersih supaya logo menyerlah atas hijau */
 }
+
+
+/* =========================================================
+   GAYA KHAS HALAMAN TRAINING ATTENDANCE (attendance.html)
+   ========================================================= */
+
+/* Bar butang Mark All Present & Save Attendance Session di sebelah kanan */
+.att-action-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Susunan teks peratus & bar kemajuan kecil dalam jadual */
+.att-rate-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 85px;
+}
+
+.att-rate-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.att-rate-text.text-red {
+  color: #b91c1c;
+}
+
+.att-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.att-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fill-green {
+  background-color: #15803d; /* Hijau bagi kadar >= 75% */
+}
+
+.fill-red {
+  background-color: #dc2626; /* Merah bagi kadar < 75% */
+}
+
+/* Kumpulan butang pil status (Present / Late / Absent) */
+.status-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #f3f4f6;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.status-pill {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5563;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.status-pill:hover {
+  background-color: #e5e7eb;
+}
+
+/* Warna pil aktif mengikut status kehadiran */
+.status-pill.active-present {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.status-pill.active-late {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.status-pill.active-absent {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Kotak input catatan (Remarks) dalam sel jadual */
+.remarks-input {
+  width: 100%;
+  min-width: 180px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+.remarks-input:focus {
+  outline: none;
+  border-color: #15803d;
+}
+
+/* Pautan View / Edit dan Delete pada jadual sejarah sesi */
+.action-link {
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edit-link {
+  color: #15803d;
+}
+
+.edit-link:hover {
+  text-decoration: underline;
+}
+
+.delete-link {
+  color: #dc2626;
+}
+
+.delete-link:hover {
+  text-decoration: underline;
+}
