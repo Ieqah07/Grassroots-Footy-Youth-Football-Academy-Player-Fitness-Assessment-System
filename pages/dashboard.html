@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grassroots Footy - Coach Dashboard</title>
+  <!-- Panggil fail CSS utama yang dikongsi oleh semua halaman -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  
-  <!--HEADER & MAIN MENU-->
+
+  <!-- ================= HEADER & MENU UTAMA ================= -->
   <header class="main-header">
     <a href="login.html" class="logout-btn">&rarr; Log Out</a>
-    <!-- Lencana sekolah kat tengah atas tajuk -->
     <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
-    
+
     <h1>Grassroots Footy</h1>
     <p class="header-subtitle">SK Teruntum Football Portal &bull; Coach Portal</p>
 
-    <!--menu tab: letak class="active" dekat page current-->
+    <!-- Tab aktif diletakkan pada Dashboard -->
     <nav class="nav-tabs">
       <a href="dashboard.html" class="nav-tab active">Dashboard</a>
       <a href="players.html" class="nav-tab">Players</a>
@@ -26,681 +26,227 @@
       <a href="mssd-export.html" class="nav-tab">MSSD Export</a>
     </nav>
 
-    <p class="session-info" id="liveSessionDate">Loading date...</p>
+    <p class="session-info" id="liveSessionDate">Academic Session 2026 &bull; Loading date...</p>
   </header>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-      background-color: #e4e2d3;
-      color: #1f2b1d;
-      padding: 20px 28px 40px;
-    }
-
-    .page-container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    /* Navigasi Atas */
-    .top-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 8px 12px 20px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #2b3a28;
-      font-size: 16px;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 10px;
-    }
-
-    .nav-links a.active {
-      background-color: #c8d6bd;
-      color: #182416;
-      font-weight: 700;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-    }
-
-    .nav-links a:hover {
-      background-color: #d4dec9;
-    }
-
-    /* Banner Utama */
-    .hero-banner {
-      position: relative;
-      height: 330px;
-      border-radius: 26px;
-      overflow: hidden;
-      background-color: #223d23;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-      margin-bottom: 24px;
-    }
-
-    .hero-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(16, 36, 18, 0.72) 0%, rgba(16, 36, 18, 0.25) 55%, rgba(16, 36, 18, 0.1) 100%);
-      padding: 36px 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: 46px;
-      line-height: 1.05;
-      font-weight: 800;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .hero-sub {
-      margin: 10px 0 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: #f0f3e8;
-    }
-
-    .hero-date {
-      align-self: flex-end;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    /* 3 Kad Statistik */
-    .stats-row {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      flex: 1;
-      min-width: 240px;
-      background-color: #96a881;
-      border: 2px solid #23331e;
-      border-radius: 16px;
-      padding: 14px 18px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .stat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #1c2b18;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .stat-main {
-      font-size: 32px;
-      font-weight: 800;
-      color: #182416;
-      line-height: 1.1;
-      margin-bottom: 8px;
-    }
-
-    .stat-main span {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .stat-footer {
-      font-size: 11px;
-      font-weight: 700;
-      color: #263621;
-    }
-
-    /* Bahagian Tengah: Focus Drill & Squad Readiness */
-    .middle-section {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .drill-column {
-      flex: 1.35;
-      min-width: 300px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .drill-main-box {
-      width: 100%;
-      background-color: #96a881;
-      border: 2px solid #23331e;
-      border-radius: 18px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .drill-left-title {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.05;
-      font-weight: 800;
-      color: #182416;
-      text-transform: uppercase;
-    }
-
-    .drill-left-sub {
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #22321d;
-      line-height: 1.35;
-    }
-
-    .drill-right-text {
-      font-size: 21px;
-      font-weight: 600;
-      color: #182416;
-      text-align: right;
-      line-height: 1.2;
-    }
-
-    .drill-connector {
-      width: 2px;
-      height: 18px;
-      background-color: #23331e;
-    }
-
-    .drill-friday-box {
-      width: 68%;
-      min-width: 240px;
-      background-color: #96a881;
-      border: 2px solid #23331e;
-      border-radius: 14px;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .friday-tag {
-      font-size: 10px;
-      font-weight: 800;
-      color: #22321d;
-      text-transform: uppercase;
-    }
-
-    .friday-text {
-      font-size: 17px;
-      font-weight: 600;
-      color: #182416;
-      text-align: right;
-      line-height: 1.15;
-    }
-
-    /* Kad Bulat Squad Readiness (CSS conic-gradient) */
-    .readiness-circle {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background-color: #96a881;
-      border: 2px solid #23331e;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
-      flex-shrink: 0;
-    }
-
-    .readiness-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #182416;
-    }
-
-    .ring-gauge {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: conic-gradient(#1f6b24 0% 73%, #cad4be 73% 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-inner {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background-color: #b4c3a1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .ring-percent {
-      font-size: 20px;
-      font-weight: 800;
-      color: #1f6b24;
-      line-height: 1;
-    }
-
-    .ring-label {
-      font-size: 10px;
-      font-weight: 800;
-      color: #1f6b24;
-      margin-top: 2px;
-    }
-
-    .readiness-list {
-      width: 100%;
-      font-size: 9px;
-      font-weight: 700;
-      color: #182416;
-    }
-
-    .readiness-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: rgba(255, 255, 255, 0.25);
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-top: 2px;
-    }
-
-    .dot-green { color: #1b6b21; }
-    .dot-amber { color: #b87a00; }
-    .dot-red { color: #b81d13; }
-
-    /* Butang Tindakan Pantas dengan Bar Garis di Kiri */
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .action-bar {
-      flex: 1;
-      height: 5px;
-      background-color: #4c6b26;
-      border-radius: 4px;
-    }
-
-    .action-bar.dark {
-      background-color: #1e4219;
-    }
-
-    .action-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 240px;
-      justify-content: center;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background-color: #3a5922;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-    }
-
-    .action-pill.light-green {
-      background-color: #6f8f34;
-    }
-
-    .action-pill:hover {
-      filter: brightness(1.08);
-    }
-
-    /* Kotak Hijau Tua: Upcoming Practice Sessions */
-    .sessions-panel {
-      background-color: #365726;
-      border-radius: 26px;
-      padding: 24px 26px 28px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-    }
-
-    .sessions-heading {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      color: #e6ead8;
-    }
-
-    .sessions-sub {
-      margin: 6px 0 18px 12px;
-      padding-left: 10px;
-      border-left: 3px solid #8fa86b;
-      font-size: 13px;
-      color: #dce3cb;
-    }
-
-    .table-frame {
-      background-color: #dcd9c6;
-      border: 2px solid #223519;
-      border-radius: 22px;
-      padding: 18px 20px 14px;
-      box-shadow: inset 0 0 0 3px #4b6e34;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      color: #242d21;
-    }
-
-    th {
-      text-align: left;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 10px 12px;
-      border-bottom: 1.5px solid #b5b2a0;
-      text-transform: uppercase;
-    }
-
-    td {
-      padding: 12px;
-      border-bottom: 1px solid #c5c2b0;
-    }
-
-    .status-done {
-      font-weight: 700;
-      color: #2d382a;
-    }
-
-    .action-link-bold {
-      font-weight: 800;
-      color: #28461c;
-      text-decoration: none;
-    }
-
-    .action-link-light {
-      color: #3f4a3c;
-      text-decoration: none;
-    }
-
-    .action-link-bold:hover,
-    .action-link-light:hover {
-      text-decoration: underline;
-    }
-
-    .table-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 14px;
-      font-size: 12px;
-      color: #3d473a;
-    }
-
-    .pagination-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .page-btn {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: 1px solid #8c8978;
-      background-color: #e6e3d2;
-      color: #2b3428;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .page-btn.active-page {
-      border-color: #2b4c1e;
-      background-color: #eef0e4;
-      color: #1f3b14;
-    }
-
-    @media (max-width: 720px) {
-      .hero-title {
-        font-size: 32px;
-      }
-
-      .action-bar {
-        display: none;
-      }
-
-      .action-pill {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="page-container">
-    <!-- Navigasi Atas -->
-    <nav class="top-nav">
-  <div class="nav-links">
-    <a href="dashboard.html" class="active">Dashboard</a>
-    <a href="players.html">Players</a>
-    <a href="attendance.html">Attendance</a>
-    <a href="fitness.html">Fitness</a>
-    <a href="mssd-export.html">MSSD Export</a>
-  </div>
-</nav>
-
-    <!-- Hero Banner -->
-    <section class="hero-banner">
-      <img src="football.jpg" alt="Football and water bottle on green grass">
-      <div class="hero-overlay">
-        <div>
-          <h1 class="hero-title">Welcome,<br>Coach!</h1>
-          <p class="hero-sub">SK Teruntum Football Portal</p>
-        </div>
-        <div class="hero-date">Thursday, 29 October 2026</div>
+  <!-- ================= KANDUNGAN UTAMA ================= -->
+  <main class="container">
+
+    <!-- BANNER SELAMAT DATANG COACH (Guna struktur sama seperti Parent Banner) -->
+    <section class="parent-welcome-banner">
+      <div class="welcome-banner-img coach-banner-img"></div>
+      <div class="welcome-banner-text">
+        <h2>WELCOME, COACH!</h2>
+        <p>Monitor squad readiness, daily training drills, and upcoming MSSD preparation.</p>
       </div>
     </section>
 
-    <!-- 3 Kad Statistik -->
-    <section class="stats-row" id="players-section">
-      <div class="stat-card">
-        <div class="stat-header">
-          <span>Registered Player</span>
-          <span>&#9917;</span>
-        </div>
-        <div class="stat-main">30 <span>Players</span></div>
-        <div class="stat-footer">16 Squad U10 &bull; 14 Squad U12</div>
-      </div>
+    <!-- =========================================================
+         KAD 1: ACADEMY OVERVIEW (4 KOTAK STATISTIK UTAMA)
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Academy Overview</h3>
 
-      <div class="stat-card" id="attendance-section">
-        <div class="stat-header">
-          <span>Next Practice</span>
-          <span>&#9200;</span>
+      <div class="summary-grid-dots">
+        <!-- Kotak 1: Jumlah Pemain Berdaftar -->
+        <div class="stat-box stat-green">
+          <h4>Registered Player</h4>
+          <div class="stat-number" id="dashTotalPlayers">30</div>
+          <small id="dashSquadSplit">U10: 16 Players &bull; U12: 14 Players</small>
         </div>
-        <div class="stat-main">Today, 5:00PM</div>
-        <div class="stat-footer">Padang Utama SK Teruntum</div>
-      </div>
 
-      <div class="stat-card">
-        <div class="stat-header">
-          <span>Squad Attendance Rate</span>
-          <span>&#128200;</span>
+        <div class="center-dot"></div>
+
+        <!-- Kotak 2: Purata Kadar Kehadiran Skuad -->
+        <div class="stat-box stat-blue">
+          <h4>Squad Attendance Rate</h4>
+          <div class="stat-number" id="dashAvgAttendance">88.5%</div>
+          <small>+2.4% vs last month</small>
         </div>
-        <div class="stat-main">88.5%</div>
-        <div class="stat-footer">+3% vs last month</div>
+
+        <!-- Kotak 3: Pemain Layak MSSD (>= 75%) -->
+        <div class="stat-box stat-yellow">
+          <h4>MSSD Eligible (&ge;75%)</h4>
+          <div class="stat-number" id="dashMssdEligible">26/30</div>
+          <small id="dashMssdPercent">86.6% meet qualification threshold</small>
+        </div>
+
+        <div class="center-dot"></div>
+
+        <!-- Kotak 4: Pemain Cedera / Pemulihan -->
+        <div class="stat-box stat-red">
+          <h4>Medical / Rehab</h4>
+          <div class="stat-number" id="dashInjuredCount">2</div>
+          <small>Active injury cases under monitoring</small>
+        </div>
       </div>
     </section>
 
-    <!-- Fokus Latihan & Kesiapsiagaan Skuad -->
-    <section class="middle-section" id="fitness-section">
-      <div class="drill-column">
-        <div class="drill-main-box">
-          <div>
-            <h2 class="drill-left-title">Today<br>Focus<br>Drill</h2>
-            <div class="drill-left-sub">WEDNESDAY<br>ALL SQUAD</div>
-          </div>
-          <div class="drill-right-text">30m Sprint &amp;<br>Agility Cone Drills</div>
+    <!-- =========================================================
+         KAD 2: TRAINING FOCUS SCHEDULE & QUICK ACTIONS (2 LAJUR)
+         ========================================================= -->
+    <div class="two-col-grid">
+      <!-- Kiri: Jadual Fokus Latihan Mingguan (Sorotan aktif dikawal JS) -->
+      <section class="card">
+        <h3 class="card-title">Training Focus Schedule</h3>
+
+        <div class="schedule-box active-day" id="wedScheduleBox">
+          <h4>Wednesday (All Squads &bull; 5:00 PM)</h4>
+          <p>30m Sprint &amp; Agility Cone Drills</p>
         </div>
 
-        <div class="drill-connector"></div>
+        <div class="schedule-arrow">&darr;</div>
 
-        <div class="drill-friday-box">
-          <span class="friday-tag">Friday</span>
-          <span class="friday-text">Stamina Laps &amp;<br>Ball Control<br>Drills</span>
+        <div class="schedule-box" id="friScheduleBox">
+          <h4>Friday (All Squads &bull; 5:00 PM)</h4>
+          <p>Stamina Laps &amp; Ball Control Drills</p>
         </div>
-      </div>
+      </section>
 
-      <div class="readiness-circle">
-        <div class="readiness-title">Squad Readiness</div>
+      <!-- Kanan: Butang Tindakan Pantas (Quick Actions) -->
+      <section class="card">
+        <h3 class="card-title">Quick Actions</h3>
 
-        <div class="ring-gauge">
-          <div class="ring-inner">
-            <div class="ring-percent">73%</div>
-            <div class="ring-label">READY</div>
+        <div class="quick-actions-stack">
+          <a href="attendance.html" class="quick-action-btn quick-btn-green">+ Mark Today's Attendance</a>
+          <a href="players.html" class="quick-action-btn quick-btn-green">+ Register New Player</a>
+          <a href="fitness.html" class="quick-action-btn quick-btn-grey">Record Fitness Test</a>
+          <a href="mssd-export.html" class="quick-action-btn quick-btn-grey">View MSSD Squad Roster</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         KAD 3: SQUAD READINESS OVERVIEW (3 BARIS STATUS)
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Squad Readiness Overview</h3>
+      <p class="card-subtitle">Real-time player availability for upcoming district selection.</p>
+
+      <div class="readiness-list">
+        <!-- Baris 1: Hijau (Layak MSSD & Aktif) -->
+        <div class="readiness-row row-green">
+          <div class="readiness-label">
+            <span class="status-dot dot-green"></span>
+            <strong>Ready for MSSD Selection</strong>
+          </div>
+          <div class="readiness-count">
+            <span class="status-dot dot-green"></span>
+            <strong id="readyPlayerCount">26 Players</strong>
+          </div>
+          <div class="readiness-note">
+            <span class="status-dot dot-green"></span>
+            <span>Attendance &ge; 75% &amp; Active</span>
           </div>
         </div>
 
-        <div class="readiness-list">
-          <div class="readiness-item">
-            <span><span class="dot-green">&#9679;</span> Approved MSSD Squad</span>
-            <span>22 players</span>
+        <!-- Baris 2: Kuning (Perlu Perhatian - Kehadiran Rendah) -->
+        <div class="readiness-row row-yellow">
+          <div class="readiness-label">
+            <span class="status-dot dot-yellow"></span>
+            <strong>Needs Attention (Low Attendance)</strong>
           </div>
-          <div class="readiness-item">
-            <span><span class="dot-amber">&#9679;</span> Requires Fitness Boost</span>
-            <span>5 players</span>
+          <div class="readiness-count">
+            <span class="status-dot dot-yellow"></span>
+            <strong id="attentionPlayerCount">2 Players</strong>
           </div>
-          <div class="readiness-item">
-            <span><span class="dot-red">&#9679;</span> Attendance Risk (&lt;80%)</span>
-            <span>3 players</span>
+          <div class="readiness-note">
+            <span class="status-dot dot-yellow"></span>
+            <span>Attendance &lt; 75%</span>
+          </div>
+        </div>
+
+        <!-- Baris 3: Merah (Cedera / Pemulihan) -->
+        <div class="readiness-row row-red">
+          <div class="readiness-label">
+            <span class="status-dot dot-red"></span>
+            <strong>Injured / Recovery</strong>
+          </div>
+          <div class="readiness-count">
+            <span class="status-dot dot-red"></span>
+            <strong id="injuredPlayerCount">2 Players</strong>
+          </div>
+          <div class="readiness-note">
+            <span class="status-dot dot-red"></span>
+            <span>Excluded from active drills</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Butang Tindakan Pantas -->
-    <section class="actions-stack" id="mssd-section">
-      <div class="action-row">
-        <div class="action-bar"></div>
-        <a href="#sessions-table" class="action-pill">&#128100; Mark Today's Attendance</a>
-      </div>
+    <!-- =========================================================
+         KAD 4: UPCOMING PRACTICE SESSIONS (JADUAL SESI LATIHAN)
+         ========================================================= -->
+    <section class="card">
+      <h3 class="card-title">Upcoming Practice Sessions</h3>
+      <p class="card-subtitle">Scheduled training sessions for the next 14 days.</p>
 
-      <div class="action-row">
-        <div class="action-bar dark"></div>
-        <a href="#players-section" class="action-pill light-green">&#128100; Register New Player</a>
-      </div>
-
-      <div class="action-row">
-        <div class="action-bar"></div>
-        <a href="mssd-export.html" class="action-pill">&#128100; View MSSD Squad Roster</a>
-      </div>
-    </section>
-
-    <!-- Jadual Sesi Latihan -->
-    <section class="sessions-panel" id="sessions-table">
-      <h2 class="sessions-heading">Upcoming Practice Sessions</h2>
-      <p class="sessions-sub">Schedule sessions for the next 14 days</p>
-
-      <div class="table-frame">
-        <table>
+      <div class="table-responsive">
+        <table class="data-table">
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Status</th>
-              <th>Quick Action</th>
+              <th>DATE</th>
+              <th>DAY &amp; TIME</th>
+              <th>SQUAD</th>
+              <th>DRILL FOCUS</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="upcomingSessionsBody">
             <tr>
-              <td>Wed, Oct 28</td>
-              <td class="status-done">Completed</td>
-              <td><a href="#sessions-table" class="action-link-light">View Report</a></td>
+              <td>31 Oct 2026</td>
+              <td>Fri, 5:00 PM</td>
+              <td>U10 &amp; U12</td>
+              <td>Stamina &amp; Ball Control</td>
+              <td><span class="session-status status-scheduled">Scheduled</span></td>
+              <td><a href="attendance.html" class="table-action-link">View Details</a></td>
             </tr>
             <tr>
-              <td>Fri, Oct 30</td>
-              <td class="status-done">Completed</td>
-              <td><a href="#sessions-table" class="action-link-light">View Report</a></td>
+              <td>29 Oct 2026</td>
+              <td>Wed, 5:00 PM</td>
+              <td>U10 &amp; U12</td>
+              <td>Sprint &amp; Cone Agility</td>
+              <td><span class="session-status status-pending">Pending</span></td>
+              <td><a href="attendance.html" class="table-action-link">Mark Attendance</a></td>
             </tr>
             <tr>
-              <td>Wed, Nov 4</td>
-              <td class="status-done">Completed</td>
-              <td><a href="#sessions-table" class="action-link-light">View Report</a></td>
+              <td>25 Oct 2026</td>
+              <td>Sun, 8:30 AM</td>
+              <td>U12</td>
+              <td>Friendly Match Prep</td>
+              <td><span class="session-status status-completed">Completed</span></td>
+              <td><a href="attendance.html" class="table-action-link">View Report</a></td>
             </tr>
             <tr>
-              <td>Fri, Nov 6</td>
-              <td>Pending Attendance</td>
-              <td><a href="#sessions-table" class="action-link-bold">Mark Attendance</a></td>
+              <td>22 Sep 2026</td>
+              <td>Wed, 5:00 PM</td>
+              <td>U10 &amp; U12</td>
+              <td>Sprint &amp; Cone Agility</td>
+              <td><span class="session-status status-completed">Completed</span></td>
+              <td><a href="attendance.html" class="table-action-link">View Report</a></td>
             </tr>
             <tr>
-              <td>Wed, Nov 11</td>
-              <td>Pending Attendance</td>
-              <td><a href="#sessions-table" class="action-link-bold">Mark Attendance</a></td>
+              <td>18 Sep 2026</td>
+              <td>Fri, 5:00 PM</td>
+              <td>U10 &amp; U12</td>
+              <td>Stamina &amp; Ball Control</td>
+              <td><span class="session-status status-completed">Completed</span></td>
+              <td><a href="attendance.html" class="table-action-link">View Report</a></td>
             </tr>
           </tbody>
         </table>
-
-        <div class="table-footer">
-          <span>Showing 5 of 12 upcoming sessions</span>
-          <div class="pagination-btns">
-            <a href="#sessions-table" class="page-btn">&lt; Previous</a>
-            <a href="#sessions-table" class="page-btn active-page">Next &gt;</a>
-          </div>
-        </div>
       </div>
     </section>
-  </div>
 
+  </main>
+
+  <!-- ================= FOOTER PORTAL ================= -->
+  <footer class="main-footer">
+    &copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.
+  </footer>
+
+  <!-- Fail JavaScript khas untuk logik tarikh & sorotan jadual Dashboard -->
+  <script src="../js/dashboard.js"></script>
 </body>
 </html>
