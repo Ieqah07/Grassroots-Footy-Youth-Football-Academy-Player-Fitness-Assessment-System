@@ -3,101 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grassroots Footy - SK Teruntum Football Portal</title>
+  <title>Grassroots Footy - Login</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="login-body">
 
-  <div class="page-layout">
-    <!-- Kiri: Tajuk & Gambar Bulat -->
-    <div class="left-panel">
-      <h1 class="brand-title">Grassroots<br>Footy</h1>
-      <p class="brand-subtitle">SK Teruntum<br>Football Portal</p>
+  <!-- ================= SUSUN ATUR UTAMA SKRIN PENUH ================= -->
+  <main class="login-wrapper">
 
-      <div class="field-circle">
-        <img src="football.jpg" alt="SK Teruntum Football Players on Field">
+    <!-- BAHAGIAN KIRI: Logo Sekolah Kecil, Tajuk, Nama Sekolah & Gambar Bulat -->
+    <section class="login-left">
+      <div class="login-brand">
+        
+
+        <!-- Tajuk sistem & nama sekolah sahaja -->
+        <h1>Grassroots Footy</h1>
+        <p class="login-school-name">SK Teruntum Football Portal</p>
       </div>
-    </div>
 
-    <!-- Kanan: Kad Log Masuk -->
-    <div class="login-card">
-      <form id="loginForm">
-        <!-- Suis Coach / Parent/Guardian -->
-        <div class="role-switch-wrapper">
-          <div class="role-switch">
-            <input type="radio" name="role" id="role-coach" value="coach" checked>
-            <label for="role-coach" class="role-option">Coach</label>
+      <!-- Bingkai gambar bulat pemain bola -->
+      <div class="login-circle-img">
+        <img src="../images/login.jpg" alt="SK Teruntum Football Players">
+      </div>
+    </section>
 
-            <input type="radio" name="role" id="role-parent" value="parent">
-            <label for="role-parent" class="role-option">Parent/<br>Guardian</label>
+    <!-- BAHAGIAN KANAN: Kad Krim Dengan Suis Coach / Parent -->
+    <section class="login-right">
+      <div class="login-card">
+
+        <!-- Suis Penukar Peranan (Bucu asal seperti Figma) -->
+        <div class="role-toggle-box">
+          <button type="button" class="role-btn active" id="btnRoleCoach">Coach</button>
+          <button type="button" class="role-btn" id="btnRoleParent">Parent /<br>Guardian</button>
+        </div>
+
+        <div class="login-card-header">
+          <h2 class="login-card-title" id="loginFormTitle">Coach Portal Login</h2>
+          <p class="login-card-subtitle">Select your role above and sign in to continue</p>
+        </div>
+
+        <!-- Borang Log Masuk -->
+        <form id="loginForm">
+          <input type="hidden" id="selectedRole" name="role" value="coach">
+
+          <!-- Medan Email -->
+          <div class="login-field-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="login-input-pill">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="email" id="loginEmail" name="email" placeholder="coach.razi@teruntum.edu.my" required>
+            </div>
           </div>
-        </div>
 
-        <h2 class="login-heading">Log in to your account</h2>
+          <!-- Medan Kata Laluan -->
+          <div class="login-field-group">
+            <label for="loginPassword">Password</label>
+            <div class="login-input-pill">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+            </div>
 
-        <div class="field-group">
-          <label for="email" class="field-label">Email or Username</label>
-          <div class="input-box">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
-            </svg>
-            <input type="text" id="email" name="email" placeholder="coach.razi@teruntum.edu.my or parent@email.com" required>
+            <div class="forgot-link-row">
+              <a href="#" id="forgotPassLink">Forgot password?</a>
+            </div>
           </div>
-        </div>
 
-        <div class="field-group">
-          <label for="password" class="field-label">Password</label>
-          <div class="input-box">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-            </svg>
-            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <!-- Kotak pilihan Remember me -->
+          <div class="remember-row">
+            <label>
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Remember me</span>
+            </label>
           </div>
-        </div>
 
-        <div class="options-row">
-          <label class="remember-label">
-            <input type="checkbox" name="remember" checked>
-            Remember me
-          </label>
-          <a href="#" class="forgot-link">Forgot password?</a>
-        </div>
+          <!-- Butang Log In -->
+          <button type="submit" class="login-submit-btn">Log In</button>
 
-        <button type="submit" class="login-btn">Log in</button>
+          <p class="login-help-text">Need access? Contact SK Teruntum Sport Unit Admin.</p>
+        </form>
 
-        <p class="admin-text">Need access? <a href="#">Contact Sport Unit Admin.</a></p>
-      </form>
-    </div>
-  </div>
+      </div>
+    </section>
 
-  <div class="copyright">&copy; 2026 SK Teruntum Sports Co-curricular Unit</div>
+    <!-- Teks hak cipta tepat di tengah bawah skrin -->
+    <footer class="login-footer">
+      &copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.
+    </footer>
 
-  <script>
-    const emailInput = document.getElementById('email');
-    const roleRadios = document.querySelectorAll('input[name="role"]');
+  </main>
 
-    roleRadios.forEach(radio => {
-      radio.addEventListener('change', () => {
-        if (radio.value === 'coach') {
-          emailInput.placeholder = 'coach.razi@teruntum.edu.my';
-        } else {
-          emailInput.placeholder = 'parent@email.com';
-        }
-      });
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const selectedRole = document.querySelector('input[name="role"]:checked').value;
-
-      if (selectedRole === 'coach') {
-        window.location.href = 'dashboard.html';
-      } else {
-        window.location.href = 'parentdashboard.html';
-      }
-    });
-  </script>
-
+  <script src="../js/login.js"></script>
 </body>
 </html>
