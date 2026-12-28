@@ -6,9 +6,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  /* ========================================================================
+  /* ########################################################################
      [GLOBAL] DARK MODE & TARIKH SEMASA HEADER (Semua Halaman Portal)
-     ======================================================================== */
+     ####################################################################### */
   const darkModeBtn = document.getElementById("darkModeToggle");
   const liveSessionDateEl = document.getElementById("liveSessionDate");
   const today = new Date();
@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
       month: "long",
       year: "numeric"
     });
+
     // Kekalkan info parent jika ada pada parentdashboard.html
     if (liveSessionDateEl.dataset.prefix) {
       liveSessionDateEl.innerHTML = `${liveSessionDateEl.dataset.prefix} &bull; Academic Session ${today.getFullYear()}`;
@@ -45,9 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      1. KHAS UNTUK: login.html (Suis Coach / Parent & Validasi Peranan)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     const btnCoach = document.getElementById("btnRoleCoach");
@@ -107,9 +108,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      2. KHAS UNTUK: dashboard.html (Sorotan Jadual Rabu / Jumaat Automatik)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const wedScheduleBox = document.getElementById("wedScheduleBox");
   const friScheduleBox = document.getElementById("friScheduleBox");
   if (wedScheduleBox && friScheduleBox) {
@@ -124,9 +125,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      3. KHAS UNTUK: players.html (Tutup/Buka Borang, Daftar, Cari & Tapis)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const registerPlayerForm = document.getElementById("registerPlayerForm");
   if (registerPlayerForm) {
     const toggleHeader = document.getElementById("toggleRegisterHeader");
@@ -232,9 +233,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      4. KHAS UNTUK: attendance.html (Pil Status, Kiraan Overview & Simpan Sesi)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const attendanceLogBody = document.getElementById("attendanceLogBody");
   if (attendanceLogBody) {
     const trainingDateInput = document.getElementById("sessionDate");
@@ -371,9 +372,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      5. KHAS UNTUK: fitness.html (Rekod Ujian Kecergasan, Penapis & Export PDF)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const recordFitnessForm = document.getElementById("recordFitnessForm");
   if (recordFitnessForm) {
     const toggleFitnessHeader = document.getElementById("toggleFitnessHeader");
@@ -429,9 +430,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
+  /* ------------------------------------------------------------------------
      6. KHAS UNTUK: mssd-export.html (Penapis Tahun/Skuad & Cetak Borang Rasmi)
-     ======================================================================== */
+     ------------------------------------------------------------------------ */
   const printMssdBtn = document.getElementById("printMssdBtn");
   if (printMssdBtn) {
     const mssdYearSelect = document.getElementById("mssdYearSelect");
@@ -455,9 +456,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-/* ========================================================================
-     7. KHAS UNTUK: parentdashboard.html (1 Anak vs >1 Anak Dropdown & PDF)
-     ======================================================================== */
+/* ------------------------------------------------------------------------
+   7. KHAS UNTUK: parentdashboard.html (1 Anak vs >1 Anak Dropdown & PDF)
+   ------------------------------------------------------------------------ */
   const singleChildPill = document.getElementById("singleChildPill");
   const multiChildPillWrap = document.getElementById("multiChildPillWrap");
   const childDropdown = document.getElementById("parentChildSelect");

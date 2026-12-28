@@ -3,7 +3,8 @@
    CSS ni untuk semua page (Dashboard, Players,
    Attendance, Fitness, MSSD Export & Parent Portal) supaya
    tema warna dan bentuk kad kekal sama.
-
+   
+   :> :> :>
    PETA SUSUNAN FAIL (Guna Ctrl+F untuk terus lompat ke bahagian):
    --------------------------------------------------------------------------
    [SECTION 0] GLOBAL RESET, BODY & SUSUN ATUR ASAS
@@ -20,9 +21,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 
-/* ==========================================================================
+/* -------------------------------------------------
    [SECTION 0] GLOBAL RESET, BODY & SUSUN ATUR ASAS
-   ========================================================================== */
+   ------------------------------------------------- */
 
 /* Reset asas supaya margin & padding tak lari kat browser berbeza */
 * {
@@ -70,9 +71,9 @@ body {
 }
 
 
-/* ==========================================================================
+/* --------------------------------------------------------------------------
    [SECTION 1] KOMPONEN GLOBAL: HEADER, LENCANA SEKOLAH, NAVIGASI & FOOTER
-   ========================================================================== */
+   -------------------------------------------------------------------------- */
 
 /* --- HEADER HIJAU GELAP & NAVIGASI --- */
 .main-header {
@@ -199,10 +200,10 @@ body {
 }
 
 
-/* ==========================================================================
+/* --------------------------------------------------------------------------
    [SECTION 2] KOMPONEN GLOBAL: KAD PUTIH, KOTAK STATISTIK, BORANG & JADUAL
    (Dikongsi oleh Players, Attendance, Fitness, MSSD Export & Dashboard)
-   ========================================================================== */
+   -------------------------------------------------------------------------- */
 
 /* --- KAD PUTIH UTAMA (Guna untuk setiap seksyen) --- */
 .card {
@@ -529,10 +530,10 @@ body {
 }
 
 
-/* ==========================================================================
+/* --------------------------------------------------------------------------
    [SECTION 3] BANNER SELAMAT DATANG & GAMBAR SETIAP HALAMAN
    (Digunakan di Dashboard, Players, Attendance, Fitness, MSSD & Parent Portal)
-   ========================================================================== */
+   -------------------------------------------------------------------------- */
 
 /* Kad Banner Selamat Datang (lebar terkawal, gambar kiri, teks kanan) */
 .parent-welcome-banner {
@@ -613,9 +614,9 @@ body {
 }
 
 
-/* ==========================================================================
+/* -----------------------------------
    [SECTION 4] KHAS UNTUK: login.html
-   ========================================================================== */
+   ----------------------------------- */
 
 body.login-body {
   min-height: 100vh;
@@ -878,9 +879,9 @@ body.login-body {
 }
 
 
-/* ==========================================================================
+/* ---------------------------------------------------------
    [SECTION 5] KHAS UNTUK: dashboard.html (Coach Dashboard)
-   ========================================================================== */
+   --------------------------------------------------------- */
 
 /* Susunan 4 butang menegak dalam kad Quick Actions */
 .quick-actions-stack {
@@ -980,9 +981,9 @@ body.login-body {
 }
 
 
-/* ==========================================================================
+/* --------------------------------------------------------------
    [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
-   ========================================================================== */
+   -------------------------------------------------------------- */
 
 /* Bar butang Mark All Present & Save Attendance Session di sebelah kanan */
 .att-action-bar {
@@ -1092,10 +1093,10 @@ body.login-body {
 }
 
 
-/* ==========================================================================
+/* -------------------------------------------------------------
    [SECTION 7] KHAS UNTUK: parentdashboard.html (Parent Portal)
-   :)
-   ========================================================================== */
+   :) :) :)
+   ------------------------------------------------------------- */
 
 /* Pil identiti anak dalam header hijau */
 .parent-player-pills {
@@ -1275,10 +1276,10 @@ body.login-body {
 }
 
 
-/* ==========================================================================
+/* --------------------------------------------------------------------------
    [SECTION 8] TEMA GELAP (DARK MODE) UNTUK SEMUA HALAMAN
    (Diletakkan di bawah supaya mengatasi warna mod cerah secara menyeluruh)
-   ========================================================================== */
+   -------------------------------------------------------------------------- */
 
 body.dark-mode {
   background-color: #0f1713; /* Latar belakang gelap lembut */
@@ -1426,9 +1427,9 @@ body.dark-mode .chart-card {
 }
 
 
-/* ==========================================================================
+/* ----------------------------------------------------------------
    [SECTION 9] RESPONSIVE (TELEFON / TABLET) & CETAKAN PDF (PRINT)
-   ========================================================================== */
+   ---------------------------------------------------------------- */
 
 /* Bila print PDF, sorokkan butang Log Out, Dark Mode & Download */
 @media print {
