@@ -637,7 +637,7 @@ body {
   background: 
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/parent.jpeg') center / cover no-repeat;
-    filter: brightness(1.15);
+  filter: brightness(1.15);
 }
 
 .welcome-banner-text {
@@ -1113,6 +1113,34 @@ body.login-body {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/dashboardcoach.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Players (gantikan nama fail jika berbeza dalam folder images/) */
+.players-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/player.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Players (gantikan nama fail jika berbeza dalam folder images/) */
+.attendance-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/attendance.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Players (gantikan nama fail jika berbeza dalam folder images/) */
+.fitness-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/fitness.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Players (gantikan nama fail jika berbeza dalam folder images/) */
+.mssd-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/mssd.jpeg') center / cover no-repeat;
 }
 
 /* Susunan 4 butang menegak dalam kad Quick Actions */
