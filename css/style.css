@@ -388,24 +388,42 @@ body {
   background-color: #f1f5f9;
 }
 
-/* --- BAR PENAPIS (SEARCH & DROPDOWNS) --- */
+/* --- BAR PENAPIS (SEARCH & DROPDOWNS) DALAM KOTAK SENDIRI (FIGMA) --- */
 .filter-bar {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 14px;
   margin-bottom: 18px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.05);
+}
+
+/* Untuk bar penapis yang hanya ada 2 atau 3 ruangan (Attendance History & Fitness) */
+.filter-bar-3 {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+
+.filter-bar-2 {
+  grid-template-columns: 1fr 1fr;
+  max-width: 560px;
 }
 
 /* --- JADUAL DATA (TABLE) --- */
 .table-responsive {
   width: 100%;
   overflow-x: auto; /* Supaya jadual tak melimpah kalau buka kat phone */
+  border: 1.5px solid #86a389; /* Bingkai luar jadual */
+  border-radius: 10px;         /* Bucu bulat pada penjuru jadual */
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
+  background-color: #ffffff;
 }
 
 .data-table thead {
@@ -414,20 +432,31 @@ body {
 }
 
 .data-table th {
-  padding: 11px 10px;
+  padding: 12px 14px;
   text-align: left;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+  border-bottom: 1.5px solid #86a389;
 }
 
 .data-table td {
-  padding: 11px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 11px 14px;
+  border-bottom: 1px solid #a7bca9; /* Garisan melintang antara baris */
+  border-right: 1px solid #a7bca9;  /* Garisan menegak antara lajur */
   vertical-align: middle;
 }
 
+/* Buang garisan kanan pada lajur terakhir & garisan bawah pada baris terakhir supaya tak bertindih dengan bingkai luar */
+.data-table td:last-child {
+  border-right: none;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .data-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: #f4f9f5;
 }
 
 /* Pautan nama pemain yang bergaris bawah untuk ke page Fitness */
@@ -1334,9 +1363,19 @@ body.dark-mode .radio-box label {
   color: #e2e8f0;
 }
 
+/* Jadual data & baris Squad Readiness dalam Mod Gelap */
+body.dark-mode .table-responsive {
+  border-color: #2e4537;
+}
+
+body.dark-mode .data-table {
+  background-color: #16221b;
+}
+
 /* Jadual data & baris Squad Readiness */
 body.dark-mode .data-table td {
-  border-bottom-color: #263a2e;
+  border-bottom-color: #2e4537;
+  border-right-color: #2e4537;
   color: #e2e8f0;
 }
 
@@ -1361,6 +1400,24 @@ body.dark-mode .btn-secondary {
 
 body.dark-mode .table-action-link {
   color: #86efac;
+}
+
+/* Pautan View | Edit dalam jadual Players (Mod Gelap) */
+body.dark-mode .action-link {
+  color: #86efac;
+}
+
+body.dark-mode .action-link:hover {
+  color: #bbf7d0;
+  text-decoration: underline;
+}
+
+body.dark-mode .edit-link {
+  color: #86efac;
+}
+
+body.dark-mode .delete-link {
+  color: #fca5a5;
 }
 
 /* Graf di Parent Portal */
