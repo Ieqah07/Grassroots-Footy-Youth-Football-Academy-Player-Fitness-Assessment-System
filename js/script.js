@@ -91,6 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
           alert("This email is registered as a Coach account. Please switch to the 'Coach' tab.");
           return;
         }
+        sessionStorage.setItem("loggedInParentEmail", emailValue);
+        window.location.href = "parentdashboard.html";
+
         window.location.href = "parentdashboard.html";
       }
     });
@@ -452,56 +455,122 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ========================================================================
-     7. KHAS UNTUK: parentdashboard.html (Tukar Anak & Muat Turun Laporan PDF)
+/* ========================================================================
+     7. KHAS UNTUK: parentdashboard.html (1 Anak vs >1 Anak Dropdown & PDF)
      ======================================================================== */
-  const downloadChildPdfBtn = document.getElementById("downloadPdfBtn");
+  const singleChildPill = document.getElementById("singleChildPill");
+  const multiChildPillWrap = document.getElementById("multiChildPillWrap");
   const childDropdown = document.getElementById("parentChildSelect");
+  const downloadChildPdfBtn = document.getElementById("downloadPdfBtn");
 
-  if (downloadChildPdfBtn || childDropdown) {
-    // Data simulasi untuk ibu bapa yang mempunyai lebih daripada seorang anak
-    const childrenProfiles = {
-      riyadh: {
-        name: "Riyadh Hafizh bin Fikri",
-        squadPos: "U12 Squad • Right Back",
-        attendance: "100%",
-        attDetail: "16 Present • 0 Late • 0 Absent",
-        sprint: "4.75 s",
-        stamina: "7 Laps",
-        status: "Eligible",
-        coachRemark: "Riyadh demonstrates outstanding consistency and speed on the right flank during pitch drills."
+  if (singleChildPill || childDropdown) {
+    // Pangkalan data simulasi akaun Parent & anak-anak mereka (1:M relationship)
+    const parentAccounts = {
+      // Akaun 1: Mempunyai 1 orang anak sahaja (Pn. Siti Sarah)
+      "parent@email.com": {
+        parentName: "Pn. Siti Sarah",
+        children: [
+          {
+            id: "alfarizqi",
+            name: "Alfarizqi Rafif bin Ahmad Refendi",
+            squadPos: "U12 Squad • Defensive Midfielder",
+            attendance: "94%",
+            attDetail: "15 Present • 1 Late • 0 Absent",
+            sprint: "4.82 s",
+            stamina: "6 Laps",
+            eligibility: "Eligible",
+            coachRemark: "Alfarizqi demonstrates consistent effort and good stamina during pitch drills."
+          }
+        ]
       },
-      alfarizqi: {
-        name: "Alfarizqi Rafif bin Ahmad Refendi",
-        squadPos: "U12 Squad • Defensive Midfielder",
-        attendance: "94%",
-        attDetail: "15 Present • 1 Late • 0 Absent",
-        sprint: "4.82 s",
-        stamina: "6 Laps",
-        status: "Eligible",
-        coachRemark: "Alfarizqi demonstrates consistent effort and good stamina during pitch drills."
+      // Akaun 2: Mempunyai lebih daripada 1 orang anak (Pn. Amalina Salbah)
+      "amalina@email.com": {
+        parentName: "Pn. Amalina Salbah",
+        children: [
+          {
+            id: "riyadh",
+            name: "Riyadh Hafizh bin Fikri",
+            squadPos: "U12 Squad • Right Back",
+            attendance: "100%",
+            attDetail: "16 Present • 0 Late • 0 Absent",
+            sprint: "4.75 s",
+            stamina: "7 Laps",
+            eligibility: "Eligible",
+            coachRemark: "Riyadh demonstrates outstanding consistency and speed on the right flank during pitch drills."
+          },
+          {
+            id: "rayyan_adik",
+            name: "Rizqi Hakimi bin Fikri",
+            squadPos: "U10 Squad • Left Wing",
+            attendance: "88%",
+            attDetail: "14 Present • 2 Late • 0 Absent",
+            sprint: "5.10 s",
+            stamina: "5 Laps",
+            eligibility: "Eligible",
+            coachRemark: "Rizqi shows strong dribbling agility and good teamwork in U10 small-sided games."
+          }
+        ]
       }
     };
 
-    if (childDropdown) {
-      childDropdown.addEventListener("change", function () {
-        const data = childrenProfiles[this.value];
-        if (!data) return;
+    // Fungsi untuk kemas kini semua kad dalam Parent Dashboard mengikut anak yang dipilih
+    function loadChildDashboard(child) {
+      const squadPill = document.getElementById("parentSquadPill");
+      const attStat = document.getElementById("parentAttStat");
+      const attSub = document.getElementById("parentAttSub");
+      const sprintStat = document.getElementById("parentSprintStat");
+      const staminaStat = document.getElementById("parentStaminaStat");
+      const remarkText = document.getElementById("parentCoachRemark");
 
-        const squadPill = document.getElementById("parentSquadPill");
-        const attStat = document.getElementById("parentAttStat");
-        const attSub = document.getElementById("parentAttSub");
-        const sprintStat = document.getElementById("parentSprintStat");
-        const staminaStat = document.getElementById("parentStaminaStat");
-        const remarkText = document.getElementById("parentCoachRemark");
+      if (squadPill) squadPill.textContent = child.squadPos;
+      if (attStat) attStat.textContent = child.attendance;
+      if (attSub) attSub.textContent = child.attDetail;
+      if (sprintStat) sprintStat.textContent = child.sprint;
+      if (staminaStat) staminaStat.textContent = child.stamina;
+      if (remarkText) remarkText.textContent = child.coachRemark;
+    }
 
-        if (squadPill) squadPill.textContent = data.squadPos;
-        if (attStat) attStat.textContent = data.attendance;
-        if (attSub) attSub.textContent = data.attDetail;
-        if (sprintStat) sprintStat.textContent = data.sprint;
-        if (staminaStat) staminaStat.textContent = data.stamina;
-        if (remarkText) remarkText.textContent = data.coachRemark;
-      });
+    // Ambil akaun parent berdasarkan email login (lalai: parent@email.com jika dibuka terus)
+    const savedEmail = sessionStorage.getItem("loggedInParentEmail") || "parent@email.com";
+    const currentParent = parentAccounts[savedEmail] || parentAccounts["parent@email.com"];
+
+    // Paparkan nama ibu/bapa di baris bawah header
+    const parentMetaEl = document.getElementById("parentHeaderMeta");
+    if (parentMetaEl) {
+      parentMetaEl.innerHTML = `Parent: ${currentParent.parentName} &bull; Academic Session ${today.getFullYear()}`;
+    }
+
+    // Semak bilangan anak: 1 anak -> pil biasa | >1 anak -> pil dropdown
+    if (currentParent.children.length === 1) {
+      const onlyChild = currentParent.children[0];
+      if (singleChildPill) {
+        singleChildPill.style.display = "inline-block";
+        singleChildPill.textContent = `Player: ${onlyChild.name}`;
+      }
+      if (multiChildPillWrap) multiChildPillWrap.style.display = "none";
+      loadChildDashboard(onlyChild);
+    } else if (currentParent.children.length > 1) {
+      if (singleChildPill) singleChildPill.style.display = "none";
+      if (multiChildPillWrap) multiChildPillWrap.style.display = "inline-flex";
+
+      if (childDropdown) {
+        childDropdown.innerHTML = "";
+        currentParent.children.forEach(function (child, idx) {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = child.name;
+          childDropdown.appendChild(opt);
+        });
+
+        // Papar data anak pertama secara lalai
+        loadChildDashboard(currentParent.children[0]);
+
+        // Tukar data papan pemuka setiap kali parent pilih anak lain
+        childDropdown.addEventListener("change", function () {
+          const selectedChild = currentParent.children[parseInt(this.value, 10)];
+          if (selectedChild) loadChildDashboard(selectedChild);
+        });
+      }
     }
 
     if (downloadChildPdfBtn) {

@@ -25,16 +25,27 @@
 
     <!-- Pil identiti anak (gantikan tab menu Coach) -->
     <div class="parent-player-pills">
-      <div class="player-info-pill" id="playerNamePill">
+      <!-- 1. Pil biasa (Jika parent ada 1 orang anak sahaja) -->
+      <div class="player-info-pill" id="singleChildPill">
         Player: Alfarizqi Rafif bin Ahmad Refendi
       </div>
-      <div class="player-info-pill" id="playerSquadPill">
+
+     <!-- 2. Pil Dropdown (Jika parent ada lebih daripada 1 orang anak) -->
+      <div class="player-info-pill player-pill-dropdown-wrap" id="multiChildPillWrap" style="display: none;">
+        <label for="parentChildSelect" class="pill-prefix-label">Player:</label>
+        <select id="parentChildSelect" class="player-pill-select">
+          <!-- Pilihan anak akan diisi secara automatik oleh script.js -->
+        </select>
+      </div>
+
+      <!--pil squad dan position-->
+      <div class="player-info-pill" id="parentSquadPill">
         U12 Squad &bull; Defensive Midfielder
       </div>
     </div>
 
     <!-- Tarikh & tahun dikemas kini secara automatik oleh JS -->
-    <p class="session-info" id="parentSessionDate">
+    <p class="session-info" id="parentHeaderMeta">
       Parent: Pn. Siti Sarah &bull; Academic Session 2026
     </p>
   </header>
