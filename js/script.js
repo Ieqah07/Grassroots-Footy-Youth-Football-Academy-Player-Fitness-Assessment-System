@@ -1,0 +1,514 @@
+/* ==========================================================================
+   GRASSROOTS FOOTY - GLOBAL JAVASCRIPT (js/script.js)
+   Fail JS tunggal untuk semua 7 halaman sistem SK Teruntum Football Portal.
+   Setiap bahagian dibungkus dengan semakan elemen supaya tiada error di page lain.
+   ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ========================================================================
+     [GLOBAL] DARK MODE & TARIKH SEMASA HEADER (Semua Halaman Portal)
+     ======================================================================== */
+  const darkModeBtn = document.getElementById("darkModeToggle");
+  const liveSessionDateEl = document.getElementById("liveSessionDate");
+  const today = new Date();
+
+  // 1. Kekalkan pilihan Dark Mode pengguna merentasi semua halaman
+  if (localStorage.getItem("grassrootsTheme") === "dark") {
+    document.body.classList.add("dark-mode");
+    if (darkModeBtn) darkModeBtn.textContent = "Light Mode";
+  }
+
+  if (darkModeBtn) {
+    darkModeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("grassrootsTheme", isDark ? "dark" : "light");
+      darkModeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    });
+  }
+
+  // 2. Paparkan tarikh semasa secara automatik pada header hijau
+  if (liveSessionDateEl) {
+    const formattedDate = today.toLocaleDateString("en-MY", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    // Kekalkan info parent jika ada pada parentdashboard.html
+    if (liveSessionDateEl.dataset.prefix) {
+      liveSessionDateEl.innerHTML = `${liveSessionDateEl.dataset.prefix} &bull; Academic Session ${today.getFullYear()}`;
+    } else {
+      liveSessionDateEl.innerHTML = `Academic Session ${today.getFullYear()} &bull; ${formattedDate}`;
+    }
+  }
+
+
+  /* ========================================================================
+     1. KHAS UNTUK: login.html (Suis Coach / Parent & Validasi Peranan)
+     ======================================================================== */
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    const btnCoach = document.getElementById("btnRoleCoach");
+    const btnParent = document.getElementById("btnRoleParent");
+    const selectedRoleInput = document.getElementById("selectedRole");
+    const formTitle = document.getElementById("loginFormTitle");
+    const emailInput = document.getElementById("loginEmail");
+    const forgotLink = document.getElementById("forgotPassLink");
+
+    if (btnCoach && btnParent) {
+      btnCoach.addEventListener("click", function () {
+        btnCoach.classList.add("active");
+        btnParent.classList.remove("active");
+        selectedRoleInput.value = "coach";
+        if (formTitle) formTitle.textContent = "Coach Portal Login";
+        emailInput.placeholder = "coach.razi@teruntum.edu.my";
+      });
+
+      btnParent.addEventListener("click", function () {
+        btnParent.classList.add("active");
+        btnCoach.classList.remove("active");
+        selectedRoleInput.value = "parent";
+        if (formTitle) formTitle.textContent = "Parent / Guardian Login";
+        emailInput.placeholder = "parent@email.com";
+      });
+    }
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const chosenRole = selectedRoleInput ? selectedRoleInput.value : "coach";
+      const emailValue = emailInput.value.trim().toLowerCase();
+
+      if (chosenRole === "coach") {
+        if (emailValue.includes("parent")) {
+          alert("This email is registered as a Parent account. Please switch to the 'Parent / Guardian' tab.");
+          return;
+        }
+        window.location.href = "dashboard.html";
+      } else {
+        if (emailValue.includes("coach") || emailValue.endsWith("@teruntum.edu.my")) {
+          alert("This email is registered as a Coach account. Please switch to the 'Coach' tab.");
+          return;
+        }
+        window.location.href = "parentdashboard.html";
+      }
+    });
+
+    if (forgotLink) {
+      forgotLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Please contact SK Teruntum Sports Co-curricular Unit Admin to reset your password.");
+      });
+    }
+  }
+
+
+  /* ========================================================================
+     2. KHAS UNTUK: dashboard.html (Sorotan Jadual Rabu / Jumaat Automatik)
+     ======================================================================== */
+  const wedScheduleBox = document.getElementById("wedScheduleBox");
+  const friScheduleBox = document.getElementById("friScheduleBox");
+  if (wedScheduleBox && friScheduleBox) {
+    const dayOfWeek = today.getDay(); // 4 = Khamis, 5 = Jumaat
+    if (dayOfWeek === 4 || dayOfWeek === 5) {
+      wedScheduleBox.classList.remove("active-day");
+      friScheduleBox.classList.add("active-day");
+    } else {
+      friScheduleBox.classList.remove("active-day");
+      wedScheduleBox.classList.add("active-day");
+    }
+  }
+
+
+  /* ========================================================================
+     3. KHAS UNTUK: players.html (Tutup/Buka Borang, Daftar, Cari & Tapis)
+     ======================================================================== */
+  const registerPlayerForm = document.getElementById("registerPlayerForm");
+  if (registerPlayerForm) {
+    const toggleHeader = document.getElementById("toggleRegisterHeader");
+    const toggleArrow = document.getElementById("toggleArrow");
+    const playerTableBody = document.getElementById("playerTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterSquad = document.getElementById("filterSquad");
+    const filterIntake = document.getElementById("filterIntake");
+    const sortBy = document.getElementById("sortBy");
+
+    // Tutup / buka borang Register New Player bila klik tajuk
+    if (toggleHeader) {
+      toggleHeader.addEventListener("click", function () {
+        const isHidden = registerPlayerForm.style.display === "none";
+        registerPlayerForm.style.display = isHidden ? "block" : "none";
+        if (toggleArrow) toggleArrow.innerHTML = isHidden ? "&#9660;" : "&#9654;";
+      });
+    }
+
+    // Data awal pemain (selari dengan mockup Players & Attendance)
+    let playersData = [
+      { name: "Alfarizqi Rafif bin Ahmad Refendi", mykid: "142301-06-0123", squad: "U12", intake: "2026", position: "Defensive Midfielder", phone: "019-8372954 (father)", att: 94, status: "Active" },
+      { name: "Aliyy Aisy Anaqi bin Mohd Azmir", mykid: "151908-06-0495", squad: "U12", intake: "2026", position: "Right Wing", phone: "011-2953492 (father)", att: 91, status: "Active" },
+      { name: "Muhammad Aqil Fayyadh bin Mohd Naseri", mykid: "140808-06-5481", squad: "U12", intake: "2026", position: "Right Wing", phone: "019-3503053 (father)", att: 88, status: "Active" },
+      { name: "Muhammad Aryan Harraz bin Mohd Hafiz", mykid: "142110-06-1423", squad: "U12", intake: "2026", position: "Centre Back", phone: "017-3535294 (mother)", att: 85, status: "Active" },
+      { name: "Muhammad Rayyan Rizqi bin Abdul Rahim", mykid: "140108-06-9011", squad: "U12", intake: "2026", position: "Forwards", phone: "014-3829148 (mother)", att: 72, status: "Injured" },
+      { name: "Riyadh Hafizh bin Fikri", mykid: "142211-06-5739", squad: "U12", intake: "2026", position: "Right Back", phone: "012-3218395 (mother)", att: 100, status: "Active" }
+    ];
+
+    function renderPlayersTable() {
+      if (!playerTableBody) return;
+      const keyword = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      const squadVal = filterSquad ? filterSquad.value : "ALL";
+      const intakeVal = filterIntake ? filterIntake.value : "ALL";
+      const sortVal = sortBy ? sortBy.value : "AZ";
+
+      let filtered = playersData.filter(function (p) {
+        const matchSearch = p.name.toLowerCase().includes(keyword) || p.mykid.includes(keyword);
+        const matchSquad = squadVal === "ALL" || p.squad === squadVal;
+        const matchIntake = intakeVal === "ALL" || p.intake === intakeVal;
+        return matchSearch && matchSquad && matchIntake;
+      });
+
+      if (sortVal === "AZ") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      if (sortVal === "ZA") filtered.sort((a, b) => b.name.localeCompare(a.name));
+      if (sortVal === "ATT") filtered.sort((a, b) => b.att - a.att);
+
+      playerTableBody.innerHTML = "";
+      filtered.forEach(function (p, index) {
+        const attClass = p.att >= 75 ? "att-high" : "att-low";
+        const statusClass = p.status === "Active" ? "status-active" : "status-injured";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td><a href="fitness.html" class="player-link">${p.name}</a></td>
+          <td>${p.mykid}</td>
+          <td>${p.squad}</td>
+          <td>${p.intake}</td>
+          <td>${p.position}</td>
+          <td>${p.phone}</td>
+          <td class="${attClass}">${p.att}%</td>
+          <td class="${statusClass}">${p.status}</td>
+          <td><button type="button" class="action-link">View | Edit</button></td>
+        `;
+        playerTableBody.appendChild(tr);
+      });
+    }
+
+    registerPlayerForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("playerName").value.trim();
+      const mykid = document.getElementById("myKidNo").value.trim();
+      const squad = document.querySelector('input[name="squadCategory"]:checked').value;
+      const intake = document.querySelector('input[name="intakeYear"]:checked').value;
+      const position = document.getElementById("positionSelect").value;
+      const phone = document.getElementById("guardianPhone").value.trim();
+
+      playersData.push({
+        name: name,
+        mykid: mykid,
+        squad: squad,
+        intake: intake,
+        position: position,
+        phone: phone,
+        att: 100,
+        status: "Active"
+      });
+
+      const countEl = document.getElementById("totalPlayersCount");
+      if (countEl) countEl.textContent = parseInt(countEl.textContent || "30", 10) + 1;
+
+      registerPlayerForm.reset();
+      renderPlayersTable();
+      alert(`Player "${name}" has been registered successfully!`);
+    });
+
+    if (searchInput) searchInput.addEventListener("input", renderPlayersTable);
+    if (filterSquad) filterSquad.addEventListener("change", renderPlayersTable);
+    if (filterIntake) filterIntake.addEventListener("change", renderPlayersTable);
+    if (sortBy) sortBy.addEventListener("change", renderPlayersTable);
+
+    renderPlayersTable();
+  }
+
+
+  /* ========================================================================
+     4. KHAS UNTUK: attendance.html (Pil Status, Kiraan Overview & Simpan Sesi)
+     ======================================================================== */
+  const attendanceLogBody = document.getElementById("attendanceLogBody");
+  if (attendanceLogBody) {
+    const trainingDateInput = document.getElementById("sessionDate");
+    const historyBody = document.getElementById("sessionHistoryBody");
+    const searchAttInput = document.getElementById("searchPlayer");
+    const filterAttSquad = document.getElementById("filterSquad");
+    const markAllBtn = document.getElementById("markAllPresentBtn");
+    const saveSessionBtn = document.getElementById("saveSessionBtn");
+
+    if (trainingDateInput && !trainingDateInput.value) {
+      trainingDateInput.value = today.toISOString().split("T")[0];
+    }
+
+    function updateOverviewCounts() {
+      const rows = attendanceLogBody.querySelectorAll("tr");
+      let visibleTotal = 0, present = 0, late = 0, absent = 0;
+
+      rows.forEach(function (row) {
+        if (row.style.display === "none") return;
+        visibleTotal++;
+        if (row.querySelector(".active-present")) present++;
+        else if (row.querySelector(".active-late")) late++;
+        else if (row.querySelector(".active-absent")) absent++;
+      });
+
+      const totalEl = document.getElementById("totalSessionPlayers");
+      const presEl = document.getElementById("presentCount");
+      const lateEl = document.getElementById("lateCount");
+      const absEl = document.getElementById("absentCount");
+
+      if (totalEl) totalEl.textContent = visibleTotal;
+      if (presEl) presEl.textContent = present;
+      if (lateEl) lateEl.textContent = late;
+      if (absEl) absEl.textContent = absent;
+
+      const pPct = visibleTotal ? ((present / visibleTotal) * 100).toFixed(1) : "0.0";
+      const lPct = visibleTotal ? ((late / visibleTotal) * 100).toFixed(1) : "0.0";
+      const aPct = visibleTotal ? ((absent / visibleTotal) * 100).toFixed(1) : "0.0";
+
+      const pNote = document.getElementById("presentPercentNote");
+      const lNote = document.getElementById("latePercentNote");
+      const aNote = document.getElementById("absentPercentNote");
+
+      if (pNote) pNote.textContent = `${pPct}% Checked in on pitch`;
+      if (lNote) lNote.textContent = `${lPct}% Late arrival today`;
+      if (aNote) aNote.textContent = `${aPct}% Excused / MC updated`;
+    }
+
+    attendanceLogBody.addEventListener("click", function (event) {
+      const btn = event.target.closest(".status-pill");
+      if (!btn) return;
+
+      btn.parentElement.querySelectorAll(".status-pill").forEach(function (pill) {
+        pill.classList.remove("active-present", "active-late", "active-absent");
+      });
+
+      const choice = btn.textContent.trim();
+      if (choice === "Present") btn.classList.add("active-present");
+      else if (choice === "Late") btn.classList.add("active-late");
+      else if (choice === "Absent") btn.classList.add("active-absent");
+
+      updateOverviewCounts();
+    });
+
+    if (markAllBtn) {
+      markAllBtn.addEventListener("click", function () {
+        attendanceLogBody.querySelectorAll("tr").forEach(function (row) {
+          if (row.style.display === "none") return;
+          row.querySelectorAll(".status-pill").forEach(function (pill) {
+            pill.classList.remove("active-present", "active-late", "active-absent");
+            if (pill.textContent.trim() === "Present") pill.classList.add("active-present");
+          });
+        });
+        updateOverviewCounts();
+      });
+    }
+
+    function filterAttendanceRows() {
+      const keyword = searchAttInput ? searchAttInput.value.trim().toLowerCase() : "";
+      const squadValue = filterAttSquad ? filterAttSquad.value : "ALL";
+
+      attendanceLogBody.querySelectorAll("tr").forEach(function (row) {
+        const playerText = row.cells[1].textContent.toLowerCase();
+        const rowSquad = row.cells[2].textContent.trim();
+        const matchName = playerText.includes(keyword);
+        const matchSquad = squadValue === "ALL" || rowSquad === squadValue;
+        row.style.display = matchName && matchSquad ? "" : "none";
+      });
+      updateOverviewCounts();
+    }
+
+    if (searchAttInput) searchAttInput.addEventListener("input", filterAttendanceRows);
+    if (filterAttSquad) filterAttSquad.addEventListener("change", filterAttendanceRows);
+
+    if (saveSessionBtn && historyBody) {
+      saveSessionBtn.addEventListener("click", function () {
+        const dateVal = trainingDateInput ? trainingDateInput.value : "";
+        if (!dateVal) {
+          alert("Please select a Training Date before saving.");
+          return;
+        }
+        const squadVal = filterAttSquad && filterAttSquad.value !== "ALL" ? filterAttSquad.value : "U10 & U12";
+        const present = document.getElementById("presentCount").textContent;
+        const late = document.getElementById("lateCount").textContent;
+        const absent = document.getElementById("absentCount").textContent;
+        const total = document.getElementById("totalSessionPlayers").textContent;
+
+        const parsedDate = new Date(dateVal + "T00:00:00");
+        const displayDate = parsedDate.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        const dayShort = parsedDate.toLocaleDateString("en-US", { weekday: "short" });
+
+        const newRow = document.createElement("tr");
+        newRow.innerHTML = `
+          <td>1</td>
+          <td>${displayDate} (${dayShort})</td>
+          <td>${parsedDate.getFullYear()}</td>
+          <td>${squadVal}</td>
+          <td>${present}</td>
+          <td>${late}</td>
+          <td>${absent}</td>
+          <td>${total}</td>
+          <td>
+            <a href="#" class="action-link edit-link">View / Edit</a> |
+            <a href="#" class="action-link delete-link">Delete</a>
+          </td>
+        `;
+        historyBody.insertBefore(newRow, historyBody.firstChild);
+        Array.from(historyBody.rows).forEach((r, idx) => (r.cells[0].textContent = idx + 1));
+        alert(`Attendance session for ${displayDate} (${squadVal}) has been saved!`);
+      });
+    }
+
+    updateOverviewCounts();
+  }
+
+
+  /* ========================================================================
+     5. KHAS UNTUK: fitness.html (Rekod Ujian Kecergasan, Penapis & Export PDF)
+     ======================================================================== */
+  const recordFitnessForm = document.getElementById("recordFitnessForm");
+  if (recordFitnessForm) {
+    const toggleFitnessHeader = document.getElementById("toggleFitnessHeader");
+    const fitnessTableBody = document.getElementById("fitnessTableBody");
+    const exportFitnessPdfBtn = document.getElementById("exportFitnessPdfBtn");
+
+    if (toggleFitnessHeader) {
+      toggleFitnessHeader.addEventListener("click", function () {
+        const isHidden = recordFitnessForm.style.display === "none";
+        recordFitnessForm.style.display = isHidden ? "block" : "none";
+      });
+    }
+
+    recordFitnessForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const playerSelect = document.getElementById("fitnessPlayerSelect");
+      const sprintVal = parseFloat(document.getElementById("sprintInput").value);
+      const staminaVal = parseInt(document.getElementById("staminaInput").value, 10);
+      const agilityVal = parseInt(document.getElementById("agilityInput").value, 10);
+
+      // Penilaian automatik tahap kecergasan
+      let tierText = "Good";
+      if (sprintVal <= 4.95 && staminaVal >= 6 && agilityVal >= 8) {
+        tierText = "High Fitness";
+      }
+
+      if (fitnessTableBody && playerSelect) {
+        const playerName = playerSelect.options[playerSelect.selectedIndex].text;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${fitnessTableBody.rows.length + 1}</td>
+          <td>${playerName}</td>
+          <td>U12</td>
+          <td>2026</td>
+          <td>${sprintVal.toFixed(2)} s</td>
+          <td>${staminaVal} Laps</td>
+          <td>${agilityVal} / 10</td>
+          <td><strong>${tierText}</strong></td>
+          <td><a href="#" class="action-link">Edit | Delete</a></td>
+        `;
+        fitnessTableBody.appendChild(tr);
+      }
+
+      recordFitnessForm.reset();
+      alert("Fitness assessment record saved!");
+    });
+
+    if (exportFitnessPdfBtn) {
+      exportFitnessPdfBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
+
+  /* ========================================================================
+     6. KHAS UNTUK: mssd-export.html (Penapis Tahun/Skuad & Cetak Borang Rasmi)
+     ======================================================================== */
+  const printMssdBtn = document.getElementById("printMssdBtn");
+  if (printMssdBtn) {
+    const mssdYearSelect = document.getElementById("mssdYearSelect");
+    const mssdSquadSelect = document.getElementById("mssdSquadSelect");
+    const mssdCategoryTitle = document.getElementById("mssdCategoryTitle");
+
+    function updateMssdHeader() {
+      if (!mssdCategoryTitle) return;
+      const year = mssdYearSelect ? mssdYearSelect.value : "2026";
+      const squad = mssdSquadSelect ? mssdSquadSelect.value : "U12";
+      const ageLabel = squad === "U10" ? "Bawah 10 Tahun Lelaki" : "Bawah 12 Tahun Lelaki";
+      mssdCategoryTitle.textContent = `BORANG PENDAFTARAN PEMAIN KEJOHANAN BOLA SEPAK MSSD KUANTAN ${year} — Kategori: ${ageLabel}`;
+    }
+
+    if (mssdYearSelect) mssdYearSelect.addEventListener("change", updateMssdHeader);
+    if (mssdSquadSelect) mssdSquadSelect.addEventListener("change", updateMssdHeader);
+
+    printMssdBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+
+  /* ========================================================================
+     7. KHAS UNTUK: parentdashboard.html (Tukar Anak & Muat Turun Laporan PDF)
+     ======================================================================== */
+  const downloadChildPdfBtn = document.getElementById("downloadPdfBtn");
+  const childDropdown = document.getElementById("parentChildSelect");
+
+  if (downloadChildPdfBtn || childDropdown) {
+    // Data simulasi untuk ibu bapa yang mempunyai lebih daripada seorang anak
+    const childrenProfiles = {
+      riyadh: {
+        name: "Riyadh Hafizh bin Fikri",
+        squadPos: "U12 Squad • Right Back",
+        attendance: "100%",
+        attDetail: "16 Present • 0 Late • 0 Absent",
+        sprint: "4.75 s",
+        stamina: "7 Laps",
+        status: "Eligible",
+        coachRemark: "Riyadh demonstrates outstanding consistency and speed on the right flank during pitch drills."
+      },
+      alfarizqi: {
+        name: "Alfarizqi Rafif bin Ahmad Refendi",
+        squadPos: "U12 Squad • Defensive Midfielder",
+        attendance: "94%",
+        attDetail: "15 Present • 1 Late • 0 Absent",
+        sprint: "4.82 s",
+        stamina: "6 Laps",
+        status: "Eligible",
+        coachRemark: "Alfarizqi demonstrates consistent effort and good stamina during pitch drills."
+      }
+    };
+
+    if (childDropdown) {
+      childDropdown.addEventListener("change", function () {
+        const data = childrenProfiles[this.value];
+        if (!data) return;
+
+        const squadPill = document.getElementById("parentSquadPill");
+        const attStat = document.getElementById("parentAttStat");
+        const attSub = document.getElementById("parentAttSub");
+        const sprintStat = document.getElementById("parentSprintStat");
+        const staminaStat = document.getElementById("parentStaminaStat");
+        const remarkText = document.getElementById("parentCoachRemark");
+
+        if (squadPill) squadPill.textContent = data.squadPos;
+        if (attStat) attStat.textContent = data.attendance;
+        if (attSub) attSub.textContent = data.attDetail;
+        if (sprintStat) sprintStat.textContent = data.sprint;
+        if (staminaStat) staminaStat.textContent = data.stamina;
+        if (remarkText) remarkText.textContent = data.coachRemark;
+      });
+    }
+
+    if (downloadChildPdfBtn) {
+      downloadChildPdfBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
+});

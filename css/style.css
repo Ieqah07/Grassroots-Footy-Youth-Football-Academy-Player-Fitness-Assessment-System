@@ -32,23 +32,48 @@ body {
   position: relative;
 }
 
-/* Butang Log Out kat penjuru kanan atas */
-.logout-btn {
+/* Bekas butang Log Out & Dark Mode di penjuru kanan atas */
+.header-top-actions {
   position: absolute;
   top: 16px;
   right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Butang Log Out kat penjuru kanan atas */
+.logout-btn {
   background-color: #dcfce7;
   color: #14532d;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   transition: 0.2s;
 }
 
 .logout-btn:hover {
   background-color: #ffffff;
+}
+
+/* Pil butang Dark Mode gelap di bawah Log Out */
+.dark-mode-btn {
+  background-color: rgba(15, 35, 22, 0.65);
+  color: #dcfce7;
+  border: 1px solid rgba(220, 252, 231, 0.25);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dark-mode-btn:hover {
+  background-color: rgba(15, 35, 22, 0.9);
 }
 
 .main-header h1 {
@@ -403,9 +428,9 @@ body {
   .stats-grid-3, .stats-grid-4, .filter-bar {
     grid-template-columns: 1fr;
   }
-  .logout-btn {
+  .header-top-actions {
     position: static;
-    display: inline-block;
+    align-items: center;
     margin-bottom: 10px;
   }
 }
@@ -577,7 +602,7 @@ body {
 
 /* Bila print PDF, sorokkan butang Log Out & Download */
 @media print {
-  .logout-btn, #downloadPdfBtn {
+  .header-top-actions, .logout-btn, #downloadPdfBtn {
     display: none !important;
   }
 }
@@ -790,7 +815,7 @@ body {
 }
 
 /* =========================================================
-   1. KHAS UNTUK: login.html
+1. KHAS UNTUK: login.html
    ========================================================= */
 
 body.login-body {
@@ -832,7 +857,7 @@ body.login-body {
   background-color: #dcfce7;
   padding: 4px;
   border-radius: 50%;
-  margin-bottom: 0 auto 12px;
+  margin: 0 auto 12px;
   display: block;
 }
 
@@ -1077,4 +1102,239 @@ body.login-body {
     position: static;
     margin-top: 12px;
   }
+}
+
+/* =========================================================
+   GAYA KHAS HALAMAN COACH DASHBOARD (dashboard.html)
+   ========================================================= */
+
+/* Gambar banner Coach (gantikan nama fail jika berbeza dalam folder images/) */
+.coach-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/dashboardcoach.jpeg') center / cover no-repeat;
+}
+
+/* Susunan 4 butang menegak dalam kad Quick Actions */
+.quick-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-action-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.quick-action-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.quick-btn-green {
+  background-color: #16a34a;
+}
+
+.quick-btn-grey {
+  background-color: #6b7280;
+}
+
+/* Susunan 3 baris Squad Readiness Overview */
+.readiness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.readiness-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.3fr;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #f9fafb;
+  font-size: 13px;
+}
+
+.readiness-label,
+.readiness-count,
+.readiness-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Titik bulat berwarna di setiap lajur Squad Readiness */
+.status-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-green { background-color: #16a34a; }
+.dot-yellow { background-color: #facc15; }
+.dot-red { background-color: #991b1b; }
+
+.row-green { color: #15803d; }
+.row-yellow { color: #ca8a04; }
+.row-red { color: #991b1b; }
+
+/* Warna teks status dalam jadual Upcoming Practice Sessions */
+.session-status {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.status-scheduled { color: #eab308; }
+.status-pending { color: #d97706; }
+.status-completed { color: #16a34a; }
+
+.table-action-link {
+  color: #374151;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.table-action-link:hover {
+  color: #15803d;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .readiness-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* =========================================================
+   [DARK MODE] TEMA GELAP UNTUK SEMUA HALAMAN
+   ========================================================= */
+
+body.dark-mode {
+  background-color: #0f1713; /* Latar belakang gelap lembut */
+  color: #e2e8f0;
+}
+
+body.dark-mode .page-title {
+  color: #86efac;
+}
+
+/* Kad putih bertukar menjadi hijau arang gelap */
+body.dark-mode .card {
+  background-color: #16221b;
+  border-color: #263a2e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .card-title {
+  color: #86efac;
+}
+
+body.dark-mode .card-subtitle,
+body.dark-mode .schedule-box p,
+body.dark-mode .remark-box p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .stat-green {
+  background-color: #132a1e;
+  border-color: #1e4631;
+  color: #86efac;
+}
+
+body.dark-mode .stat-blue {
+  background-color: #112433;
+  border-color: #1d3c54;
+  color: #7dd3fc;
+}
+
+body.dark-mode .stat-yellow {
+  background-color: #2b2310;
+  border-color: #4d3e19;
+  color: #fde047;
+}
+
+body.dark-mode .stat-red {
+  background-color: #2d1517;
+  border-color: #522226;
+  color: #fca5a5;
+}
+
+/* Kotak jadual & komen jurulatih */
+body.dark-mode .schedule-box,
+body.dark-mode .remark-box {
+  background-color: #1c2b22;
+  border-color: #2e4537;
+}
+
+body.dark-mode .schedule-box.active-day {
+  background-color: #14532d;
+  border-color: #4ade80;
+}
+
+body.dark-mode .schedule-box h4,
+body.dark-mode .remark-box h4,
+body.dark-mode .form-group label,
+body.dark-mode .player-link {
+  color: #86efac;
+}
+
+/* Input borang & dropdown */
+body.dark-mode .form-control,
+body.dark-mode .remarks-input,
+body.dark-mode .radio-box {
+  background-color: #0f1713;
+  border-color: #2e4537;
+  color: #f1f5f9;
+}
+
+body.dark-mode .radio-box label {
+  color: #e2e8f0;
+}
+
+/* Jadual data & baris Squad Readiness */
+body.dark-mode .data-table td {
+  border-bottom-color: #263a2e;
+  color: #e2e8f0;
+}
+
+body.dark-mode .data-table tbody tr:hover {
+  background-color: #1d2d24;
+}
+
+body.dark-mode .readiness-row {
+  background-color: #1c2b22;
+}
+
+body.dark-mode .info-banner {
+  background-color: #1c2b22;
+  color: #bbf7d0;
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #1c2b22;
+  color: #e2e8f0;
+  border-color: #2e4537;
+}
+
+body.dark-mode .table-action-link {
+  color: #86efac;
+}
+
+/* Graf di Parent Portal */
+body.dark-mode .chart-card {
+  background-color: #1c2b22;
 }
