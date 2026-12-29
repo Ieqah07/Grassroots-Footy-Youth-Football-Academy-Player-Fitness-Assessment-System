@@ -2,7 +2,7 @@
 // Database connection settings
 $host = "localhost";
 $username = "root";
-$password = "";
+$password = "root123";
 $database = "grassroots_footy";
 $port = 3307;
 
