@@ -1,11 +1,29 @@
-/* =========================================================
+/* ==========================================================================
    GRASSROOTS FOOTY - (style.css)
    CSS ni untuk semua page (Dashboard, Players,
    Attendance, Fitness, MSSD Export & Parent Portal) supaya
    tema warna dan bentuk kad kekal sama.
-   ========================================================= */
+   
+   :> :> :>
+   PETA SUSUNAN FAIL (Guna Ctrl+F untuk terus lompat ke bahagian):
+   --------------------------------------------------------------------------
+   [SECTION 0] GLOBAL RESET, BODY & SUSUN ATUR ASAS
+   [SECTION 1] KOMPONEN GLOBAL: HEADER, LENCANA SEKOLAH, NAVIGASI & FOOTER
+   [SECTION 2] KOMPONEN GLOBAL: KAD PUTIH, KOTAK STATISTIK, BORANG & JADUAL
+   [SECTION 3] BANNER SELAMAT DATANG & GAMBAR SETIAP HALAMAN (Dashboard, Players, dll.)
+   [SECTION 4] KHAS UNTUK: login.html
+   [SECTION 5] KHAS UNTUK: dashboard.html (Coach Dashboard)
+   [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
+   [SECTION 7] KHAS UNTUK: parentdashboard.html (Parent Portal)
+   [SECTION 8] TEMA GELAP (DARK MODE) UNTUK SEMUA HALAMAN
+   ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* -------------------------------------------------
+   [SECTION 0] GLOBAL RESET, BODY & SUSUN ATUR ASAS
+   ------------------------------------------------- */
 
 /* Reset asas supaya margin & padding tak lari kat browser berbeza */
 * {
@@ -23,6 +41,40 @@ body {
   min-height: 100vh;
 }
 
+/* Bekas kandungan utama di tengah skrin */
+.container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  flex: 1;
+}
+
+/* Tajuk halaman & pil penerangan (jika digunakan) */
+.page-title {
+  text-align: center;
+  color: #14532d;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* Pil penerangan hijau gelap bawah tajuk */
+.page-banner-pill {
+  background-color: #14532d;
+  color: #ffffff;
+  text-align: center;
+  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+
+/* --------------------------------------------------------------------------
+   [SECTION 1] KOMPONEN GLOBAL: HEADER, LENCANA SEKOLAH, NAVIGASI & FOOTER
+   -------------------------------------------------------------------------- */
+
 /* --- HEADER HIJAU GELAP & NAVIGASI --- */
 .main-header {
   background: linear-gradient(180deg, #14532d 0%, #1b6b3a 100%);
@@ -32,23 +84,61 @@ body {
   position: relative;
 }
 
-/* Butang Log Out kat penjuru kanan atas */
-.logout-btn {
+/* Saiz lencana sekolah dalam header supaya kemas dan tak terlalu besar */
+.school-crest {
+  display: block;             /* Paksa jadi blok sendiri supaya tak teranjak */
+  margin: 0 auto 8px;         /* Auto kiri-kanan supaya 100% tengah */
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  object-position: center;    /* Pastikan isi gambar duduk tepat kat tengah bulatan */
+  background-color: #dcfce7;
+  padding: 5px 4px 5px 6px;   /* Tolak sikit dari kiri (6px) kalau logo asal rapat kiri */
+  border-radius: 50%;         /* Jadikan bulatan putih bersih supaya logo menyerlah atas hijau */
+}
+
+/* Bekas butang Log Out & Dark Mode di penjuru kanan atas */
+.header-top-actions {
   position: absolute;
   top: 16px;
   right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Butang Log Out kat penjuru kanan atas */
+.logout-btn {
   background-color: #dcfce7;
   color: #14532d;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   transition: 0.2s;
 }
 
 .logout-btn:hover {
   background-color: #ffffff;
+}
+
+/* Pil butang Dark Mode gelap di bawah Log Out */
+.dark-mode-btn {
+  background-color: rgba(15, 35, 22, 0.65);
+  color: #dcfce7;
+  border: 1px solid rgba(220, 252, 231, 0.25);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dark-mode-btn:hover {
+  background-color: rgba(15, 35, 22, 0.9);
 }
 
 .main-header h1 {
@@ -93,38 +183,27 @@ body {
   color: #14532d;
 }
 
+/* Baris tarikh & sesi akademik di bawah menu */
 .session-info {
   font-size: 11px;
   color: #bbf7d0;
 }
 
-/* --- KANDUNGAN UTAMA & TAJUK HALAMAN --- */
-.container {
-  max-width: 1120px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 28px 20px 48px;
-  flex: 1;
-}
-
-.page-title {
-  text-align: center;
-  color: #14532d;
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-/* Pil penerangan hijau gelap bawah tajuk */
-.page-banner-pill {
+/* --- FOOTER HIJAU GELAP --- */
+.main-footer {
   background-color: #14532d;
-  color: #ffffff;
+  color: #dcfce7;
   text-align: center;
-  font-size: 13px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  margin-bottom: 24px;
+  font-size: 12px;
+  padding: 18px;
+  margin-top: auto;
 }
+
+
+/* --------------------------------------------------------------------------
+   [SECTION 2] KOMPONEN GLOBAL: KAD PUTIH, KOTAK STATISTIK, BORANG & JADUAL
+   (Dikongsi oleh Players, Attendance, Fitness, MSSD Export & Dashboard)
+   -------------------------------------------------------------------------- */
 
 /* --- KAD PUTIH UTAMA (Guna untuk setiap seksyen) --- */
 .card {
@@ -140,6 +219,22 @@ body {
   color: #14532d;
   font-size: 18px;
   font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.card-subtitle {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Header kad flex (Tajuk di kiri + Butang di kanan) */
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 18px;
 }
 
@@ -294,24 +389,42 @@ body {
   background-color: #f1f5f9;
 }
 
-/* --- BAR PENAPIS (SEARCH & DROPDOWNS) --- */
+/* --- BAR PENAPIS (SEARCH & DROPDOWNS) DALAM KOTAK SENDIRI (FIGMA) --- */
 .filter-bar {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 14px;
   margin-bottom: 18px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.05);
+}
+
+/* Untuk bar penapis yang hanya ada 2 atau 3 ruangan (Attendance History & Fitness) */
+.filter-bar-3 {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+
+.filter-bar-2 {
+  grid-template-columns: 1fr 1fr;
+  max-width: 560px;
 }
 
 /* --- JADUAL DATA (TABLE) --- */
 .table-responsive {
   width: 100%;
   overflow-x: auto; /* Supaya jadual tak melimpah kalau buka kat phone */
+  border: 1.5px solid #86a389; /* Bingkai luar jadual */
+  border-radius: 10px;         /* Bucu bulat pada penjuru jadual */
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
+  background-color: #ffffff;
 }
 
 .data-table thead {
@@ -320,20 +433,31 @@ body {
 }
 
 .data-table th {
-  padding: 11px 10px;
+  padding: 12px 14px;
   text-align: left;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+  border-bottom: 1.5px solid #86a389;
 }
 
 .data-table td {
-  padding: 11px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 11px 14px;
+  border-bottom: 1px solid #a7bca9; /* Garisan melintang antara baris */
+  border-right: 1px solid #a7bca9;  /* Garisan menegak antara lajur */
   vertical-align: middle;
 }
 
+/* Buang garisan kanan pada lajur terakhir & garisan bawah pada baris terakhir supaya tak bertindih dengan bingkai luar */
+.data-table td:last-child {
+  border-right: none;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .data-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: #f4f9f5;
 }
 
 /* Pautan nama pemain yang bergaris bawah untuk ke page Fitness */
@@ -348,12 +472,13 @@ body {
   color: #15803d;
 }
 
-/* Status warna teks */
+/* Status warna teks dalam jadual Players */
 .status-active { color: #16a34a; font-weight: 600; }
 .status-injured { color: #dc2626; font-weight: 600; }
 .att-high { color: #16a34a; font-weight: 700; }
 .att-low { color: #dc2626; font-weight: 700; }
 
+/* Pautan Action (View | Edit / Delete) */
 .action-link {
   background: none;
   border: none;
@@ -361,6 +486,22 @@ body {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+}
+
+.edit-link {
+  color: #15803d;
+}
+
+.edit-link:hover {
+  text-decoration: underline;
+}
+
+.delete-link {
+  color: #dc2626;
+}
+
+.delete-link:hover {
   text-decoration: underline;
 }
 
@@ -388,211 +529,13 @@ body {
   gap: 8px;
 }
 
-/* --- FOOTER HIJAU GELAP --- */
-.main-footer {
-  background-color: #14532d;
-  color: #dcfce7;
-  text-align: center;
-  font-size: 12px;
-  padding: 18px;
-  margin-top: auto;
-}
 
-/* --- RESPONSIVE UNTUK SKRIN TELEFON --- */
-@media (max-width: 768px) {
-  .stats-grid-3, .stats-grid-4, .filter-bar {
-    grid-template-columns: 1fr;
-  }
-  .logout-btn {
-    position: static;
-    display: inline-block;
-    margin-bottom: 10px;
-  }
-}
+/* --------------------------------------------------------------------------
+   [SECTION 3] BANNER SELAMAT DATANG & GAMBAR SETIAP HALAMAN
+   (Digunakan di Dashboard, Players, Attendance, Fitness, MSSD & Parent Portal)
+   -------------------------------------------------------------------------- */
 
-/* =========================================================
-   TAMBAHAN KHAS UNTUK PARENT PORTAL (parentdashboard.html)
-   :)
-   ========================================================= */
-
-/* Pil identiti anak dalam header hijau */
-.parent-player-pills {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 16px 0 12px;
-}
-
-.player-info-pill {
-  background-color: #dcfce7;
-  color: #14532d;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 9px 20px;
-  border-radius: 999px;
-}
-
-/* Grid 4 kotak dengan titik bulat di tengah (gaya Dashboard) */
-.summary-grid-dots {
-  display: grid;
-  grid-template-columns: 1fr 24px 1fr;
-  gap: 16px;
-  align-items: center;
-}
-
-.center-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #14532d;
-  border-radius: 50%;
-  margin: 0 auto;
-}
-
-/* Susunan 2 kad bersebelahan (Schedule & Coach Remarks) */
-.two-col-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.two-col-grid .card {
-  margin-bottom: 0; /* Buang margin bawah sebab grid dah ada gap */
-}
-
-/* Kotak jadual latihan & anak panah */
-.schedule-box {
-  padding: 16px;
-  border-radius: 10px;
-  text-align: center;
-  border: 1px solid #cbd5e1;
-}
-
-.schedule-box.active-day {
-  background-color: #dcfce7;
-  border-color: #14532d;
-}
-
-.schedule-box h4 {
-  color: #14532d;
-  font-size: 14px;
-  margin-bottom: 4px;
-}
-
-.schedule-box p {
-  font-size: 12px;
-  color: #475569;
-}
-
-.schedule-arrow {
-  text-align: center;
-  font-size: 20px;
-  color: #14532d;
-  margin: 8px 0;
-  font-weight: 700;
-}
-
-/* Kotak komen jurulatih */
-.remark-box {
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 16px;
-  text-align: center;
-  margin-bottom: 14px;
-}
-
-.remark-box:last-child {
-  margin-bottom: 0;
-}
-
-.remark-box h4 {
-  color: #14532d;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.remark-box p {
-  font-size: 12.5px;
-  color: #475569;
-  line-height: 1.5;
-}
-
-/* Header kad graf + butang Download PDF */
-.card-header-flex {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.card-subtitle {
-  font-size: 12.5px;
-  color: #64748b;
-  margin-top: 4px;
-}
-
-/* Kotak setiap graf perkembangan */
-.chart-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 680px;
-  margin: 0 auto;
-}
-
-.chart-card {
-  border-radius: 12px;
-  padding: 16px 20px;
-  background-color: #ffffff;
-}
-
-.chart-blue { border: 1.5px solid #93c5fd; }
-.chart-yellow { border: 1.5px solid #fcd34d; }
-.chart-green { border: 1.5px solid #86efac; }
-
-.chart-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.chart-title-blue { color: #0369a1; font-size: 13.5px; font-weight: 700; }
-.chart-title-yellow { color: #b45309; font-size: 13.5px; font-weight: 700; }
-.chart-title-green { color: #14532d; font-size: 13.5px; font-weight: 700; }
-
-.chart-badge {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.chart-svg {
-  width: 100%;
-  height: 95px;
-  display: block;
-}
-
-/* Bila print PDF, sorokkan butang Log Out & Download */
-@media print {
-  .logout-btn, #downloadPdfBtn {
-    display: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .summary-grid-dots, .two-col-grid {
-    grid-template-columns: 1fr;
-  }
-  .center-dot {
-    display: none;
-  }
-}
-
-
-/* Kad Banner Selamat Datang Parent (lebar terkawal, gambar tajam) */
+/* Kad Banner Selamat Datang (lebar terkawal, gambar kiri, teks kanan) */
 .parent-welcome-banner {
   display: grid;
   grid-template-columns: 320px 1fr; /* Kiri gambar 320px, kanan teks */
@@ -604,7 +547,7 @@ body {
   box-shadow: 0 4px 12px rgba(20, 83, 45, 0.1);
 }
 
-/* Kotak gambar sebelah kiri dengan tint hijau lembut */
+/* Gambar lalai banner (Parent Portal - parent.jpeg) */
 .welcome-banner-img {
   width: 100%;
   height: 100%;
@@ -612,9 +555,45 @@ body {
   background: 
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/parent.jpeg') center / cover no-repeat;
-    filter: brightness(1.15);
+  filter: brightness(1.15);
 }
 
+/* Gambar banner Coach Dashboard (dashboard.html) */
+.coach-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/dashboardcoach.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Players (players.html) */
+.players-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/player.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner Attendance (attendance.html) */
+.attendance-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/attendance.jpeg') center / 112% no-repeat #14532d;
+}
+
+/* Gambar banner Fitness (fitness.html) */
+.fitness-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/fitness.jpeg') center / cover no-repeat;
+}
+
+/* Gambar banner MSSD Export (mssd-export.html) */
+.mssd-banner-img {
+  background:
+    linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
+    url('../images/mssd.jpeg') center / cover no-repeat;
+}
+
+/* Teks banner di sebelah kanan */
 .welcome-banner-text {
   padding: 24px 28px;
   display: flex;
@@ -634,164 +613,10 @@ body {
   line-height: 1.5;
 }
 
-@media (max-width: 768px) {
-  .parent-welcome-banner {
-    grid-template-columns: 1fr; /* Kat phone gambar duduk atas, teks kat bawah */
-  }
-}
 
-
-/* Saiz lencana sekolah dalam header supaya kemas dan tak terlalu besar */
-.school-crest {
-  display: block;             /* Paksa jadi blok sendiri supaya tak teranjak */
-  margin: 0 auto 8px;         /* Auto kiri-kanan supaya 100% tengah */
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  object-position: center;    /* Pastikan isi gambar duduk tepat kat tengah bulatan */
-  background-color: #dcfce7;
-  padding: 5px 4px 5px 6px;   /* Tolak sikit dari kiri (6px) kalau logo asal rapat kiri */
-  border-radius: 50%; /* Jadikan bulatan putih bersih supaya logo menyerlah atas hijau */
-}
-
-
-/* =========================================================
-   GAYA KHAS HALAMAN TRAINING ATTENDANCE (attendance.html)
-   ========================================================= */
-
-/* Bar butang Mark All Present & Save Attendance Session di sebelah kanan */
-.att-action-bar {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-/* Susunan teks peratus & bar kemajuan kecil dalam jadual */
-.att-rate-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 85px;
-}
-
-.att-rate-text {
-  font-size: 12px;
-  font-weight: 700;
-  color: #14532d;
-}
-
-.att-rate-text.text-red {
-  color: #b91c1c;
-}
-
-.att-progress-track {
-  width: 100%;
-  height: 6px;
-  background-color: #e5e7eb;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.att-progress-fill {
-  height: 100%;
-  border-radius: 999px;
-}
-
-.fill-green {
-  background-color: #15803d; /* Hijau bagi kadar >= 75% */
-}
-
-.fill-red {
-  background-color: #dc2626; /* Merah bagi kadar < 75% */
-}
-
-/* Kumpulan butang pil status (Present / Late / Absent) */
-.status-pill-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background-color: #f3f4f6;
-  padding: 3px;
-  border-radius: 999px;
-}
-
-.status-pill {
-  border: none;
-  background: transparent;
-  padding: 4px 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #4b5563;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.status-pill:hover {
-  background-color: #e5e7eb;
-}
-
-/* Warna pil aktif mengikut status kehadiran */
-.status-pill.active-present {
-  background-color: #15803d;
-  color: #ffffff;
-}
-
-.status-pill.active-late {
-  background-color: #d97706;
-  color: #ffffff;
-}
-
-.status-pill.active-absent {
-  background-color: #dc2626;
-  color: #ffffff;
-}
-
-/* Kotak input catatan (Remarks) dalam sel jadual */
-.remarks-input {
-  width: 100%;
-  min-width: 180px;
-  padding: 6px 10px;
-  font-size: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #1f2937;
-}
-
-.remarks-input:focus {
-  outline: none;
-  border-color: #15803d;
-}
-
-/* Pautan View / Edit dan Delete pada jadual sejarah sesi */
-.action-link {
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.edit-link {
-  color: #15803d;
-}
-
-.edit-link:hover {
-  text-decoration: underline;
-}
-
-.delete-link {
-  color: #dc2626;
-}
-
-.delete-link:hover {
-  text-decoration: underline;
-}
-
-/* =========================================================
-   1. KHAS UNTUK: login.html
-   ========================================================= */
+/* -----------------------------------
+   [SECTION 4] KHAS UNTUK: login.html
+   ----------------------------------- */
 
 body.login-body {
   min-height: 100vh;
@@ -815,7 +640,7 @@ body.login-body {
   position: relative;
 }
 
-/* --- Bahagian Kiri --- */
+/* --- Bahagian Kiri Login (Tajuk & Gambar Bulat) --- */
 .login-left {
   display: flex;
   flex-direction: column;
@@ -824,7 +649,7 @@ body.login-body {
   gap: 28px;
 }
 
-/* Logo sekolah kecil & kemas di atas tajuk */
+/* Logo sekolah kecil & kemas di atas tajuk (jika digunakan) */
 .login-logo-small {
   width: 48px;
   height: 48px;
@@ -832,7 +657,7 @@ body.login-body {
   background-color: #dcfce7;
   padding: 4px;
   border-radius: 50%;
-  margin-bottom: 0 auto 12px;
+  margin: 0 auto 12px;
   display: block;
 }
 
@@ -866,7 +691,7 @@ body.login-body {
   object-fit: cover;
 }
 
-/* --- Bahagian Kanan (Kad Krim) --- */
+/* --- Bahagian Kanan Login (Kad Krim) --- */
 .login-card {
   background-color: #eceba7;
   border-radius: 100px;
@@ -1053,6 +878,566 @@ body.login-body {
   pointer-events: none;
 }
 
+
+/* ---------------------------------------------------------
+   [SECTION 5] KHAS UNTUK: dashboard.html (Coach Dashboard)
+   --------------------------------------------------------- */
+
+/* Susunan 4 butang menegak dalam kad Quick Actions */
+.quick-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-action-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.quick-action-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.quick-btn-green {
+  background-color: #16a34a;
+}
+
+.quick-btn-grey {
+  background-color: #6b7280;
+}
+
+/* Susunan 3 baris Squad Readiness Overview */
+.readiness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.readiness-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.3fr;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #f9fafb;
+  font-size: 13px;
+}
+
+.readiness-label,
+.readiness-count,
+.readiness-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Titik bulat berwarna di setiap lajur Squad Readiness */
+.status-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-green { background-color: #16a34a; }
+.dot-yellow { background-color: #facc15; }
+.dot-red { background-color: #991b1b; }
+
+.row-green { color: #15803d; }
+.row-yellow { color: #ca8a04; }
+.row-red { color: #991b1b; }
+
+/* Warna teks status dalam jadual Upcoming Practice Sessions */
+.session-status {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.status-scheduled { color: #eab308; }
+.status-pending { color: #d97706; }
+.status-completed { color: #16a34a; }
+
+.table-action-link {
+  color: #374151;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.table-action-link:hover {
+  color: #15803d;
+  text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------
+   [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
+   -------------------------------------------------------------- */
+
+/* Bar butang Mark All Present & Save Attendance Session di sebelah kanan */
+.att-action-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Susunan teks peratus & bar kemajuan kecil dalam jadual */
+.att-rate-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 85px;
+}
+
+.att-rate-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.att-rate-text.text-red {
+  color: #b91c1c;
+}
+
+.att-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.att-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fill-green {
+  background-color: #15803d; /* Hijau bagi kadar >= 75% */
+}
+
+.fill-red {
+  background-color: #dc2626; /* Merah bagi kadar < 75% */
+}
+
+/* Kumpulan butang pil status (Present / Late / Absent) */
+.status-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #f3f4f6;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.status-pill {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5563;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.status-pill:hover {
+  background-color: #e5e7eb;
+}
+
+/* Warna pil aktif mengikut status kehadiran */
+.status-pill.active-present {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.status-pill.active-late {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.status-pill.active-absent {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Kotak input catatan (Remarks) dalam sel jadual */
+.remarks-input {
+  width: 100%;
+  min-width: 180px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+.remarks-input:focus {
+  outline: none;
+  border-color: #15803d;
+}
+
+
+/* -------------------------------------------------------------
+   [SECTION 7] KHAS UNTUK: parentdashboard.html (Parent Portal)
+   :) :) :)
+   ------------------------------------------------------------- */
+
+/* Pil identiti anak dalam header hijau */
+.parent-player-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+.player-info-pill {
+  background-color: #dcfce7;
+  color: #14532d;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 999px;
+}
+
+/* Pil Dropdown apabila ibu bapa mempunyai lebih daripada seorang anak */
+.player-pill-dropdown-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px 6px 20px;
+}
+
+.pill-prefix-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #14532d;
+  margin: 0;
+}
+
+.player-pill-select {
+  background: transparent;
+  border: none;
+  color: #14532d;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  outline: none;
+  padding-right: 4px;
+}
+
+.player-pill-select option {
+  background-color: #ffffff;
+  color: #14532d;
+  font-weight: 600;
+}
+
+/* Grid 4 kotak dengan titik bulat di tengah (gaya Dashboard & Parent Summary) */
+.summary-grid-dots {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.center-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #14532d;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+/* Susunan 2 kad bersebelahan (Schedule & Coach Remarks / Quick Actions) */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.two-col-grid .card {
+  margin-bottom: 0; /* Buang margin bawah sebab grid dah ada gap */
+}
+
+/* Kotak jadual latihan & anak panah */
+.schedule-box {
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+}
+
+.schedule-box.active-day {
+  background-color: #dcfce7;
+  border-color: #14532d;
+}
+
+.schedule-box h4 {
+  color: #14532d;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.schedule-box p {
+  font-size: 12px;
+  color: #475569;
+}
+
+.schedule-arrow {
+  text-align: center;
+  font-size: 20px;
+  color: #14532d;
+  margin: 8px 0;
+  font-weight: 700;
+}
+
+/* Kotak komen jurulatih */
+.remark-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.remark-box:last-child {
+  margin-bottom: 0;
+}
+
+.remark-box h4 {
+  color: #14532d;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.remark-box p {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Kotak setiap graf perkembangan */
+.chart-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.chart-card {
+  border-radius: 12px;
+  padding: 16px 20px;
+  background-color: #ffffff;
+}
+
+.chart-blue { border: 1.5px solid #93c5fd; }
+.chart-yellow { border: 1.5px solid #fcd34d; }
+.chart-green { border: 1.5px solid #86efac; }
+
+.chart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.chart-title-blue { color: #0369a1; font-size: 13.5px; font-weight: 700; }
+.chart-title-yellow { color: #b45309; font-size: 13.5px; font-weight: 700; }
+.chart-title-green { color: #14532d; font-size: 13.5px; font-weight: 700; }
+
+.chart-badge {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 95px;
+  display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   [SECTION 8] TEMA GELAP (DARK MODE) UNTUK SEMUA HALAMAN
+   (Diletakkan di bawah supaya mengatasi warna mod cerah secara menyeluruh)
+   -------------------------------------------------------------------------- */
+
+body.dark-mode {
+  background-color: #0f1713; /* Latar belakang gelap lembut */
+  color: #e2e8f0;
+}
+
+body.dark-mode .page-title {
+  color: #86efac;
+}
+
+/* Kad putih bertukar menjadi hijau arang gelap */
+body.dark-mode .card {
+  background-color: #16221b;
+  border-color: #263a2e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .card-title {
+  color: #86efac;
+}
+
+body.dark-mode .card-subtitle,
+body.dark-mode .schedule-box p,
+body.dark-mode .remark-box p {
+  color: #cbd5e1;
+}
+
+/* Kotak statistik (4 kotak overview) dalam mod gelap */
+body.dark-mode .stat-green {
+  background-color: #132a1e;
+  border-color: #1e4631;
+  color: #86efac;
+}
+
+body.dark-mode .stat-blue {
+  background-color: #112433;
+  border-color: #1d3c54;
+  color: #7dd3fc;
+}
+
+body.dark-mode .stat-yellow {
+  background-color: #2b2310;
+  border-color: #4d3e19;
+  color: #fde047;
+}
+
+body.dark-mode .stat-red {
+  background-color: #2d1517;
+  border-color: #522226;
+  color: #fca5a5;
+}
+
+/* Kotak jadual & komen jurulatih */
+body.dark-mode .schedule-box,
+body.dark-mode .remark-box {
+  background-color: #1c2b22;
+  border-color: #2e4537;
+}
+
+body.dark-mode .schedule-box.active-day {
+  background-color: #14532d;
+  border-color: #4ade80;
+}
+
+body.dark-mode .schedule-box h4,
+body.dark-mode .remark-box h4,
+body.dark-mode .form-group label,
+body.dark-mode .player-link {
+  color: #86efac;
+}
+
+/* Input borang & dropdown */
+body.dark-mode .form-control,
+body.dark-mode .remarks-input,
+body.dark-mode .radio-box {
+  background-color: #0f1713;
+  border-color: #2e4537;
+  color: #f1f5f9;
+}
+
+body.dark-mode .radio-box label {
+  color: #e2e8f0;
+}
+
+/* Jadual data & baris Squad Readiness dalam Mod Gelap */
+body.dark-mode .table-responsive {
+  border-color: #2e4537;
+}
+
+body.dark-mode .data-table {
+  background-color: #16221b;
+}
+
+/* Jadual data & baris Squad Readiness */
+body.dark-mode .data-table td {
+  border-bottom-color: #2e4537;
+  border-right-color: #2e4537;
+  color: #e2e8f0;
+}
+
+body.dark-mode .data-table tbody tr:hover {
+  background-color: #1d2d24;
+}
+
+body.dark-mode .readiness-row {
+  background-color: #1c2b22;
+}
+
+body.dark-mode .info-banner {
+  background-color: #1c2b22;
+  color: #bbf7d0;
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #1c2b22;
+  color: #e2e8f0;
+  border-color: #2e4537;
+}
+
+body.dark-mode .table-action-link {
+  color: #86efac;
+}
+
+/* Pautan View | Edit dalam jadual Players (Mod Gelap) */
+body.dark-mode .action-link {
+  color: #86efac;
+}
+
+body.dark-mode .action-link:hover {
+  color: #bbf7d0;
+  text-decoration: underline;
+}
+
+body.dark-mode .edit-link {
+  color: #86efac;
+}
+
+body.dark-mode .delete-link {
+  color: #fca5a5;
+}
+
+/* Graf di Parent Portal */
+body.dark-mode .chart-card {
+  background-color: #1c2b22;
+}
+
+
+/* ----------------------------------------------------------------
+   [SECTION 9] RESPONSIVE (TELEFON / TABLET) & CETAKAN PDF (PRINT)
+   ---------------------------------------------------------------- */
+
+/* Bila print PDF, sorokkan butang Log Out, Dark Mode & Download */
+@media print {
+  .header-top-actions, .logout-btn, #downloadPdfBtn {
+    display: none !important;
+  }
+}
+
 @media (max-width: 900px) {
   .login-wrapper {
     grid-template-columns: 1fr;
@@ -1076,5 +1461,21 @@ body.login-body {
   .login-footer {
     position: static;
     margin-top: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid-3, .stats-grid-4, .filter-bar,
+  .summary-grid-dots, .two-col-grid,
+  .parent-welcome-banner, .readiness-row {
+    grid-template-columns: 1fr;
+  }
+  .center-dot {
+    display: none;
+  }
+  .header-top-actions {
+    position: static;
+    align-items: center;
+    margin-bottom: 10px;
   }
 }

@@ -7,11 +7,16 @@
     <!--general/main css-->
     <link rel="stylesheet" href="../css/style.css">
     <!--javascript for mssd export page-->
-    <script src="../js/mssd-export.js" defer></script>
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
     <!--website header-->
     <header class="main-header">
+        <div class="header-top-actions">
+            <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+            <button type="button" class="dark-mode-btn" id="darkModeToggle">Dark Mode</button>
+        </div>
+
         <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
         <h1>Grassroots Footy</h1>
         <p class="header-subtitle">SK Teruntum Football Portal &bull; Coach Portal</p>
@@ -30,19 +35,14 @@
 
     <!--main content-->
     <main class="container">
-        <!--mssd hero banner-->
-        <section class="hero-banner">
-            <img src="../images/mssd.jpeg" alt="football animation with green background">
-            <div class="hero-text">
-                <p>SK Teruntum Football Portal</p>
-            </div>
-        </section>
-
-        <!--page heading-->
-        <section class="page-introduction">
-            <h2 class="page-title">MSSD Tournament Team Export</h2>
-            <p>Select registered players and prepare their information for MSSD tournament registration.</p>
-        </section>
+      <!-- BANNER PLAYER REGISTRY (Guna struktur sama seperti Dashboard Banner) -->
+      <section class="parent-welcome-banner">
+        <div class="welcome-banner-img mssd-banner-img"></div>
+        <div class="welcome-banner-text">
+          <h2>MSSD Tournament Squad & Official Export &amp; Squad Roster</h2>
+          <p>Review eligible players, inspect historical MSSD rosters, and print official registration forms.</p>
+        </div>
+      </section>
 
         <!--U12 tournament category-->
         <section class="card mssd-category">

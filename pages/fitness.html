@@ -7,12 +7,17 @@
     <!--general/main css for all pages-->
     <link rel="stylesheet" href="../css/style.css">
     <!--javascript for fitness page-->
-    <script src="../js/fitness.js" defer></script>
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
     <!--website header-->
     <header class="main-header">
-        <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+        <div class="header-top-actions">
+            <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+            <button type="button" class="dark-mode-btn" id="darkModeToggle">Dark Mode</button>
+        </div>
+    
+
         <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
         <h1>Grassroots Footy</h1>
         <p class="header-subtitle">SK Teruntum Football Portal &bull; Coach Portal</p>
@@ -31,81 +36,108 @@
 
     <!--main content-->
     <main class="container">
-        <!--fitness hero banner-->
-        <section class="hero-banner">
-            <img src="../images/fitness.jpeg" alt="Football training field with cones">
-            <div class="hero-text">
-                <span class="word-break">Break</span>
-                <span class="word-the">The</span>
-                <span class="word-press">Press</span>
-                <p>SK Teruntum Football Portal</p>
-            </div>
-        </section>
-        <!--page heading-->
-        <section class="page-introduction">
-            <h2 class="page-title">Player Fitness Benchmarks</h2>
-            <p class="page-banner-pill">Record student sprint times, stamina running laps and motor agility scores.</p>
-        </section>
+      <!-- BANNER PLAYER REGISTRY (Guna struktur sama seperti Dashboard Banner) -->
+      <section class="parent-welcome-banner">
+        <div class="welcome-banner-img fitness-banner-img"></div>
+        <div class="welcome-banner-text">
+          <h2>Player Fitness Benchmarks &amp; Squad Roster</h2>
+          <p>Record student 30m sprint times, stamina running laps, and motor agility scores.</p>
+        </div>
+      </section>
 
-        <!--fitness summary-->
-        <section class="card">
-            <h2 class="card-title">Fitness Summary</h2>
-            <div class="stats-grid-4">
-                <article class="stat-box stat-green">
-                    <h4>Recorded Entries</h4>
-                    <p class="stat-number" id="recordedEntries">0</p>
-                    <small>Recorded fitness assessments</small>
-                </article>
-                <article class="stat-box stat-blue">
-                    <h4>Average 30m Sprint</h4>
-                    <p class="stat-number" id="averageSprint">0.00s</p>
-                    <p>Average sprint time</p>
-                </article>
-                <article class="stat-box stat-yellow">
-                    <h4>Average Stamina Laps</h4>
-                    <p class="stat-number" id="averageStamina">0.0</p>
-                    <small>Average number of laps</small>
-                </article>
-                <article class="stat-box stat-red">
-                    <h4>Target MVPA Met</h4>
-                    <p class="stat-number" id="targetMVPA">0%</p>
-                    <small>Fitness target progress</small>
-                </article>
-            </div>
-        </section>
+    <!--fitness summary-->
+    <!-- KAD 1: FITNESS OVERVIEW (4 KOTAK STATISTIK + TITIK TENGAH)-->
+    <section class="card">
+      <h3 class="card-title">Fitness Overview</h3>
+
+      <div class="summary-grid-dots">
+        <!-- Kotak 1: Jumlah Rekod Ujian -->
+        <div class="stat-box stat-green">
+          <h4>Recorded Entries</h4>
+          <div class="stat-number" id="fitnessRecordedCount">30 / 30</div>
+          <small id="fitnessRecordedNote">100% Squad Assessed</small>
+        </div>
+
+        <div class="center-dot"></div>
+
+        <!-- Kotak 2: Purata Larian 30m -->
+        <div class="stat-box stat-blue">
+          <h4>Average 30m Sprint</h4>
+          <div class="stat-number" id="fitnessAvgSprint">5.02 s</div>
+          <small>0.14s faster vs last month</small>
+        </div>
+
+        <!-- Kotak 3: Purata Pusingan Stamina -->
+        <div class="stat-box stat-yellow">
+          <h4>Avg Stamina Laps</h4>
+          <div class="stat-number" id="fitnessAvgStamina">5.4 Laps</div>
+          <small>400m Grass Circuit</small>
+        </div>
+
+        <div class="center-dot"></div>
+
+        <!-- Kotak 4: Sasaran MVPA Dicapai -->
+        <div class="stat-box stat-green">
+          <h4>Target MVPA Met</h4>
+          <div class="stat-number" id="fitnessTargetMet">85%</div>
+          <small>Health Norm Tier 1</small>
+        </div>
+      </div>
+    </section>
 
         <!--fitness assessment entry-->
-        <section class="card">
-                <h2 class="card-title">Record Fitness Assessment</h2>
-                <form id="fitnessForm">
-                    <div class="form-group">
-                        <label for="fitnessPlayer">Select Player</label>
-                        <select id="fitnessPlayer" name="fitnessPlayer" class="form-control" required>
-                            <option value="">Select a player</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="assessmentDate">Assessment Date</label>
-                        <input type="date" id="assessmentDate" name="assessmentDate" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="sprintTime">30m Sprint Time (seconds)</label>
-                        <input type="number" id="sprintTime" name="sprintTime" class="form-control" min="0.01" step="0.01" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="staminaLaps">Stamina Laps</label>
-                        <input type="number" id="staminaLaps" name="staminaLaps" class="form-control" min="0" step="1" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="agilityRating">Agility Rating (1-10)</label>
-                        <input type="number" id="agilityRating" name="agilityRating" class="form-control" min="1" max="10" step="1" required>
-                    </div>
-                    <div class="btn-group">
-                        <button type="submit" class="btn btn-primary">Submit Fitness Assessment</button>
-                        <button type="reset" class="btn btn-secondary">Reset</button>
-                    </div>
-                </form>
-        </section>
+        <!-- KAD 2: RECORD FITNESS ASSESSMENT (BOLEH TUTUP / BUKA) -->
+    <section class="card">
+        <h3 class="card-title collapsible-header" id="toggleFitnessHeader">
+            <span id="toggleFitnessArrow">&#9660;</span> Record Fitness Assessment
+        </h3>
+
+        <form id="recordFitnessForm">
+            <!-- Dropdown Pilih Pemain -->
+            <div class="form-group">
+                <label for="fitnessPlayerSelect">Select Player*</label>
+                <select id="fitnessPlayerSelect" class="form-control" required>
+                    <option value="">-Select a player-</option>
+                    <option value="Alfarizqi Rafif bin Ahmad Refendi">Alfarizqi Rafif bin Ahmad Refendi</option>
+                    <option value="Aliyy Aisy Anaqi bin Mohd Azmir">Aliyy Aisy Anaqi bin Mohd Azmir</option>
+                    <option value="Muhammad Aqil Fayyadh bin Mohd Naseri">Muhammad Aqil Fayyadh bin Mohd Naseri</option>
+                    <option value="Muhammad Aryan Harraz bin Mohd Hafiz">Muhammad Aryan Harraz bin Mohd Hafiz</option>
+                    <option value="Muhammad Rayyan Rizqi bin Abdul Rahim">Muhammad Rayyan Rizqi bin Abdul Rahim</option>
+                    <option value="Riyadh Hafizh bin Fikri">Riyadh Hafizh bin Fikri</option>
+                </select>
+            </div>
+
+            <!-- Tarikh Ujian -->
+            <div class="form-group">
+                <label for="assessmentDate">Assessment Date*</label>
+                <input type="date" id="assessmentDate" class="form-control" required>
+            </div>
+
+            <!-- Masa Larian 30m -->
+            <div class="form-group">
+                <label for="sprintInput">30m Sprint (sec)*</label>
+                <input type="number" step="0.01" min="3.00" max="15.00" id="sprintInput" class="form-control" placeholder="4.82" required>
+            </div>
+
+            <!-- Pusingan Stamina 400m -->
+            <div class="form-group">
+                <label for="staminaInput">Stamina (400m Laps)*</label>
+                <input type="number" step="1" min="1" max="20" id="staminaInput" class="form-control" placeholder="6" required>
+            </div>
+
+            <!-- Skor Ketangkasan (1-10) -->
+            <div class="form-group">
+                <label for="agilityInput">Agility Rating (1–10)*</label>
+                <input type="number" step="1" min="1" max="10" id="agilityInput" class="form-control" placeholder="8" required>
+            </div>
+
+            <!-- Butang Simpan & Kosongkan -->
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Save Record</button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+        </form>
+    </section>
 
         <!--fitness report-->
         <section class="card">

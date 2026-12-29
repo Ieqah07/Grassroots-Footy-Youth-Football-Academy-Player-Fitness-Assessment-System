@@ -13,7 +13,11 @@
   <!-- ================= HEADER & MENU UTAMA ================= -->
   <header class="main-header">
     <!-- Butang log keluar di penjuru kanan atas -->
-    <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+    <div class="header-top-actions">
+      <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+      <button type="button" class="dark-mode-btn" id="darkModeToggle">Dark Mode</button>
+    </div>
+    
     
     <!-- Lencana sekolah SK Teruntum di tengah atas tajuk -->
     <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
@@ -37,11 +41,14 @@
 
   <!-- ================= KANDUNGAN UTAMA ================= -->
   <main class="container">
-    <!-- Tajuk besar halaman dan pil penerangan hijau gelap -->
-    <h2 class="page-title">Training Attendance Management</h2>
-    <div class="page-banner-pill">
-      Record daily squad attendance, monitor session remarks, and track MSSD qualification rates.
-    </div>
+    <!-- BANNER PLAYER REGISTRY (Guna struktur sama seperti Dashboard Banner) -->
+    <section class="parent-welcome-banner">
+      <div class="welcome-banner-img attendance-banner-img"></div>
+      <div class="welcome-banner-text">
+        <h2>Training Attendance Management &amp; Squad Roster</h2>
+        <p>Record daily squad attendance, monitor session remarks, and track MSSD qualification rates.</p>
+      </div>
+    </section>
 
     <!-- =========================================================
          KAD 1: ATTENDANCE OVERVIEW (4 KOTAK STAT DENGAN TITIK TENGAH)
@@ -439,6 +446,6 @@
   </footer>
 
   <!-- Panggil fail JavaScript khas untuk halaman Attendance -->
-  <script src="../js/attendance.js"></script>
+  <script src="../js/script.js"></script>
 </body>
 </html>

@@ -10,7 +10,11 @@
   
   <!--HEADER & MAIN MENU-->
   <header class="main-header">
-    <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+    <div class="header-top-actions">
+      <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+      <button type="button" class="dark-mode-btn" id="darkModeToggle">Dark Mode</button>
+    </div>
+
     <!-- Lencana sekolah kat tengah atas tajuk -->
     <img src="../images/sk-teruntum-crest.png" alt="SK Teruntum Crest" class="school-crest">
     
@@ -28,12 +32,17 @@
 
     <p class="session-info" id="liveSessionDate">Loading date...</p>
   </header>
-  <!-- ================= KANDUNGAN UTAMA ================= -->
+
+  <!-- ================= KANDUNGAN UTAMA :) KAT SINI LETAK GAMBARRRR ================= -->
   <main class="container">
-    <h2 class="page-title">Player Registry &amp; Squad Roster</h2>
-    <div class="page-banner-pill">
-      Manage student athlete profiles, intake cohorts, and MSSD eligibility status.
-    </div>
+<!-- BANNER PLAYER REGISTRY (Guna struktur sama seperti Dashboard Banner) -->
+    <section class="parent-welcome-banner">
+      <div class="welcome-banner-img players-banner-img"></div>
+      <div class="welcome-banner-text">
+        <h2>Player Registry &amp; Squad Roster</h2>
+        <p>Manage student athlete profiles, intake cohorts, and MSSD eligibility status.</p>
+      </div>
+    </section>
 
     <!-- KAD 1: SQUAD OVERVIEW -->
     <section class="card">
@@ -208,6 +217,6 @@
   </footer>
 
   <!-- Panggil fail JavaScript asing -->
-  <script src="../js/players.js"></script>
+  <script src="../js/script.js"></script>
 </body>
 </html>
