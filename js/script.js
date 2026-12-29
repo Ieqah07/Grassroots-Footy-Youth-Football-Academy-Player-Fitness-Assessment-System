@@ -50,63 +50,68 @@ document.addEventListener("DOMContentLoaded", function () {
      1. KHAS UNTUK: login.html (Suis Coach / Parent & Validasi Peranan)
      ------------------------------------------------------------------------ */
   const loginForm = document.getElementById("loginForm");
-  if (loginForm) {
-    const btnCoach = document.getElementById("btnRoleCoach");
-    const btnParent = document.getElementById("btnRoleParent");
-    const selectedRoleInput = document.getElementById("selectedRole");
-    const formTitle = document.getElementById("loginFormTitle");
-    const emailInput = document.getElementById("loginEmail");
-    const forgotLink = document.getElementById("forgotPassLink");
+  const btnCoach = document.getElementById("btnRoleCoach");
+  const btnParent = document.getElementById("btnRoleParent");
+  const selectedRoleInput = document.getElementById("selectedRole");
+  const formTitle = document.getElementById("loginFormTitle");
+  const emailInput = document.getElementById("loginEmail");
+  const forgotLink = document.getElementById("forgotPassLink");
 
-    if (btnCoach && btnParent) {
-      btnCoach.addEventListener("click", function () {
-        btnCoach.classList.add("active");
+  // Tukar pilihan kepada Coach
+  if (btnCoach && selectedRoleInput && emailInput) {
+    btnCoach.addEventListener("click", function () {
+      btnCoach.classList.add("active");
+
+      if (btnParent) {
         btnParent.classList.remove("active");
-        selectedRoleInput.value = "coach";
-        if (formTitle) formTitle.textContent = "Coach Portal Login";
-        emailInput.placeholder = "coach.razi@teruntum.edu.my";
-      });
-
-      btnParent.addEventListener("click", function () {
-        btnParent.classList.add("active");
-        btnCoach.classList.remove("active");
-        selectedRoleInput.value = "parent";
-        if (formTitle) formTitle.textContent = "Parent / Guardian Login";
-        emailInput.placeholder = "parent@email.com";
-      });
-    }
-
-    loginForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const chosenRole = selectedRoleInput ? selectedRoleInput.value : "coach";
-      const emailValue = emailInput.value.trim().toLowerCase();
-
-      if (chosenRole === "coach") {
-        if (emailValue.includes("parent")) {
-          alert("This email is registered as a Parent account. Please switch to the 'Parent / Guardian' tab.");
-          return;
-        }
-        window.location.href = "dashboard.html";
-      } else {
-        if (emailValue.includes("coach") || emailValue.endsWith("@teruntum.edu.my")) {
-          alert("This email is registered as a Coach account. Please switch to the 'Coach' tab.");
-          return;
-        }
-        sessionStorage.setItem("loggedInParentEmail", emailValue);
-        window.location.href = "parentdashboard.html";
-
-        window.location.href = "parentdashboard.html";
       }
-    });
 
-    if (forgotLink) {
-      forgotLink.addEventListener("click", function (event) {
-        event.preventDefault();
-        alert("Please contact SK Teruntum Sports Co-curricular Unit Admin to reset your password.");
-      });
-    }
+      selectedRoleInput.value = "COACH";
+
+      if (formTitle) {
+        formTitle.textContent = "Coach Portal Login";
+      }
+
+      emailInput.placeholder = "coach.razi@teruntum.edu.my";
+    });
   }
 
+  // Tukar pilihan kepada Parent / Guardian
+  if (btnParent && selectedRoleInput && emailInput) {
+    btnParent.addEventListener("click", function () {
+      btnParent.classList.add("active");
+
+      if (btnCoach) {
+        btnCoach.classList.remove("active");
+      }
+
+      selectedRoleInput.value = "PARENT";
+
+      if (formTitle) {
+        formTitle.textContent = "Parent / Guardian Login";
+      }
+
+      emailInput.placeholder = "parent@email.com";
+    });
+  }
+
+  // Makluman Forgot Password
+  if (forgotLink) {
+    forgotLink.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      alert(
+        "Please contact SK Teruntum Sports Co-curricular Unit Admin to reset your password."
+      );
+    });
+  }
+
+  // Papar mesej jika login gagal
+  const loginParams = new URLSearchParams(window.location.search);
+
+  if (loginParams.get("error") === "1") {
+    alert("Invalid email, password or account role. Please try again.");
+  }
 
   /* ------------------------------------------------------------------------
      2. KHAS UNTUK: dashboard.html (Sorotan Jadual Rabu / Jumaat Automatik)
