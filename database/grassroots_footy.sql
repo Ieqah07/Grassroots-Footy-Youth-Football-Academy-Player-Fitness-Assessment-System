@@ -1,5 +1,5 @@
 -- ========================================
--- GRASSROOTSFOOTY DATABASE
+-- GRASSROOTS FOOTY DATABASE
 -- Database Creation Script
 -- ========================================
 
