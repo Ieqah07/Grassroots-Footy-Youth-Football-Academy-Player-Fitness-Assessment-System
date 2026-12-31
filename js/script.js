@@ -377,61 +377,132 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  /* ------------------------------------------------------------------------
-     5. KHAS UNTUK: fitness.html (Rekod Ujian Kecergasan, Penapis & Export PDF)
-     ------------------------------------------------------------------------ */
-  const recordFitnessForm = document.getElementById("recordFitnessForm");
-  if (recordFitnessForm) {
-    const toggleFitnessHeader = document.getElementById("toggleFitnessHeader");
-    const fitnessTableBody = document.getElementById("fitnessTableBody");
-    const exportFitnessPdfBtn = document.getElementById("exportFitnessPdfBtn");
+  /* -----------------------------------------------------------------------
+     5. KHAS UNTUK: fitness.html (SIMPAN REKOD, PENAPIS & SEJARAH INDIVIDU)
+     ----------------------------------------------------------------------- */
+  const fitnessForm = document.getElementById("recordFitnessForm");
+  const fitnessRecordsBody = document.getElementById("fitnessRecords");
+  const toggleFitnessHeader = document.getElementById("toggleFitnessHeader");
+  const toggleFitnessArrow = document.getElementById("toggleFitnessArrow");
 
-    if (toggleFitnessHeader) {
-      toggleFitnessHeader.addEventListener("click", function () {
-        const isHidden = recordFitnessForm.style.display === "none";
-        recordFitnessForm.style.display = isHidden ? "block" : "none";
-      });
-    }
+  if (toggleFitnessHeader && fitnessForm) {
+    toggleFitnessHeader.addEventListener("click", function () {
+      const isHidden = fitnessForm.style.display === "none";
+      fitnessForm.style.display = isHidden ? "block" : "none";
+      if (toggleFitnessArrow) toggleFitnessArrow.innerHTML = isHidden ? "&#9660;" : "&#9654;";
+    });
+  }
 
-    recordFitnessForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const playerSelect = document.getElementById("fitnessPlayerSelect");
-      const sprintVal = parseFloat(document.getElementById("sprintInput").value);
-      const staminaVal = parseInt(document.getElementById("staminaInput").value, 10);
-      const agilityVal = parseInt(document.getElementById("agilityInput").value, 10);
+  if (fitnessForm && fitnessRecordsBody) {
+    fitnessForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const player = document.getElementById("fitnessPlayerSelect").value;
+      const sprint = parseFloat(document.getElementById("sprintInput").value);
+      const stamina = parseInt(document.getElementById("staminaInput").value, 10);
+      const agility = parseInt(document.getElementById("agilityInput").value, 10);
 
-      // Penilaian automatik tahap kecergasan
-      let tierText = "Good";
-      if (sprintVal <= 4.95 && staminaVal >= 6 && agilityVal >= 8) {
-        tierText = "High Fitness";
-      }
+      const isHigh = sprint <= 5.0 && stamina >= 6 && agility >= 8;
+      const statusLabel = isHigh ? "High Fitness" : "Good";
+      const badgeClass = isHigh ? "badge-high" : "badge-good";
+      const nextNo = fitnessRecordsBody.rows.length + 1;
 
-      if (fitnessTableBody && playerSelect) {
-        const playerName = playerSelect.options[playerSelect.selectedIndex].text;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${fitnessTableBody.rows.length + 1}</td>
-          <td>${playerName}</td>
-          <td>U12</td>
-          <td>2026</td>
-          <td>${sprintVal.toFixed(2)} s</td>
-          <td>${staminaVal} Laps</td>
-          <td>${agilityVal} / 10</td>
-          <td><strong>${tierText}</strong></td>
-          <td><a href="#" class="action-link">Edit | Delete</a></td>
-        `;
-        fitnessTableBody.appendChild(tr);
-      }
-
-      recordFitnessForm.reset();
-      alert("Fitness assessment record saved!");
+      const row = document.createElement("tr");
+      row.setAttribute("data-intake", "2026");
+      row.setAttribute("data-squad", "U12");
+      row.setAttribute("data-status", statusLabel);
+      row.innerHTML = `
+        <td>${nextNo}</td>
+        <td>${player}</td>
+        <td>U12</td>
+        <td>2026</td>
+        <td>${sprint.toFixed(2)} s</td>
+        <td>${stamina} Laps</td>
+        <td>${agility} / 10</td>
+        <td><span class="badge-pill ${badgeClass}">${statusLabel}</span></td>
+        <td><button type="button" class="action-link edit-link">Edit</button> | <button type="button" class="action-link delete-link">Delete</button></td>
+      `;
+      fitnessRecordsBody.appendChild(row);
+      fitnessForm.reset();
     });
 
-    if (exportFitnessPdfBtn) {
-      exportFitnessPdfBtn.addEventListener("click", function () {
-        window.print();
+    // Penapis langsung (Search, Intake, Squad, Status)
+    const searchFit = document.getElementById("searchFitnessPlayer");
+    const intakeFit = document.getElementById("fitnessIntakeFilter");
+    const squadFit = document.getElementById("fitnessSquadFilter");
+    const statusFit = document.getElementById("fitnessStatusFilter");
+
+    function filterFitnessTable() {
+      const q = (searchFit ? searchFit.value : "").toLowerCase();
+      const intakeVal = intakeFit ? intakeFit.value : "all";
+      const squadVal = squadFit ? squadFit.value : "all";
+      const statusVal = statusFit ? statusFit.value : "all";
+
+      Array.from(fitnessRecordsBody.rows).forEach(function (tr) {
+        const text = tr.cells[1].textContent.toLowerCase();
+        const matchName = text.includes(q);
+        const matchIntake = intakeVal === "all" || tr.dataset.intake === intakeVal;
+        const matchSquad = squadVal === "all" || tr.dataset.squad === squadVal;
+        const matchStatus = statusVal === "all" || tr.dataset.status === statusVal;
+        tr.style.display = (matchName && matchIntake && matchSquad && matchStatus) ? "" : "none";
       });
     }
+
+    [searchFit, intakeFit, squadFit, statusFit].forEach(function (el) {
+      if (el) el.addEventListener("input", filterFitnessTable);
+      if (el) el.addEventListener("change", filterFitnessTable);
+    });
+
+    // Butang Delete dalam jadual Fitness
+    fitnessRecordsBody.addEventListener("click", function (e) {
+      if (e.target.classList.contains("delete-link")) {
+        const row = e.target.closest("tr");
+        if (row && confirm("Remove this fitness record?")) row.remove();
+      }
+    });
+  }
+
+  // Tukar sejarah individu bila dropdown Selected Player berubah
+  const historySelect = document.getElementById("historyPlayerSelect");
+  const historyBody = document.getElementById("individualHistoryBody");
+  const trendBadge = document.getElementById("playerTrendBadge");
+
+  if (historySelect && historyBody) {
+    const historyData = {
+      alfarizqi: {
+        trend: "&#128200; Overall Trend: Improving (-0.08s faster)",
+        rows: [
+          ["1", "29 Oct 2026", "4.82 s", "6 Laps", "8 / 10", "High Fitness", "badge-high", "Personal best sprint time"],
+          ["2", "10 Sep 2026", "4.90 s", "6 Laps", "8 / 10", "High Fitness", "badge-high", "Consistent agility cone drill"],
+          ["3", "02 Aug 2026", "5.10 s", "5 Laps", "7 / 10", "Good", "badge-good", "Baseline fitness assessment"]
+        ]
+      },
+      aliyy: {
+        trend: "&#128200; Overall Trend: Steady (+1 stamina lap)",
+        rows: [
+          ["1", "29 Oct 2026", "4.95 s", "6 Laps", "8 / 10", "High Fitness", "badge-high", "Strong endurance finish"],
+          ["2", "10 Sep 2026", "5.02 s", "5 Laps", "8 / 10", "Good", "badge-good", "Good wing sprint recovery"]
+        ]
+      },
+      riyadh: {
+        trend: "&#128200; Overall Trend: Top Squad Benchmark",
+        rows: [
+          ["1", "29 Oct 2026", "4.75 s", "7 Laps", "9 / 10", "High Fitness", "badge-high", "Fastest 30m sprint in U12"],
+          ["2", "10 Sep 2026", "4.80 s", "7 Laps", "9 / 10", "High Fitness", "badge-high", "Excellent stamina & agility"]
+        ]
+      }
+    };
+
+    historySelect.addEventListener("change", function () {
+      const selected = historyData[this.value];
+      if (!selected) return;
+      if (trendBadge) trendBadge.innerHTML = selected.trend;
+      historyBody.innerHTML = selected.rows.map(function (r) {
+        return `<tr>
+          <td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>
+          <td><span class="badge-pill ${r[6]}">${r[5]}</span></td><td>${r[7]}</td>
+        </tr>`;
+      }).join("");
+    });
   }
 
 

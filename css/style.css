@@ -980,6 +980,80 @@ body.login-body {
   text-decoration: underline;
 }
 
+/* --- TOOLBAR & PIL STATUS KHAS HALAMAN FITNESS --- */
+.fitness-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fitness-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.green-count-pill {
+  background-color: #22c55e;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.compact-select {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-high {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.badge-good {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-injured {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.history-player-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.trend-pill {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 
 /* --------------------------------------------------------------
    [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
