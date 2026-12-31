@@ -35,201 +35,244 @@
 
     <!--main content-->
     <main class="container">
-      <!-- BANNER PLAYER REGISTRY (Guna struktur sama seperti Dashboard Banner) -->
-      <section class="parent-welcome-banner">
-        <div class="welcome-banner-img mssd-banner-img"></div>
-        <div class="welcome-banner-text">
-          <h2>MSSD Tournament Squad & Official Export &amp; Squad Roster</h2>
-          <p>Review eligible players, inspect historical MSSD rosters, and print official registration forms.</p>
-        </div>
-      </section>
+        <!-- Banner MSSD Export -->
+        <section class="parent-welcome-banner">
+            <div class="welcome-banner-img mssd-banner-img"></div>
+            <div class="welcome-banner-text">
+                <h2>MSSD Tournament Squad &amp; Official Export</h2>
+                <p>Review eligible players, inspect historical MSSD rosters, and print official registration forms.</p>
+            </div>
+        </section>
 
-        <!--U12 tournament category-->
-        <section class="card mssd-category">
-            <h2 class="card-title">Under 12 (U12)</h2>
-            <p>U12 tournament registration team.</p>
-            
+        <!--selection criteria and archive controls-->
+        <section class="card">
+            <h3 class="card-title">Selection Criteria &amp; Archive Controls</h3>
 
-            <!--U12 selection and export-->
-            <section class="team-selection">
-                <p class="selection-progress">
-                    <strong>
-                        <span id="u12SelectedCount">0</span> /
-                        <span id="u12TotalCount">0</span>
-                    </strong>
-                    Players selected
-                    <span class="category-label">U12</span>
-                </p>
-                <div class="btn-group">
-                    <button type="button" id="exportU12" class="btn btn-primary">Download Official MSSD PDF</button>
+            <div class="mssd-criteria-box">
+                <div class="mssd-criteria-inputs">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="mssdYearSelect">Tournament Year:</label>
+                        <select id="mssdYearSelect" class="form-control">
+                            <option value="2026">2026 (Current)</option>
+                            <option value="2025">2025 (Archived)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="mssdSquadSelect">Squad Category:</label>
+                        <select id="mssdSquadSelect" class="form-control">
+                            <option value="U12">U12</option>
+                            <option value="U10">U10</option>
+                        </select>
+                    </div>
                 </div>
-            </section>
 
-            <!--U12 registration document preview-->
-            <article class="registration-preview" id="u12RegistrationDocument">
-                <header class="registration-header">
-                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="registration-crest">
-                    <p>KEMENTERIAN PENDIDIKAN MALAYSIA</p>
-                    <p>JABATAN PENDIDIKAN NEGERI PAHANG</p>
-                    <p>PEJABAT PENDIDIKAN DAERAH KUANTAN</p>
+                <div class="mssd-eligibility-pill">
+                    &#9432; Eligibility Criteria: Active players with &ge; 75% attendance only
+                </div>
+            </div>
+        </section>
+
+        <!--official registration document preview-->
+        <section class="card">
+            <h3 class="card-title">Official MSSD Registration Form Preview</h3>
+
+            <!-- Bar Kuota & Butang Cetak PDF -->
+            <div class="mssd-preview-toolbar">
+                <span class="quota-pill" id="mssdQuotaBadge">12 / 18 Squad Quota Filled</span>
+                <button type="button" id="printMssdPdfBtn" class="btn btn-primary btn-sm">Print / Save Official PDF</button>
+            </div>
+
+            <!-- Kertas Borang Rasmi MSSD -->
+            <article class="official-form-sheet" id="officialMssdSheet">
+                <p class="form-ref-code" id="mssdRefCode">Nombor Rujukan: MSSD-KTN/2026/U12-01</p>
+
+                <header class="official-form-header">
+                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="official-crest">
+                    <p class="gov-line">KEMENTERIAN PENDIDIKAN MALAYSIA &bull; JABATAN PENDIDIKAN NEGERI PAHANG</p>
+                    <p class="gov-line">PEJABAT PENDIDIKAN DAERAH (PPD) KUANTAN</p>
                     <h3>MAJLIS SUKAN SEKOLAH DAERAH (MSSD) KUANTAN</h3>
-                    <h4>BORANG PENDAFTARAN PASUKAN KEJOHANAN BOLA SEPAK</h4>
-                    <p>Category: Under 12 (U12)</p>
+                    <h4 id="mssdFormMainTitle">BORANG PENDAFTARAN PEMAIN KEJOHANAN BOLA SEPAK MSSD KUANTAN 2026</h4>
+                    <p class="form-category-sub" id="mssdFormCategorySub">Kategori: Bawah 12 Tahun Lelaki</p>
                 </header>
 
-                <!--U12 team information-->
-                <section class="team-information">
-                    <p><strong>Nama Sekolah:</strong> Sekolah Kebangsaan Teruntum</p>
-                    <p><strong>Daerah:</strong> Kuantan</p>
-                    <p><strong>Pengurus Pasukan:</strong> To be provided</p>
-                </section>
+                <!-- Jadual Maklumat Sekolah & Pengurus -->
+                <table class="school-meta-table">
+                    <thead>
+                        <tr>
+                            <th>NAMA SEKOLAH &amp; KOD</th>
+                            <th>ZON/DAERAH KEJOHANAN</th>
+                            <th>PENGURUS &amp; JURULATIH</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SK Teruntum (CBA4092)</td>
+                            <td>Zon Kuantan Bandar (PPD Kuantan)</td>
+                            <td>En. Mohd Razi bin Jusoh</td>
+                        </tr>
+                    </tbody>
+                </table>
 
-                <!--U12 player list-->
+                <!-- Senarai Pemain Layak MSSD -->
                 <div class="table-responsive">
-                    <table class="data-table">
-                        <caption>U12 MSSD Tournament Player Registration</caption>
+                    <table class="data-table official-roster-table">
                         <thead>
                             <tr>
-                                <th scope="col" class="selection-column">
-                                    <label for="selectAllU12">Select</label>
-                                    <input type="checkbox" id="selectAllU12" name="selectAllU12">
-                                </th>
-                                <th scope="col">No.</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">MyKid</th>
-                                <th scope="col">Class</th>
-                                <th scope="col">Position</th>
-                                <th scope="col">Attendance</th>
-                                <th scope="col">Status</th>
+                                <th scope="col">NO.</th>
+                                <th scope="col">PLAYER NAME</th>
+                                <th scope="col">MYKID NO.</th>
+                                <th scope="col">SQUAD</th>
+                                <th scope="col">POSITION</th>
+                                <th scope="col">ATT.%</th>
+                                <th scope="col">MSSD STATUS</th>
                             </tr>
                         </thead>
-                        <tbody id="u12PlayerList">
+                        <tbody id="mssdRosterBody">
                             <tr>
-                                <td colspan="8">No U12 players available.</td>
+                                <td>1</td>
+                                <td><strong>ADAM ANDREAN MIKHAIL BIN MOHD EFRIZAL</strong></td>
+                                <td>151111-06-2165</td>
+                                <td>U12</td>
+                                <td>Attacking Midfielder</td>
+                                <td><strong>78%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>AHMAD DANI RIFQI BIN MOHAMED FARID</strong></td>
+                                <td>150912-06-5303</td>
+                                <td>U12</td>
+                                <td>Left Wing</td>
+                                <td><strong>94%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>ALFARIZQI RAFIF BIN AHMAD REFENDI</strong></td>
+                                <td>140301-06-0123</td>
+                                <td>U12</td>
+                                <td>Defensive Midfielder</td>
+                                <td><strong>94%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><strong>ALIYY AISY ANAQI BIN MOHD AZMIR</strong></td>
+                                <td>151006-06-0495</td>
+                                <td>U12</td>
+                                <td>Right Wing</td>
+                                <td><strong>91%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><strong>AMMAR ADRY RAYQAL BIN MOHD RFRIZAL</strong></td>
+                                <td>151012-06-6591</td>
+                                <td>U12</td>
+                                <td>Right Wing</td>
+                                <td><strong>91%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><strong>MUHAMMAD AQIL FAYYADH BIN MOHD NASERI</strong></td>
+                                <td>140808-06-5481</td>
+                                <td>U12</td>
+                                <td>Right Wing</td>
+                                <td><strong>88%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><strong>MUHAMMAD ARYAN HARRAZ BIN MOHD HAFIZ</strong></td>
+                                <td>142110-06-1423</td>
+                                <td>U12</td>
+                                <td>Centre Back</td>
+                                <td><strong>85%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td><strong>MUHAMMAD FITRI MORSI BIN AZHARI</strong></td>
+                                <td>151204-06-4859</td>
+                                <td>U12</td>
+                                <td>Defensive Midfielder</td>
+                                <td><strong>92%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td><strong>MUHAMMAD MUAZ MIRZA BIN MUHAMAD ALIF AMIN</strong></td>
+                                <td>152333-06-5991</td>
+                                <td>U12</td>
+                                <td>Left Back</td>
+                                <td><strong>88%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td><strong>MUHAMMAD NOAH RAFAEL BIN MOHD KHAIRUL AZUAN</strong></td>
+                                <td>151001-06-5329</td>
+                                <td>U12</td>
+                                <td>Goalkeeper</td>
+                                <td><strong>93%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td><strong>MUHAMMAD YUSOFF SULAIMAN BIN MOHD AZRIZAN</strong></td>
+                                <td>151909-06-3841</td>
+                                <td>U12</td>
+                                <td>Attacking Midfielder</td>
+                                <td><strong>78%</strong></td>
+                                <td><strong>Qualified</strong></td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td><strong>RIYADH HAFIZH BIN FIKRI</strong></td>
+                                <td>142211-06-5739</td>
+                                <td>U12</td>
+                                <td>Right Back</td>
+                                <td><strong>100%</strong></td>
+                                <td><strong>Qualified</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!--U12 approval and signature-->
-                <section class="approval-section">
-                    <article class="approval-box">
+                <!-- Ruangan Pengesahan & Tandatangan -->
+                <section class="official-endorsement-grid">
+                    <div class="endorsement-col">
                         <h4>PENGESAHAN JURULATIH / PENGURUS</h4>
-                        <p>Saya mengesahkan bahawa maklumat pemain yang disenaraikan adalah betul.</p>
-                        <p>Nama:</p>
-                        <p>Tandatangan:</p>
-                        <p>Tarikh:</p>
-                    </article>
-                    <article class="approval-box">
-                        <h4>PENGESAHAN GURU BESAR / PENGETUA</h4>
-                        <p>Disahkan bahawa pasukan ini mewakili sekolah dalam kejohanan MSSD.</p>
-                        <p>Nama:</p>
-                        <p>Tandatangan:</p>
-                        <p>Cop Sekolah:</p>
-                    </article>
+                        <p class="endorsement-desc" id="mssdEndorsementText">
+                            Saya mengesahkan bahawa 12 pemain di atas telah memenuhi syarat kelayakan minimum kehadiran (&ge; 75%) dan lulus saringan fizikal MSSD Kuantan 2026.
+                        </p>
+                        <div class="signature-line"></div>
+                        <p class="signee-name">MOHD RAZI BIN JUSOH</p>
+                        <p class="signee-role">Ketua Jurulatih Bola Sepak / Guru Sukan<br>SK Teruntum, Kuantan</p>
+                    </div>
+
+                    <div class="endorsement-col">
+                        <h4>PENGESAHAN GURU BESAR / GPK KOKO</h4>
+                        <p class="endorsement-desc">
+                            Disahkan bahawa pasukan Sekolah Kebangsaan Teruntum ini telah didaftarkan secara rasmi dan layak menyertai kejohanan ini.
+                        </p>
+                        <div class="signature-line"></div>
+                        <p class="signee-name">GURU BESAR / GPK KOKURIKULUM</p>
+                        <p class="signee-role">Sekolah Kebangsaan Teruntum<br>Kuantan, Pahang Darul Makmur</p>
+                    </div>
                 </section>
-            </article>
-        </section>
 
-        <!--U10 tournament category-->
-        <section class="card mssd-category">
-                <h2 class="card-title">Under 10 (U10)</h2>
-                <p>U10 tournament registration team.</p>
-
-            <!--U10 selection and export-->
-            <section class="team-selection">
-                <p class="selection-progress">
-                    <strong>
-                        <span id="u10SelectedCount">0</span> /
-                        <span id="u10TotalCount">0</span>
-                    </strong>
-                    Players Selected
-                    <span class="category-label">U10</span>
+                <p class="form-computer-footer">
+                    Cetakan Komputer Sah: Grassroots Footy SK Teruntum &bull; Sistem Pengurusan Kejohanan Bersepadu MSSD Pahang 2026
                 </p>
-                <div class="btn-group">
-                    <button type="button" id="exportU10" class="btn btn-primary">Download Official MSSD PDF</button>
-                </div>
-            </section>
-
-            <!--U10 registration document preview-->
-            <article class="registration-preview" id="u10RegistrationDocument">
-                <header class="registration-header">
-                    <img src="../images/sk-teruntum-crest.png" alt="Sekolah Kebangsaan Teruntum school crest" class="registration-crest">
-                    <p>KEMENTERIAN PENDIDIKAN MALAYSIA</p>
-                    <p>JABATAN PENDIDIKAN NEGERI PAHANG</p>
-                    <p>PEJABAT PENDIDIKAN DAERAH KUANTAN</p>
-                    <h3>MAJLIS SUKAN SEKOLAH DAERAH (MSSD) KUANTAN</h3>
-                    <h4>BORANG PENDAFTARAN PASUKAN KEJOHANAN BOLA SEPAK</h4>
-                    <p>Category: Under 10 (U10)</p>
-                </header>
-
-                <!--U10 team information-->
-                <section class="team-information">
-                    <p><strong>Nama Sekolah:</strong> Sekolah Kebangsaan Teruntum</p>
-                    <p><strong>Daerah:</strong> Kuantan</p>
-                    <p><strong>Pengurus Pasukan:</strong> To be provided</p>
-                </section>
-
-                <!--U10 player list-->
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <caption>U10 MSSD Tournament Player Registration</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col" class="selection-column">
-                                    <label for="selectAllU10">Select</label>
-                                    <input type="checkbox" id="selectAllU10" name="selectAllU10">
-                                </th>
-                                <th scope="col">No.</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">MyKid</th>
-                                <th scope="col">Class</th>
-                                <th scope="col">Position</th>
-                                <th scope="col">Attendance</th>
-                                <th scope="col">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="u10PlayerList">
-                            <tr>
-                                <td colspan="8">No U10 players available.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!--U10 approval and signature-->
-                <section class="approval-section">
-                    <article class="approval-box">
-                        <h4>PENGESAHAN JURULATIH / PENGURUS</h4>
-                        <p>Saya mengesahkan bahawa maklumat pemain yang disenaraikan adalah betul.</p>
-                        <p>Nama:</p>
-                        <p>Tandatangan:</p>
-                        <p>Tarikh:</p>
-                    </article>
-                    <article class="approval-box">
-                        <h4>PENGESAHAN GURU BESAR / PENGETUA</h4>
-                        <p>Disahkan bahawa pasukan ini mewakili sekolah dalam kejohanan MSSD.</p>
-                        <p>Nama:</p>
-                        <p>Tandatangan:</p>
-                        <p>Cop Sekolah:</p>
-                    </article>
-                </section>
             </article>
-        </section>
-
-        <!--export information-->
-        <section class="info-banner">
-            <h2>Export Information</h2>
-            <p>Review the selected players' registration details before downloading the MSSD registration PDF.</p>
-            <p>Please ensure that all player names and 12-digit MyKid numbers are correct.</p>
         </section>
     </main>
 
     <!--website footer-->
     <footer class="main-footer">
-        <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit.
-            Grassroots Footy.
-        </p>
+        <p>&copy; 2026 SK Teruntum Sports Co-curricular Unit. Grassroots Footy.</p>
     </footer>
 </body>
 </html>

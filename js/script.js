@@ -507,26 +507,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* ------------------------------------------------------------------------
-     6. KHAS UNTUK: mssd-export.html (Penapis Tahun/Skuad & Cetak Borang Rasmi)
+     6. KHAS UNTUK: mssd-export.html (PENAPIS TAHUN/SKUAD & CETAK PDF RASMI)
      ------------------------------------------------------------------------ */
-  const printMssdBtn = document.getElementById("printMssdBtn");
-  if (printMssdBtn) {
-    const mssdYearSelect = document.getElementById("mssdYearSelect");
-    const mssdSquadSelect = document.getElementById("mssdSquadSelect");
-    const mssdCategoryTitle = document.getElementById("mssdCategoryTitle");
+  const mssdYearSelect = document.getElementById("mssdYearSelect");
+  const mssdSquadSelect = document.getElementById("mssdSquadSelect");
+  const printMssdPdfBtn = document.getElementById("printMssdPdfBtn");
+  const mssdRosterBody = document.getElementById("mssdRosterBody");
 
-    function updateMssdHeader() {
-      if (!mssdCategoryTitle) return;
-      const year = mssdYearSelect ? mssdYearSelect.value : "2026";
-      const squad = mssdSquadSelect ? mssdSquadSelect.value : "U12";
-      const ageLabel = squad === "U10" ? "Bawah 10 Tahun Lelaki" : "Bawah 12 Tahun Lelaki";
-      mssdCategoryTitle.textContent = `BORANG PENDAFTARAN PEMAIN KEJOHANAN BOLA SEPAK MSSD KUANTAN ${year} — Kategori: ${ageLabel}`;
+  if (mssdYearSelect && mssdSquadSelect && mssdRosterBody) {
+    const u12DefaultRows = mssdRosterBody.innerHTML;
+
+    const u10ArchiveRows = `
+      <tr><td>1</td><td><strong>ADAM HARITH BIN ZULKIFLI</strong></td><td>160412-06-3311</td><td>U10</td><td>Striker</td><td><strong>92%</strong></td><td><strong>Qualified</strong></td></tr>
+      <tr><td>2</td><td><strong>AIDIL ZAFUAN BIN ROSLAN</strong></td><td>160819-06-4421</td><td>U10</td><td>Goalkeeper</td><td><strong>96%</strong></td><td><strong>Qualified</strong></td></tr>
+      <tr><td>3</td><td><strong>DANISH HAKIMI BIN FAIZAL</strong></td><td>160225-06-1189</td><td>U10</td><td>Centre Midfielder</td><td><strong>89%</strong></td><td><strong>Qualified</strong></td></tr>
+      <tr><td>4</td><td><strong>IRFAN SYAHMI BIN KAMARUL</strong></td><td>161103-06-7745</td><td>U10</td><td>Left Back</td><td><strong>84%</strong></td><td><strong>Qualified</strong></td></tr>
+      <tr><td>5</td><td><strong>MUHAMMAD RAYYAN BIN HAFIZ</strong></td><td>160714-06-5523</td><td>U10</td><td>Right Wing</td><td><strong>90%</strong></td><td><strong>Qualified</strong></td></tr>
+      <tr><td>6</td><td><strong>ZARIF IMAN BIN SHAHRUL</strong></td><td>160930-06-2297</td><td>U10</td><td>Centre Back</td><td><strong>88%</strong></td><td><strong>Qualified</strong></td></tr>
+    `;
+
+    function updateMssdPreview() {
+      const year = mssdYearSelect.value;
+      const squad = mssdSquadSelect.value;
+      const categoryLabel = squad === "U12" ? "Bawah 12 Tahun Lelaki" : "Bawah 10 Tahun Lelaki";
+
+      document.getElementById("mssdRefCode").textContent = `Nombor Rujukan: MSSD-KTN/${year}/${squad}-01`;
+      document.getElementById("mssdFormMainTitle").textContent = `BORANG PENDAFTARAN PEMAIN KEJOHANAN BOLA SEPAK MSSD KUANTAN ${year}`;
+      document.getElementById("mssdFormCategorySub").textContent = `Kategori: ${categoryLabel}`;
+
+      if (squad === "U12") {
+        mssdRosterBody.innerHTML = u12DefaultRows;
+        document.getElementById("mssdQuotaBadge").textContent = "12 / 18 Squad Quota Filled";
+        document.getElementById("mssdEndorsementText").innerHTML =
+          `Saya mengesahkan bahawa 12 pemain di atas telah memenuhi syarat kelayakan minimum kehadiran (&ge; 75%) dan lulus saringan fizikal MSSD Kuantan ${year}.`;
+      } else {
+        mssdRosterBody.innerHTML = u10ArchiveRows;
+        document.getElementById("mssdQuotaBadge").textContent = "6 / 18 Squad Quota Filled";
+        document.getElementById("mssdEndorsementText").innerHTML =
+          `Saya mengesahkan bahawa 6 pemain di atas telah memenuhi syarat kelayakan minimum kehadiran (&ge; 75%) dan lulus saringan fizikal MSSD Kuantan ${year}.`;
+      }
     }
 
-    if (mssdYearSelect) mssdYearSelect.addEventListener("change", updateMssdHeader);
-    if (mssdSquadSelect) mssdSquadSelect.addEventListener("change", updateMssdHeader);
+    mssdYearSelect.addEventListener("change", updateMssdPreview);
+    mssdSquadSelect.addEventListener("change", updateMssdPreview);
+  }
 
-    printMssdBtn.addEventListener("click", function () {
+  if (printMssdPdfBtn) {
+    printMssdPdfBtn.addEventListener("click", function () {
       window.print();
     });
   }
