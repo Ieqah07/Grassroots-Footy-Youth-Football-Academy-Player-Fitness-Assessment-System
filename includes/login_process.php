@@ -51,12 +51,12 @@ if (
 
     // Redirect according to the user's actual database role
     if ($user["role"] === "COACH") {
-        header("Location: ../pages/dashboard.html");
+        header("Location: ../pages/dashboard.php");
         exit;
     }
 
     if ($user["role"] === "PARENT") {
-        header("Location: ../pages/parentdashboard.html");
+        header("Location: ../pages/parentdashboard.php");
         exit;
     }
 }
