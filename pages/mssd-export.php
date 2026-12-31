@@ -1,3 +1,21 @@
+<?php
+
+session_start();
+
+// Check whether the user is logged in
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.html");
+    exit();
+}
+
+// Only allow Coach accounts
+if ($_SESSION["role"] !== "COACH") {
+    header("Location: login.html");
+    exit();
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +31,7 @@
     <!--website header-->
     <header class="main-header">
         <div class="header-top-actions">
-            <a href="login.html" class="logout-btn">&rarr; Log Out</a>
+            <a href="../includes/logout.php" class="logout-btn">&rarr; Log Out</a>
             <button type="button" class="dark-mode-btn" id="darkModeToggle">Dark Mode</button>
         </div>
 
@@ -23,11 +41,11 @@
 
         <!--main navigation-->
         <nav class="nav-tabs" aria-label="Main navigation">
-            <a href="dashboard.html" class="nav-tab">Dashboard</a>
-            <a href="players.html" class="nav-tab">Players</a>
-            <a href="attendance.html" class="nav-tab">Attendance</a>
-            <a href="fitness.html" class="nav-tab">Fitness</a>
-            <a href="mssd-export.html" class="nav-tab active">MSSD Export</a>
+            <a href="dashboard.php" class="nav-tab">Dashboard</a>
+            <a href="players.php" class="nav-tab">Players</a>
+            <a href="attendance.php" class="nav-tab">Attendance</a>
+            <a href="fitness.php" class="nav-tab">Fitness</a>
+            <a href="mssd-export.php" class="nav-tab active">MSSD Export</a>
         </nav>
 
         <p class="session-info" id="liveSessionDate">Loading date...</p>
