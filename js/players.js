@@ -107,8 +107,8 @@ function renderTable() {
     const attClass = player.att >= 75 ? "att-high" : "att-low";
     const statusClass = player.status === "Active" ? "status-active" : "status-injured";
 
-    // Bila klik nama pemain, simpan nama dalam URL & terus buka page fitness.html
-    const fitnessUrl = `fitness.html?player=${encodeURIComponent(player.name)}`;
+    // Bila klik nama pemain, simpan nama dalam URL & terus buka page fitness.php
+    const fitnessUrl = `fitness.php?player=${encodeURIComponent(player.name)}`;
 
     const row = `
       <tr>

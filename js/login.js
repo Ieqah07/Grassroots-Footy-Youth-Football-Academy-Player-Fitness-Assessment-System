@@ -39,14 +39,14 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("This email is registered as a Parent account. Please switch to the 'Parent / Guardian' tab.");
         return;
       }
-      window.location.href = "dashboard.html";
+      window.location.href = "dashboard.php";
     } else {
       // Sekat jika email coach cuba masuk melalui tab Parent
       if (emailValue.includes("coach") || emailValue.endsWith("@teruntum.edu.my")) {
         alert("This email is registered as a Coach account. Please switch to the 'Coach' tab.");
         return;
       }
-      window.location.href = "parentdashboard.html";
+      window.location.href = "parentdashboard.php";
     }
   });
 

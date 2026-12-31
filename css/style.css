@@ -12,9 +12,9 @@
    [SECTION 2] KOMPONEN GLOBAL: KAD PUTIH, KOTAK STATISTIK, BORANG & JADUAL
    [SECTION 3] BANNER SELAMAT DATANG & GAMBAR SETIAP HALAMAN (Dashboard, Players, dll.)
    [SECTION 4] KHAS UNTUK: login.html
-   [SECTION 5] KHAS UNTUK: dashboard.html (Coach Dashboard)
-   [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
-   [SECTION 7] KHAS UNTUK: parentdashboard.html (Parent Portal)
+   [SECTION 5] KHAS UNTUK: dashboard.php (Coach Dashboard)
+   [SECTION 6] KHAS UNTUK: attendance.php (Training Attendance)
+   [SECTION 7] KHAS UNTUK: parentdashboard.php (Parent Portal)
    [SECTION 8] TEMA GELAP (DARK MODE) UNTUK SEMUA HALAMAN
    ========================================================================== */
 
@@ -558,35 +558,35 @@ body {
   filter: brightness(1.15);
 }
 
-/* Gambar banner Coach Dashboard (dashboard.html) */
+/* Gambar banner Coach Dashboard (dashboard.php) */
 .coach-banner-img {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/dashboardcoach.jpeg') center / cover no-repeat;
 }
 
-/* Gambar banner Players (players.html) */
+/* Gambar banner Players (players.php) */
 .players-banner-img {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/player.jpeg') center / cover no-repeat;
 }
 
-/* Gambar banner Attendance (attendance.html) */
+/* Gambar banner Attendance (attendance.php) */
 .attendance-banner-img {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/attendance.jpeg') center / 112% no-repeat #14532d;
 }
 
-/* Gambar banner Fitness (fitness.html) */
+/* Gambar banner Fitness (fitness.php) */
 .fitness-banner-img {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
     url('../images/fitness.jpeg') center / cover no-repeat;
 }
 
-/* Gambar banner MSSD Export (mssd-export.html) */
+/* Gambar banner MSSD Export (mssd-export.php) */
 .mssd-banner-img {
   background:
     linear-gradient(90deg, rgba(20, 83, 45, 0.15) 0%, rgba(20, 83, 45, 0.45) 100%),
@@ -880,7 +880,7 @@ body.login-body {
 
 
 /* ---------------------------------------------------------
-   [SECTION 5] KHAS UNTUK: dashboard.html (Coach Dashboard)
+   [SECTION 5] KHAS UNTUK: dashboard.php (Coach Dashboard)
    --------------------------------------------------------- */
 
 /* Susunan 4 butang menegak dalam kad Quick Actions */
@@ -1056,7 +1056,7 @@ body.login-body {
 
 
 /* --------------------------------------------------------------
-   [SECTION 6] KHAS UNTUK: attendance.html (Training Attendance)
+   [SECTION 6] KHAS UNTUK: attendance.php (Training Attendance)
    -------------------------------------------------------------- */
 
 /* Bar butang Mark All Present & Save Attendance Session di sebelah kanan */
@@ -1168,7 +1168,7 @@ body.login-body {
 
 
 /* -------------------------------------------------------------
-   [SECTION 7] KHAS UNTUK: parentdashboard.html (Parent Portal)
+   [SECTION 7] KHAS UNTUK: parentdashboard.php (Parent Portal)
    :) :) :)
    ------------------------------------------------------------- */
 
@@ -1349,7 +1349,7 @@ body.login-body {
   display: block;
 }
 
-/* --- [SECTION 7B] KHAS UNTUK: mssd-export.html --- */
+/* --- [SECTION 7B] KHAS UNTUK: mssd-export.php --- */
 .mssd-criteria-box {
   display: flex;
   justify-content: space-between;

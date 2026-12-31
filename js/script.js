@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
       year: "numeric"
     });
 
-    // Kekalkan info parent jika ada pada parentdashboard.html
+    // Kekalkan info parent jika ada pada parentdashboard.php
     if (liveSessionDateEl.dataset.prefix) {
       liveSessionDateEl.innerHTML = `${liveSessionDateEl.dataset.prefix} &bull; Academic Session ${today.getFullYear()}`;
     } else {
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ------------------------------------------------------------------------
-     2. KHAS UNTUK: dashboard.html (Sorotan Jadual Rabu / Jumaat Automatik)
+     2. KHAS UNTUK: dashboard.php (Sorotan Jadual Rabu / Jumaat Automatik)
      ------------------------------------------------------------------------ */
   const wedScheduleBox = document.getElementById("wedScheduleBox");
   const friScheduleBox = document.getElementById("friScheduleBox");
@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* ------------------------------------------------------------------------
-     3. KHAS UNTUK: players.html (Tutup/Buka Borang, Daftar, Cari & Tapis)
+     3. KHAS UNTUK: players.php (Tutup/Buka Borang, Daftar, Cari & Tapis)
      ------------------------------------------------------------------------ */
   const registerPlayerForm = document.getElementById("registerPlayerForm");
   if (registerPlayerForm) {
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${index + 1}</td>
-          <td><a href="fitness.html" class="player-link">${p.name}</a></td>
+          <td><a href="fitness.php" class="player-link">${p.name}</a></td>
           <td>${p.mykid}</td>
           <td>${p.squad}</td>
           <td>${p.intake}</td>
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* ------------------------------------------------------------------------
-     4. KHAS UNTUK: attendance.html (Pil Status, Kiraan Overview & Simpan Sesi)
+     4. KHAS UNTUK: attendance.php (Pil Status, Kiraan Overview & Simpan Sesi)
      ------------------------------------------------------------------------ */
   const attendanceLogBody = document.getElementById("attendanceLogBody");
   if (attendanceLogBody) {
@@ -378,7 +378,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* -----------------------------------------------------------------------
-     5. KHAS UNTUK: fitness.html (SIMPAN REKOD, PENAPIS & SEJARAH INDIVIDU)
+     5. KHAS UNTUK: fitness.php (SIMPAN REKOD, PENAPIS & SEJARAH INDIVIDU)
      ----------------------------------------------------------------------- */
   const fitnessForm = document.getElementById("recordFitnessForm");
   const fitnessRecordsBody = document.getElementById("fitnessRecords");
@@ -507,7 +507,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* ------------------------------------------------------------------------
-     6. KHAS UNTUK: mssd-export.html (PENAPIS TAHUN/SKUAD & CETAK PDF RASMI)
+     6. KHAS UNTUK: mssd-export.php (PENAPIS TAHUN/SKUAD & CETAK PDF RASMI)
      ------------------------------------------------------------------------ */
   const mssdYearSelect = document.getElementById("mssdYearSelect");
   const mssdSquadSelect = document.getElementById("mssdSquadSelect");
@@ -560,7 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /* ------------------------------------------------------------------------
-   7. KHAS UNTUK: parentdashboard.html (1 Anak vs >1 Anak Dropdown & PDF)
+   7. KHAS UNTUK: parentdashboard.php (1 Anak vs >1 Anak Dropdown & PDF)
    ------------------------------------------------------------------------ */
   const singleChildPill = document.getElementById("singleChildPill");
   const multiChildPillWrap = document.getElementById("multiChildPillWrap");
